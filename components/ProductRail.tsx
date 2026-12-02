@@ -6,6 +6,7 @@ import type { CurriculumCourse } from '@/lib/lms'
 import { CurriculumDialog } from './CurriculumDialog'
 import { Panel } from './Panel'
 import { LpMark, W3Mark, WbMark } from './logo-motion/product-shapes'
+import { RasterMark, type RasterId } from './logo-motion/raster-mark'
 
 type Item = Product & { checkout: string; promo: string | null }
 
@@ -23,7 +24,7 @@ export type ExtraCard = {
 }
 
 /** Program marks. `src` is a file in public/logos/programs; `text` is a stand-in until a logo exists. */
-export type Logo = { alt: string; src?: string; text?: string; coin?: string; mark?: MarkId }
+export type Logo = { alt: string; src?: string; text?: string; coin?: string; mark?: MarkId; raster?: RasterId }
 
 /** Locked product marks (George, 2 Dec): LP = C teal, Wealth Builder = A3 green, Web3 = I violet. */
 type MarkId = 'lp' | 'wb' | 'w3'
@@ -31,7 +32,7 @@ const MARKS = { lp: LpMark, wb: WbMark, w3: W3Mark } as const
 
 const MAX_COMPARE = 3
 const L = {
-  ti: { alt: 'Technical Intensive', src: '/logos/programs/technical-intensive.png' },
+  ti: { alt: 'Technical Intensive', src: '/logos/programs/technical-intensive.png', raster: 'ti' },
   // "Node hex" mark, option B (George picked 11 Nov): a network hexagon around one rising candle.
   web3: { alt: 'WEB3 Masterclass', src: '/logos/programs/web3-masterclass.svg' },
   // "Range bins" mark, A1 Classic (George picked 9 Nov): liquidity bins inside a price range.
@@ -62,11 +63,13 @@ const logosOf = (p: Product, motion: boolean): Logo[] =>
         ...(p.months ? [L.citizen] : []),
       ]
 
-function Badges({ logos }: { logos: Logo[] }) {
+function Badges({ logos, motion = false }: { logos: Logo[]; motion?: boolean }) {
   return (
     <div className="pc-logos" aria-hidden="true">
       {logos.map((l) =>
-        l.mark ? (
+        motion && l.raster ? (
+          <span key={l.alt} className="pc-logo pc-logo-raster"><RasterMark id={l.raster} size={38} /></span>
+        ) : l.mark ? (
           <span key={l.alt} className="pc-logo pc-logo-mark">{(() => { const Mark = MARKS[l.mark]; return <Mark size={38} mode="interactive" /> })()}</span>
         ) : l.src ? (
           <span key={l.alt} className="pc-logo"><img src={l.src} alt="" width="40" height="40" loading="lazy" decoding="async" /></span>
@@ -136,7 +139,7 @@ export function ProductRail({ products, curriculum, before = [], after = [], mot
   const extra = (c: ExtraCard) => (
     <article key={c.key} id={`card-${c.key}`} className={`pc-card${c.free ? ' pc-free' : ''}`} role="listitem">
       <div className="pc-top">
-        <Badges logos={c.logos} />
+        <Badges logos={c.logos} motion={motion} />
         <div className="program-tag">{c.tag}</div>
       </div>
       <h3 className="pc-name">{c.name}</h3>
@@ -187,7 +190,7 @@ export function ProductRail({ products, curriculum, before = [], after = [], mot
           return (
             <article key={p.id} id={`product-${p.id}`} className={`pc-card${on ? ' pc-on' : ''}`} role="listitem">
               <div className="pc-top">
-                <Badges logos={logosOf(p, motion)} />
+                <Badges logos={logosOf(p, motion)} motion={motion} />
                 <div className="program-tag">{p.tag}</div>
               </div>
               <h3 className="pc-name">{p.name}</h3>

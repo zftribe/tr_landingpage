@@ -16,7 +16,7 @@ const BEFORE: ExtraCard[] = [
     price: 'Free',
     priceNote: 'on YouTube',
     lines: ['Reading charts: support, resistance, trends', 'Your first trade plan and trading psychology'],
-    logos: [{ alt: 'Blueprint', src: '/logos/programs/blueprint.png' }],
+    logos: [{ alt: 'Blueprint', src: '/logos/programs/blueprint.png', raster: 'blueprint' }],
     cta: { label: 'Watch free on YouTube', href: BLUEPRINT_PLAYLIST, external: true },
     free: true,
   },
@@ -43,7 +43,8 @@ const AFTER: ExtraCard[] = [
     name: 'ZFT Masterclass: Pathfinders',
     price: 'Masterclass',
     lines: ['Bear markets hold big opportunities; learn to position early', 'Find your approach as a trader, investor, or both'],
-    logos: [{ alt: 'ZFT Masterclass', src: '/logos/programs/masterclass.png' }],
+    // With logo motion on: the locked Pathfinders A (black helmet, ivory tile). Off: the old gold helmet.
+    logos: [{ alt: 'ZFT Masterclass', src: '/logos/programs/masterclass.png', raster: 'pathfinders' }],
     cta: { label: 'Full details', href: 'https://zeefreaks.gitbook.io/zft-masterclass-pathfinders/', external: true },
   },
 ]

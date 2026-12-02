@@ -113,4 +113,20 @@ if (!/prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none/.test(readFile
   fail('rail motion.css needs a prefers-reduced-motion rule')
 }
 
+// Blueprint / TI / Pathfinders: locked video + end-frame poster, each logo at or under 30 KB.
+for (const id of ['blueprint', 'ti', 'pathfinders']) {
+  const dir = path.join(root, 'public/logos/motion')
+  const poster = readFileSync(path.join(dir, `${id}-end.webp`)).length
+  for (const ext of ['webm', 'mp4']) {
+    const kb = readFileSync(path.join(dir, `${id}.${ext}`)).length + poster
+    console.log(`raster ${id}.${ext} + poster: ${kb} bytes (limit 30720)`)
+    if (kb > 30720) fail(`raster ${id}.${ext} + poster is over 30 KB`)
+  }
+}
+const rasterTsx = readFileSync(path.join(root, 'components/logo-motion/raster-mark.tsx'), 'utf8')
+for (const token of ['muted', 'playsInline', 'preload="none"', 'poster=', 'prefers-reduced-motion']) {
+  if (!rasterTsx.includes(token)) fail(`raster mark is missing ${token}`)
+}
+if (/\bautoPlay\b|\bloop\b/.test(rasterTsx.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('raster mark must not autoplay or loop')
+
 console.log('logo motion checks passed')
