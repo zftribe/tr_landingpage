@@ -97,4 +97,20 @@ if (!/prefers-reduced-motion/.test(headerJs) || !/reduced\.matches/.test(headerJ
   fail('HeaderLogoMotion must not play when prefers-reduced-motion is set')
 }
 
+// #programs rail: the locked LP / Wealth Builder / Web3 marks, each at or under 30 KB gzipped.
+const railShapes = readFileSync(path.join(root, 'components/logo-motion/product-shapes.tsx'), 'utf8')
+const railCss = gzipSync(readFileSync(path.join(root, 'components/logo-motion/motion.css'))).length
+const railPlay = gzipSync(readFileSync(path.join(root, 'components/logo-motion/play.tsx'))).length
+for (const name of ['LP_SVG', 'WB_SVG', 'W3_SVG']) {
+  const m = railShapes.match(new RegExp(`const ${name} = '([^']+)'`))
+  if (!m) { fail(`rail mark ${name} missing`); continue }
+  if (/<script|foreignObject|href=/i.test(m[1])) fail(`rail mark ${name} has active content`)
+  const kb = gzipSync(Buffer.from(m[1])).length + railCss + railPlay
+  console.log(`rail ${name}: ${kb} bytes gzipped with motion.css + play.tsx (limit 30720)`)
+  if (kb > 30720) fail(`rail mark ${name} is over 30 KB gzipped`)
+}
+if (!/prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none/.test(readFileSync(path.join(root, 'components/logo-motion/motion.css'), 'utf8'))) {
+  fail('rail motion.css needs a prefers-reduced-motion rule')
+}
+
 console.log('logo motion checks passed')

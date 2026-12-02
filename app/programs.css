@@ -249,3 +249,7 @@ html.intro-on #tr-intro { display: block; position: fixed; inset: 0; z-index: 99
 #tr-intro.bye { opacity: 0; }
 #tr-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; outline: none; }
 #tr-intro canvas:focus-visible { outline: 3px solid #F9A825; outline-offset: -3px; }
+
+/* Locked product marks (logo motion on): inline SVG, no tile; plays once on hover/tap/focus. */
+.pc-logo.pc-logo-mark { background: none; border: 0; overflow: visible; }
+@media (max-width: 380px) { .pc-logo.pc-logo-mark .lm-slot { transform: scale(.842); transform-origin: center; } }

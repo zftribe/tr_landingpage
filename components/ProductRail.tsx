@@ -5,6 +5,7 @@ import { peso, type Product } from '@/lib/lineup'
 import type { CurriculumCourse } from '@/lib/lms'
 import { CurriculumDialog } from './CurriculumDialog'
 import { Panel } from './Panel'
+import { LpMark, W3Mark, WbMark } from './logo-motion/product-shapes'
 
 type Item = Product & { checkout: string; promo: string | null }
 
@@ -22,7 +23,11 @@ export type ExtraCard = {
 }
 
 /** Program marks. `src` is a file in public/logos/programs; `text` is a stand-in until a logo exists. */
-export type Logo = { alt: string; src?: string; text?: string; coin?: string }
+export type Logo = { alt: string; src?: string; text?: string; coin?: string; mark?: MarkId }
+
+/** Locked product marks (George, 2 Dec): LP = C teal, Wealth Builder = A3 green, Web3 = I violet. */
+type MarkId = 'lp' | 'wb' | 'w3'
+const MARKS = { lp: LpMark, wb: WbMark, w3: W3Mark } as const
 
 const MAX_COMPARE = 3
 const L = {
@@ -35,17 +40,35 @@ const L = {
   citizen: { alt: 'Citizen membership', src: '/logos/programs/citizen.svg' },
 } satisfies Record<string, Logo>
 
-const logosOf = (p: Product): Logo[] => [
-  ...(p.hasTI ? [L.ti] : []),
-  ...(p.hasWeb3 ? [L.web3] : p.hasLP && !p.hasTI ? [L.lp] : []),
-  ...(p.months ? [L.citizen] : []),
-]
+// With logo motion on, the locked marks replace the old LP / Web3 placeholders, and a
+// TI + Web3 bundle (ZFT Wealth Builder) shows the Wealth Builder mark, as the TR App shop does.
+// Technical Intensive, Blueprint and Pathfinders stay as the originals.
+const M = {
+  lp: { alt: 'LP Masterclass', mark: 'lp' },
+  wb: { alt: 'Wealth Builder', mark: 'wb' },
+  w3: { alt: 'Web3 Masterclass', mark: 'w3' },
+} satisfies Record<MarkId, Logo>
+
+const logosOf = (p: Product, motion: boolean): Logo[] =>
+  motion
+    ? [
+        ...(p.hasTI && p.hasWeb3 ? [M.wb] : p.hasTI ? [L.ti] : []),
+        ...(p.hasWeb3 && !p.hasTI ? [M.w3] : p.hasLP && !p.hasTI && !p.hasWeb3 ? [M.lp] : []),
+        ...(p.months ? [L.citizen] : []),
+      ]
+    : [
+        ...(p.hasTI ? [L.ti] : []),
+        ...(p.hasWeb3 ? [L.web3] : p.hasLP && !p.hasTI ? [L.lp] : []),
+        ...(p.months ? [L.citizen] : []),
+      ]
 
 function Badges({ logos }: { logos: Logo[] }) {
   return (
     <div className="pc-logos" aria-hidden="true">
       {logos.map((l) =>
-        l.src ? (
+        l.mark ? (
+          <span key={l.alt} className="pc-logo pc-logo-mark">{(() => { const Mark = MARKS[l.mark]; return <Mark size={38} mode="interactive" /> })()}</span>
+        ) : l.src ? (
           <span key={l.alt} className="pc-logo"><img src={l.src} alt="" width="40" height="40" loading="lazy" decoding="async" /></span>
         ) : l.coin ? (
           <span key={l.alt} className="pc-logo"><span className="pc-coin">{l.coin}</span></span>
@@ -57,11 +80,13 @@ function Badges({ logos }: { logos: Logo[] }) {
   )
 }
 
-export function ProductRail({ products, curriculum, before = [], after = [] }: {
+export function ProductRail({ products, curriculum, before = [], after = [], motion = false }: {
   products: Item[]
   curriculum: CurriculumCourse[]
   before?: ExtraCard[]
   after?: ExtraCard[]
+  /** NEXT_PUBLIC_LOGO_MOTION, decided on the server. Off = the original marks, unchanged. */
+  motion?: boolean
 }) {
   const [picked, setPicked] = useState<string[]>([])
   const [reading, setReading] = useState<Item | null>(null)
@@ -162,7 +187,7 @@ export function ProductRail({ products, curriculum, before = [], after = [] }: {
           return (
             <article key={p.id} id={`product-${p.id}`} className={`pc-card${on ? ' pc-on' : ''}`} role="listitem">
               <div className="pc-top">
-                <Badges logos={logosOf(p)} />
+                <Badges logos={logosOf(p, motion)} />
                 <div className="program-tag">{p.tag}</div>
               </div>
               <h3 className="pc-name">{p.name}</h3>

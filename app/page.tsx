@@ -52,7 +52,7 @@ export default async function Home() {
       />
       {motion ? <HeaderLogoMotion /> : null}
       <div dangerouslySetInnerHTML={{ __html: top }} />
-      <Programs />
+      <Programs motion={motion} />
       <div dangerouslySetInnerHTML={{ __html: bottom }} />
       <Script src="/legacy.js" strategy="afterInteractive" />
       <Script src="/motion/motion.js" strategy="afterInteractive" />

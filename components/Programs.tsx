@@ -48,7 +48,7 @@ const AFTER: ExtraCard[] = [
   },
 ]
 
-export async function Programs() {
+export async function Programs({ motion = false }: { motion?: boolean } = {}) {
   const [packages, curriculum] = await Promise.all([fetchPackages(), fetchCurriculum()])
   const products = lineup(packages).map((p) => ({ ...p, checkout: checkoutUrl(p.id), promo: PROMOS[p.id] ?? null }))
 
@@ -63,7 +63,7 @@ export async function Programs() {
         </div>
 
         {/* Cards run cheapest to dearest (George, 11 Nov); equal prices keep their lineup order. */}
-        <ProductRail products={[...products].sort((a, b) => a.price - b.price)} curriculum={curriculum} before={BEFORE} after={AFTER} />
+        <ProductRail products={[...products].sort((a, b) => a.price - b.price)} curriculum={curriculum} before={BEFORE} after={AFTER} motion={motion} />
         {/* Target of the hero's "3-min assessment" link, so it scrolls here even before scripts run; Assessment then opens itself. */}
         <div id="assessment" className="fx-anchor" aria-hidden="true" />
         <Assessment products={products} />
