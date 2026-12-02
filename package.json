@@ -6,7 +6,8 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "logo-motion-budget": "node --experimental-strip-types scripts/logo-motion-budget.mts"
   },
   "dependencies": {
     "next": "16.2.7",

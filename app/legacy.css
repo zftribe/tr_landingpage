@@ -54,6 +54,8 @@
     }
     .nav-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; color: var(--gold); }
     .nav-brand img { height: 30px; width: auto; }
+    /* Same 30px slot as the PNG, so the traced mark does not move the wordmark. */
+    .nav-brand .tr-mark { height: 30px; width: 30px; flex: none; display: block; aspect-ratio: 1; --tr-px: 30; }
     .nav-menu { display: flex; align-items: center; gap: 32px; list-style: none; }
     .nav-menu a { font-size: 0.8rem; font-weight: 500; color: var(--muted); transition: color 0.2s; }
     .nav-menu a:hover { color: var(--white); }
@@ -809,6 +811,7 @@
     /* ─── NAV SCROLL STATE ─── */
     .nav.scrolled { background: rgba(11,11,15,0.95); border-bottom-color: var(--border-2); }
     .nav.scrolled .nav-brand img { height: 24px; }
+    .nav.scrolled .nav-brand .tr-mark { height: 24px; width: 24px; --tr-px: 24; }
     .nav-inner { transition: height 0.3s ease; }
     .nav.scrolled .nav-inner { height: 56px; }
 
@@ -1302,6 +1305,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 760px) {
   .nav-brand { white-space: nowrap; font-size: .8rem; gap: 8px; }
   .nav-brand img { height: 22px; width: auto; }
+  .nav-brand .tr-mark { height: 22px; width: 22px; --tr-px: 22; }
   .nav-cta { white-space: nowrap; padding: 8px 14px; font-size: 12.5px; gap: 6px; margin-left: auto; }
 }
 @media (max-width: 370px) {

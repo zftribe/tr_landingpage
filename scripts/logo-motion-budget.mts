@@ -1,0 +1,88 @@
+/**
+ * CI guard for the Welcome header mark.
+ * One animation, gzipped, must stay at or under 30 KB. The SVG is inlined
+ * from the repo and has to be decorative, logo-gold, and free of active content.
+ */
+import { gzipSync } from 'node:zlib'
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+import { logoMotionEnabled } from '../lib/logo-motion.ts'
+import { applyHeaderMark, readHeaderMark, sanitizeSvg } from '../lib/tr-mark.ts'
+
+const root = path.join(import.meta.dirname, '..')
+const LIMIT = 30 * 1024
+
+const files = [
+  'brand/motion/tr/tr-click.svg',
+  'app/tr-click.css',
+  'components/HeaderLogoMotion.tsx',
+]
+
+function fail(message: string): never {
+  console.error(message)
+  process.exit(1)
+}
+
+function gzipped(buf: Buffer | string): number {
+  return gzipSync(typeof buf === 'string' ? Buffer.from(buf) : buf).length
+}
+
+const parts = files.map((file) => {
+  const text = readFileSync(path.join(root, file), 'utf8')
+  const size = gzipped(text)
+  console.log(`${file}: ${size} bytes gzipped`)
+  return text
+})
+
+const total = gzipped(parts.join('\n'))
+console.log(`TR-B Click total: ${total} bytes gzipped (limit ${LIMIT})`)
+if (total > LIMIT) fail(`TR-B Click is ${total} bytes gzipped, over ${LIMIT}`)
+
+const svg = readHeaderMark()
+const master = readFileSync(path.join(root, 'brand/motion/tr/tr.svg'), 'utf8')
+sanitizeSvg(master)
+
+const paths = [...svg.matchAll(/<path class="(?:pb|pu|pt)" d="([^"]+)"/g)].map((match) => match[1])
+const unique = [...new Set(paths)]
+if (unique.length !== 3) fail(`expected 3 traced paths, found ${unique.length}`)
+for (const d of unique) {
+  if (!master.includes(d)) fail('a Click path is not in the traced tr.svg master')
+}
+
+const css = parts[1]
+if (/animation-iteration-count:\s*infinite|infinite/.test(css)) {
+  fail('TR mark animation must play once')
+}
+if (!css.includes('animation-fill-mode') && !css.includes('backwards')) {
+  fail('Click must use animation-fill-mode backwards')
+}
+if (!css.includes('prefers-reduced-motion')) fail('missing reduced-motion still')
+
+const motionSource = parts[2]
+if (!motionSource.includes(':focus-visible')) fail('keyboard trigger must be focus-visible')
+if (motionSource.includes('autoplay')) fail('motion source must not autoplay')
+
+if (/<video\b/i.test(parts.join('\n'))) {
+  fail('this header ships no video; a video fallback would need muted, playsinline, preload=none and a poster')
+}
+
+const sample = '<a href="#home" class="nav-brand"><img src="TR%20logo.png" alt=""> TRADING REPUBLIC</a>'
+const swapped = applyHeaderMark(sample, svg)
+if (!swapped.includes('aria-hidden="true"')) fail('mark must be aria-hidden')
+if (!swapped.includes('TRADING REPUBLIC')) fail('link must keep its accessible name')
+if (!swapped.includes('width="30"') || !swapped.includes('height="30"')) fail('mark needs a fixed box')
+if (swapped.includes(sample.slice(sample.indexOf('<img')))) fail('header PNG should be replaced when motion is on')
+
+const cases: [Record<string, string | undefined>, boolean, string][] = [
+  [{ VERCEL_ENV: 'production', NEXT_PUBLIC_LOGO_MOTION: '1' }, false, 'production stays off'],
+  [{ VERCEL_ENV: 'production' }, false, 'production default stays off'],
+  [{ VERCEL_ENV: 'preview' }, true, 'preview turns the flag on'],
+  [{ VERCEL_ENV: 'preview', NEXT_PUBLIC_LOGO_MOTION: '0' }, false, 'explicit 0 wins on preview'],
+  [{ NEXT_PUBLIC_LOGO_MOTION: '1' }, true, 'local preview flag'],
+  [{}, false, 'local default stays off'],
+]
+for (const [env, expected, label] of cases) {
+  if (logoMotionEnabled(env) !== expected) fail(`flag check failed: ${label}`)
+}
+
+console.log('logo motion checks passed')
