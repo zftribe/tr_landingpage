@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import Script from 'next/script'
+import { HeaderLogoMotion } from '@/components/HeaderLogoMotion'
 import { Programs } from '@/components/Programs'
 import { structuredData } from '@/lib/seo'
 import { fetchPackages } from '@/lib/lms'
 import { fill } from '@/lib/fill'
+import { logoMotionEnabled } from '@/lib/logo-motion'
+import { applyHeaderMark, readHeaderMark } from '@/lib/tr-mark'
 
 /**
  * The homepage: the original static site, with rebuilt sections in between.
@@ -26,8 +29,11 @@ export const revalidate = 300
 export default async function Home() {
   // Prices in the copy come from the shop; if the LMS is down, they read "see the shop".
   const packages = await fetchPackages().catch(() => [])
+  // Header mark plays only when the preview flag is on. Production keeps the PNG.
+  const motion = logoMotionEnabled()
+  const source = motion ? applyHeaderMark(before, readHeaderMark()) : before
   // Direction B: the hero headline is split into word masks on the server, so it can rise without moving the layout.
-  const top = fill(before, packages).replace(
+  const top = fill(source, packages).replace(
     '<h1 class="heading-xl">The New Generation of <span class="gradient-text-animated">Wealth Builders.</span></h1>',
     '<h1 class="heading-xl m-split" aria-label="The New Generation of Wealth Builders."><span class="m-w"><span style="--m-i:0">The</span></span> <span class="m-w"><span style="--m-i:1">New</span></span> <span class="m-w"><span style="--m-i:2">Generation</span></span> <span class="m-w"><span style="--m-i:3">of</span></span> <span class="m-w"><span class="gradient-text-animated" style="--m-i:4">Wealth Builders.</span></span></h1>',
   )
@@ -44,6 +50,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(bottom)).replace(/</g, '\\u003c') }}
       />
+      {motion ? <HeaderLogoMotion /> : null}
       <div dangerouslySetInnerHTML={{ __html: top }} />
       <Programs />
       <div dangerouslySetInnerHTML={{ __html: bottom }} />
