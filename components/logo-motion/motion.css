@@ -129,5 +129,6 @@ span.lm-slot { cursor: default; }
 .lm-slot.lm-go .lm-gem { animation: lmGem .4s cubic-bezier(.16, 1, .3, 1) .7s backwards; }
 
 /* Blueprint / TI / Pathfinders: locked video with the end frame as poster (no vectors yet). */
-.lm-raster { cursor: default; }
+.lm-raster { cursor: default; position: relative; }
+.lm-raster-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .lm-raster-video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; background: #090909; }

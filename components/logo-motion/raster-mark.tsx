@@ -6,28 +6,38 @@ import './motion.css'
 /**
  * Blueprint, Technical Intensive and Pathfinders: the locked animations (Blueprint B Strike,
  * TI A Draft, Pathfinders A Assemble) as a short video until artist vectors exist (HQ #221).
- * The poster is the locked end frame, so the resting mark is the still and no JS still shows it.
- * Hover (mouse), press (touch/pen) and :focus-visible play it once; the video then holds its
- * last frame, which is the poster. No loop, no autoplay, preload="none". Reduced motion never plays.
+ * The resting mark is an <img> of the clip's own last frame laid over the video, so rest and
+ * settled are the same pixels (a <video> poster and a decoded frame render slightly differently).
+ * No JS shows that still. Hover (mouse), press (touch/pen) and :focus-visible play the clip once
+ * under it; when it ends the still comes back. No loop, no autoplay, preload="none".
+ * Reduced motion never plays.
  */
 export type RasterId = 'blueprint' | 'ti' | 'pathfinders'
 
 export function RasterMark({ id, size }: { id: RasterId; size: number }) {
   const slot = useRef<HTMLSpanElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  const still = useRef<HTMLImageElement>(null)
   useEffect(() => {
     const el = slot.current
     const v = video.current
-    if (!el || !v) return
+    const img = still.current
+    if (!el || !v || !img) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     let playing = false
+    const settle = () => {
+      playing = false
+      img.style.visibility = ''
+    }
     const start = () => {
       if (playing || reduce.matches) return
       playing = true
       v.currentTime = 0
-      v.play().catch(() => { playing = false })
+      v.play().catch(settle)
     }
-    const onEnded = () => { playing = false }
+    // Hide the still only once real frames are showing, so a slow load never flashes empty.
+    const onPlaying = () => { if (playing) img.style.visibility = 'hidden' }
+    const onEnded = () => settle()
     const onEnter = (e: PointerEvent) => { if (e.pointerType === 'mouse') start() }
     const onDown = (e: PointerEvent) => { if (e.pointerType !== 'mouse') start() }
     const host = el.closest('a,button') ?? el
@@ -43,10 +53,10 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
     const onReduce = () => {
       if (!reduce.matches || !playing) return
       v.pause()
-      if (Number.isFinite(v.duration)) v.currentTime = v.duration
-      playing = false
+      settle()
     }
     v.addEventListener('ended', onEnded)
+    v.addEventListener('playing', onPlaying)
     el.addEventListener('pointerenter', onEnter)
     el.addEventListener('pointerdown', onDown)
     host.addEventListener('focusin', onFocus)
@@ -54,6 +64,7 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
     reduce.addEventListener('change', onReduce)
     return () => {
       v.removeEventListener('ended', onEnded)
+      v.removeEventListener('playing', onPlaying)
       el.removeEventListener('pointerenter', onEnter)
       el.removeEventListener('pointerdown', onDown)
       host.removeEventListener('focusin', onFocus)
@@ -79,6 +90,7 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
         <source src={`${base}.webm`} type="video/webm" />
         <source src={`${base}.mp4`} type="video/mp4" />
       </video>
+      <img ref={still} className="lm-raster-still" src={`${base}-end.webp`} alt="" width={size} height={size} decoding="async" />
     </span>
   )
 }

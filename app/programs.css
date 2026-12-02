@@ -255,3 +255,4 @@ html.intro-on #tr-intro { display: block; position: fixed; inset: 0; z-index: 99
 @media (max-width: 380px) { .pc-logo.pc-logo-mark .lm-slot { transform: scale(.842); transform-origin: center; } }
 .pc-logo.pc-logo-raster { background: #090909; }
 .pc-logo.pc-logo-raster .lm-slot { width: 100% !important; height: 100% !important; }
+.pc-logo.pc-logo-raster img.lm-raster-still { width: 100%; height: 100%; object-fit: cover; }
