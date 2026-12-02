@@ -74,8 +74,10 @@ if (!swapped.includes('width="30"') || !swapped.includes('height="30"')) fail('m
 if (swapped.includes(sample.slice(sample.indexOf('<img')))) fail('header PNG should be replaced when motion is on')
 
 const cases: [Record<string, string | undefined>, boolean, string][] = [
-  [{ VERCEL_ENV: 'production', NEXT_PUBLIC_LOGO_MOTION: '1' }, false, 'production stays off'],
   [{ VERCEL_ENV: 'production' }, false, 'production default stays off'],
+  [{ VERCEL_ENV: 'production', NEXT_PUBLIC_LOGO_MOTION: '0' }, false, 'production explicit 0 stays off'],
+  [{ VERCEL_ENV: 'production', NEXT_PUBLIC_LOGO_MOTION: '' }, false, 'production empty flag stays off'],
+  [{ VERCEL_ENV: 'production', NEXT_PUBLIC_LOGO_MOTION: '1' }, true, 'production on only when the flag is 1'],
   [{ VERCEL_ENV: 'preview' }, true, 'preview turns the flag on'],
   [{ VERCEL_ENV: 'preview', NEXT_PUBLIC_LOGO_MOTION: '0' }, false, 'explicit 0 wins on preview'],
   [{ NEXT_PUBLIC_LOGO_MOTION: '1' }, true, 'local preview flag'],
@@ -83,6 +85,16 @@ const cases: [Record<string, string | undefined>, boolean, string][] = [
 ]
 for (const [env, expected, label] of cases) {
   if (logoMotionEnabled(env) !== expected) fail(`flag check failed: ${label}`)
+}
+
+// Reduced motion: the Click mark must stay still (CSS rule + JS guard).
+const clickCss = readFileSync(path.join(root, 'app/tr-click.css'), 'utf8')
+if (!/@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?\.tr-click[\s\S]*?animation:\s*none/.test(clickCss)) {
+  fail('tr-click.css needs a prefers-reduced-motion rule that stops the Click mark')
+}
+const headerJs = readFileSync(path.join(root, 'components/HeaderLogoMotion.tsx'), 'utf8')
+if (!/prefers-reduced-motion/.test(headerJs) || !/reduced\.matches/.test(headerJs)) {
+  fail('HeaderLogoMotion must not play when prefers-reduced-motion is set')
 }
 
 console.log('logo motion checks passed')
