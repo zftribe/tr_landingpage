@@ -1,14 +1,9 @@
-/* TR-B Click. Paths are the traced mark. The snippet's slide is
-   translate(-80px, -143px) in the 1197.43-unit square. --tr-px is the
-   rendered slot (30, 24 or 22), so the same 29° slant stays inside the
-   header instead of travelling 80 CSS pixels. Fill mode is backwards:
-   when the class comes off, the markup is the still. */
+/* TR-B Click, from snippets/TR-B.html. The translate is in the SVG's
+   own units, so the viewBox scales it at 30, 24 and 22 px. Fill mode is
+   backwards: when the class comes off, the markup is the still. */
 
-.tr-click .pt,
-.tr-click .pu,
-.tr-click .pb,
-.tr-click .fl {
-  transform-origin: 0 0;
+.nav-brand.tr-motion {
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tr-click {
@@ -16,13 +11,7 @@
 }
 
 @keyframes trBt {
-  0% {
-    transform: translate(
-      calc(-80 * var(--tr-px) / 1197.43 * 1px),
-      calc(-143 * var(--tr-px) / 1197.43 * 1px)
-    );
-    opacity: 0;
-  }
+  0% { transform: translate(-80px, -143px); opacity: 0; }
   30% { opacity: 1; }
   100% { transform: translate(0, 0); opacity: 1; }
 }

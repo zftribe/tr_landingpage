@@ -11,5 +11,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - run: npm ci
       - name: TR-B stays under 30 KB gzipped
         run: node --experimental-strip-types scripts/logo-motion-budget.mts
+      - name: Install Chromium for the slide guard
+        run: npx playwright install chromium --with-deps
+      - name: T moves at least 1px by 100ms
+        run: node --experimental-strip-types scripts/logo-motion-slide.mts
