@@ -29,7 +29,7 @@ export const revalidate = 300
 export default async function Home() {
   // Prices in the copy come from the shop; if the LMS is down, they read "see the shop".
   const packages = await fetchPackages().catch(() => [])
-  // Header mark plays only when the preview flag is on. Production keeps the PNG.
+  // Header mark: the Click SVG when logo motion is on (preview by default; production only with NEXT_PUBLIC_LOGO_MOTION=1), else the PNG.
   const motion = logoMotionEnabled()
   const source = motion ? applyHeaderMark(before, readHeaderMark()) : before
   // Direction B: the hero headline is split into word masks on the server, so it can rise without moving the layout.
