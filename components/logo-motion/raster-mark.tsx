@@ -40,7 +40,7 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
     const onEnded = () => settle()
     const onEnter = (e: PointerEvent) => { if (e.pointerType === 'mouse') start() }
     const onDown = (e: PointerEvent) => { if (e.pointerType !== 'mouse') start() }
-    const host = el.closest('a,button') ?? el
+    const host = el.closest('a,button,[data-logo-host]') ?? el
     const onFocus = (e: Event) => {
       const t = e.target
       if (t instanceof Element && t.matches(':focus-visible')) start()

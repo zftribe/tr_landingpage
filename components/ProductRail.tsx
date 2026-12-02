@@ -137,7 +137,7 @@ export function ProductRail({ products, curriculum, before = [], after = [], mot
   const total = before.length + products.length + after.length
 
   const extra = (c: ExtraCard) => (
-    <article key={c.key} id={`card-${c.key}`} className={`pc-card${c.free ? ' pc-free' : ''}`} role="listitem">
+    <article key={c.key} id={`card-${c.key}`} data-logo-host className={`pc-card${c.free ? ' pc-free' : ''}`} role="listitem">
       <div className="pc-top">
         <Badges logos={c.logos} motion={motion} />
         <div className="program-tag">{c.tag}</div>
@@ -188,7 +188,7 @@ export function ProductRail({ products, curriculum, before = [], after = [], mot
           const on = picked.includes(p.id)
           const courses = coursesOf(p)
           return (
-            <article key={p.id} id={`product-${p.id}`} className={`pc-card${on ? ' pc-on' : ''}`} role="listitem">
+            <article key={p.id} id={`product-${p.id}`} data-logo-host className={`pc-card${on ? ' pc-on' : ''}`} role="listitem">
               <div className="pc-top">
                 <Badges logos={logosOf(p, motion)} motion={motion} />
                 <div className="program-tag">{p.tag}</div>

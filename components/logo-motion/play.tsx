@@ -68,7 +68,7 @@ export function PlaySlot({
     const onDown = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse') start()
     }
-    const host = el.closest('a,button') ?? el
+    const host = el.closest('a,button,[data-logo-host]') ?? el
     const onFocus = (event: Event) => {
       const focused = event.target
       if (focused instanceof Element && focused.matches(':focus-visible')) start()
