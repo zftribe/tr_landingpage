@@ -6,7 +6,9 @@ import path from 'node:path'
  * text already on the page (content/legacy-*.html) or from George Asibal's own
  * site, so nothing is claimed that the page does not already say.
  */
-export const SITE_URL = 'https://welcome.tradingrepublic.io'
+// Main address since 3 Dec 2026 (HQ #185): tradingrepublic.io redirects to www.
+// welcome.tradingrepublic.io still serves the same page.
+export const SITE_URL = 'https://www.tradingrepublic.io'
 export const SITE_NAME = 'Trading Republic by ZFT'
 export const TITLE = 'Trading Republic by ZFT · Trading Community, Courses & Webinars'
 export const DESCRIPTION =
