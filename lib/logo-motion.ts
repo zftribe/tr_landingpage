@@ -6,7 +6,7 @@
  * redeploy.
  * Preview: on by default; NEXT_PUBLIC_LOGO_MOTION=0 turns it off.
  * Local: off unless NEXT_PUBLIC_LOGO_MOTION=1.
- * prefers-reduced-motion always wins in the browser (still mark only).
+ * The header retains its reduced-motion still; course marks play identically for everyone.
  */
 export function logoMotionEnabled(
   env: Record<string, string | undefined> = process.env,

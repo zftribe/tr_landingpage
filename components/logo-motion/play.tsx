@@ -13,7 +13,7 @@ export type PlayMode = 'still' | 'interactive' | 'on-open'
 /**
  * Play a logo once, then settle on the still markup.
  * Hover (mouse), press (touch/pen) and :focus-visible start it.
- * A second trigger during the play is ignored. Reduced motion never plays.
+ * A second trigger during the play is ignored. OS motion preferences do not gate these marks.
  * Hiding the tab pauses; coming back resumes. It does not start a play.
  */
 export function PlaySlot({
@@ -37,8 +37,6 @@ export function PlaySlot({
   useEffect(() => {
     const el: HTMLElement | null = ref.current
     if (!el || mode === 'still') return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reduce.matches) return
     let playing = false
     let safety = 0
     const settle = () => {
@@ -48,7 +46,7 @@ export function PlaySlot({
       setGoing(false)
     }
     const start = () => {
-      if (playing || reduce.matches) return
+      if (playing) return
       playing = true
       el.classList.remove('lm-go')
       void el.offsetWidth
@@ -77,7 +75,6 @@ export function PlaySlot({
       if (!playing) return
       el.classList.toggle('lm-paused', document.visibilityState === 'hidden')
     }
-    const onReduce = () => { if (reduce.matches) settle() }
     const onSettle = () => settle()
     el.addEventListener('lm-settle', onSettle)
     el.addEventListener('pointerenter', onEnter)
@@ -85,7 +82,6 @@ export function PlaySlot({
     el.addEventListener('animationend', onEnd)
     host.addEventListener('focusin', onFocus)
     document.addEventListener('visibilitychange', onVis)
-    reduce.addEventListener('change', onReduce)
     if (mode === 'on-open') start()
     return () => {
       window.clearTimeout(safety)
@@ -95,7 +91,6 @@ export function PlaySlot({
       el.removeEventListener('animationend', onEnd)
       host.removeEventListener('focusin', onFocus)
       document.removeEventListener('visibilitychange', onVis)
-      reduce.removeEventListener('change', onReduce)
     }
   }, [mode])
 
