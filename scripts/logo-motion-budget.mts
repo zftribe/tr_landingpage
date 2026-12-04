@@ -109,8 +109,10 @@ for (const name of ['LP_SVG', 'WB_SVG', 'W3_SVG']) {
   console.log(`rail ${name}: ${kb} bytes gzipped with motion.css + play.tsx (limit 30720)`)
   if (kb > 30720) fail(`rail mark ${name} is over 30 KB gzipped`)
 }
-if (!/prefers-reduced-motion:\s*reduce\)[\s\S]*?animation:\s*none/.test(readFileSync(path.join(root, 'components/logo-motion/motion.css'), 'utf8'))) {
-  fail('rail motion.css needs a prefers-reduced-motion rule')
+for (const file of ['components/logo-motion/motion.css', 'components/logo-motion/play.tsx', 'components/logo-motion/raster-mark.tsx']) {
+  if (readFileSync(path.join(root, file), 'utf8').includes('prefers-reduced-motion')) {
+    fail(`${file}: course marks must play identically for every motion preference`)
+  }
 }
 
 // Blueprint / TI / Pathfinders: locked video + end-frame poster, each logo at or under 30 KB.
@@ -124,7 +126,7 @@ for (const id of ['blueprint', 'ti', 'pathfinders']) {
   }
 }
 const rasterTsx = readFileSync(path.join(root, 'components/logo-motion/raster-mark.tsx'), 'utf8')
-for (const token of ['muted', 'playsInline', 'preload="none"', 'poster=', 'prefers-reduced-motion']) {
+for (const token of ['muted', 'playsInline', 'preload="none"', 'poster=']) {
   if (!rasterTsx.includes(token)) fail(`raster mark is missing ${token}`)
 }
 if (/\bautoPlay\b|\bloop\b/.test(rasterTsx.replace(/\/\*[\s\S]*?\*\//g, ''))) fail('raster mark must not autoplay or loop')

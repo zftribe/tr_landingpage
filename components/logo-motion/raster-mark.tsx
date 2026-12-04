@@ -10,7 +10,7 @@ import './motion.css'
  * settled are the same pixels (a <video> poster and a decoded frame render slightly differently).
  * No JS shows that still. Hover (mouse), press (touch/pen) and :focus-visible play the clip once
  * under it; when it ends the still comes back. No loop, no autoplay, preload="none".
- * Reduced motion never plays.
+ * OS motion preferences do not gate these course marks.
  */
 export type RasterId = 'blueprint' | 'ti' | 'pathfinders'
 
@@ -23,14 +23,13 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
     const v = video.current
     const img = still.current
     if (!el || !v || !img) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     let playing = false
     const settle = () => {
       playing = false
       img.style.visibility = ''
     }
     const start = () => {
-      if (playing || reduce.matches) return
+      if (playing) return
       playing = true
       v.currentTime = 0
       v.play().catch(settle)
@@ -50,18 +49,12 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
       if (document.visibilityState === 'hidden') v.pause()
       else v.play().catch(() => {})
     }
-    const onReduce = () => {
-      if (!reduce.matches || !playing) return
-      v.pause()
-      settle()
-    }
     v.addEventListener('ended', onEnded)
     v.addEventListener('playing', onPlaying)
     el.addEventListener('pointerenter', onEnter)
     el.addEventListener('pointerdown', onDown)
     host.addEventListener('focusin', onFocus)
     document.addEventListener('visibilitychange', onVis)
-    reduce.addEventListener('change', onReduce)
     return () => {
       v.removeEventListener('ended', onEnded)
       v.removeEventListener('playing', onPlaying)
@@ -69,7 +62,6 @@ export function RasterMark({ id, size }: { id: RasterId; size: number }) {
       el.removeEventListener('pointerdown', onDown)
       host.removeEventListener('focusin', onFocus)
       document.removeEventListener('visibilitychange', onVis)
-      reduce.removeEventListener('change', onReduce)
     }
   }, [])
   const base = `/logos/motion/${id}`
