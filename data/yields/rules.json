@@ -43,11 +43,11 @@
   "summary": "PDIC insures deposits in member banks up to ₱1,000,000 per depositor, per bank (since 15 March 2025). Crypto, e-wallet balances held outside a bank, and Pag-IBIG MP2 are not bank deposits, so PDIC does not cover them."
  },
  "inflation": {
-  "value": 7.8,
-  "month": "2026-10",
-  "label": "October 2026",
+  "value": 7.4,
+  "month": "2026-11",
+  "label": "November 2026",
   "source": "https://www.bsp.gov.ph/SitePages/Default.aspx",
-  "checkedOn": "2026-11-09",
+  "checkedOn": "2026-12-10",
   "note": "Headline inflation (CPI, 2018=100), monthly, from the BSP home page (Key Rates chart). Re-checked every month by the PH refresh task.",
   "history": [
    {
@@ -233,14 +233,18 @@
    {
     "m": "2026-10",
     "v": 7.8
+   },
+   {
+    "m": "2026-11",
+    "v": 7.4
    }
   ],
   "base": "2018=100"
  },
  "policyRate": {
   "value": 5.5,
-  "asOf": "2026-11-06",
+  "asOf": "2026-12-09",
   "source": "https://www.bsp.gov.ph/SitePages/Default.aspx",
-  "note": "BSP Target RRP Rate, raised 50 bp at the latest Monetary Board meeting."
+  "note": "BSP Target RRP Rate, 5.50% as shown in the BSP home page Key Rates (dated 9 December 2026, checked 2026-12-10). Unchanged from the November reading."
  }
 }
