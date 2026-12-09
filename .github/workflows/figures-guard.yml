@@ -1,0 +1,101 @@
+# Figures format guard (TR Score on Home #exchanges + Yield Tracker).
+# Runs on every PR that touches figure data or the pages that show them, and on demand.
+#   1. data: schema and sync checks (TR Score edition, yields build, maths regression).
+#      On figures branches (agy/figures-*, */figures-refresh-*) the PR must also change figure files only.
+#   2. layout: builds the PR, then compares it with the live site (the last good capture) at 400 and 1280 px.
+# A red check means the PR must not be merged. Antigravity posts BLOCKED on HQ instead of publishing.
+name: Figures guard
+
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'public/yield-tracker/**'
+      - 'content/legacy-after-programs.html'
+      - 'scripts/yields/**'
+      - 'scripts/tr-score/**'
+      - 'scripts/figures/**'
+      - '.github/workflows/figures-guard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: figures-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: TR Score edition valid and in sync
+        run: node scripts/tr-score/apply.js --check
+      - name: Yield data valid
+        run: node scripts/yields/build.js --check
+      - name: Yield maths regression
+        run: node scripts/check-yield-tracker.cjs
+      - name: Figures PR changes figures only
+        if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'agy/figures-') || contains(github.head_ref, 'figures-refresh-'))
+        run: node scripts/figures/check-data-only.js origin/${{ github.base_ref }}
+
+  layout:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Start the PR build
+        run: |
+          nohup npx next start -p 3001 > next.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3001/ > /dev/null && break; sleep 2; done
+          curl -sf http://localhost:3001/yield-tracker/index.html > /dev/null
+      - name: Install Playwright (Chromium)
+        run: |
+          npm i --no-save --no-audit --no-fund playwright@1
+          npx playwright install --with-deps chromium
+      - name: Compare with the live site at 400 and 1280 px
+        run: node scripts/figures/layout-guard.mjs --candidate http://localhost:3001 --baseline https://welcome.tradingrepublic.io --out output/figures-guard
+      - name: Report
+        if: always()
+        run: cat output/figures-guard/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figures-guard-captures
+          path: output/figures-guard
+          retention-days: 30
+
+  # Antigravity's scheduled figures PRs (branch agy/figures-*, opened from this repo, not a draft) merge themselves once
+  # both guard jobs pass. That is George's standing go for TR: merge and publish once checks are green (10 Dec 2026).
+  # Vercel then deploys main. Anything else waits for a person.
+  automerge:
+    needs: [data, layout]
+    if: >-
+      github.event_name == 'pull_request' &&
+      startsWith(github.head_ref, 'agy/figures-') &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the figures PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --squash --delete-branch

@@ -1,0 +1,254 @@
+{
+  "edition": "2026-11",
+  "editionLabel": "November 2026",
+  "sealMonth": "NOV",
+  "sealYear": "2026",
+  "reviewedOn": "2026-11-08",
+  "reviewedLabel": "8 Nov 2026",
+  "nextUpdate": "2026-11-30",
+  "nextUpdateLabel": "30 Nov 2026",
+  "factorsRecorded": false,
+  "note": "Archived November 2026 edition, rebuilt from the live page on 10 Dec 2026. Per-factor scores and per-fact sources were not stored for this edition; from December 2026 every edition stores them.",
+  "exchanges": [
+    {
+      "id": "okx",
+      "name": "OKX",
+      "rank": 1,
+      "score": 4.8,
+      "label": "Top pick",
+      "tagline": "Best for all-in-one power users",
+      "news": "Reserves 100%+ in October",
+      "newsSource": "https://welcome.tradingrepublic.io/#exchanges",
+      "newsDate": "2026-11-08",
+      "pros": [
+        "No exchange hack on record",
+        "Monthly Proof-of-Reserves",
+        "Best support and VIP access"
+      ],
+      "cons": [
+        "Fewer coins than most",
+        "Some features vary by country"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.08%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Coins",
+          "value": "340+",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Leverage",
+          "value": "100×",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "rank": 2,
+      "score": 4.3,
+      "label": "Excellent",
+      "tagline": "Best for the deepest liquidity",
+      "news": "29 Oct hack, repayment pledged",
+      "newsSource": "https://welcome.tradingrepublic.io/#exchanges",
+      "newsDate": "2026-11-08",
+      "pros": [
+        "Deepest liquidity worldwide",
+        "Best app and trading screen",
+        "500+ coins, bots and Earn"
+      ],
+      "cons": [
+        "Oct 2026 hack, pledged covered",
+        "Your rebate here is only 5%"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.1%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Coins",
+          "value": "500+",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Leverage",
+          "value": "125×",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": "bybit",
+      "name": "Bybit",
+      "rank": 3,
+      "score": 4.2,
+      "label": "Excellent",
+      "tagline": "Best for futures and pro traders",
+      "news": "Full Dubai exchange licence (Oct)",
+      "newsSource": "https://welcome.tradingrepublic.io/#exchanges",
+      "newsDate": "2026-11-08",
+      "pros": [
+        "Second-largest spot volume",
+        "Smooth app, strong futures",
+        "P2P with GCash and Maya"
+      ],
+      "cons": [
+        "2025 hack, fully covered",
+        "Closed its Web3 wallet"
+      ],
+      "stats": [
+        {
+          "label": "Futures fee",
+          "value": "0.055%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Coins",
+          "value": "700+",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Leverage",
+          "value": "100×",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": "bitget",
+      "name": "Bitget",
+      "rank": 4,
+      "score": 3.8,
+      "label": "Good",
+      "tagline": "Best for copy trading",
+      "news": "Recovering from the Sep hack",
+      "newsSource": "https://welcome.tradingrepublic.io/#exchanges",
+      "newsDate": "2026-11-08",
+      "pros": [
+        "Biggest copy-trading community",
+        "Bitget Wallet for Web3",
+        "About $300M protection fund"
+      ],
+      "cons": [
+        "Sep 2026 hack, fund covered it",
+        "No EU MiCA licence yet"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.1%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Coins",
+          "value": "700+",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Leverage",
+          "value": "125×",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "rank": 5,
+      "score": 3.6,
+      "label": "Good",
+      "tagline": "Best for early altcoin listings",
+      "news": "Reserves around 118% (Oct)",
+      "newsSource": "https://welcome.tradingrepublic.io/#exchanges",
+      "newsDate": "2026-11-08",
+      "pros": [
+        "2,000+ coins, early listings",
+        "No hack in 2024–2026",
+        "Reserves around 118%"
+      ],
+      "cons": [
+        "Thin order books on many pairs",
+        "App can feel buggy"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.1%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Coins",
+          "value": "2,000+",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Futures fee",
+          "value": "0.05%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": "mexc",
+      "name": "MEXC",
+      "rank": 6,
+      "score": 3.4,
+      "label": "Fair",
+      "tagline": "Best for the lowest fees",
+      "news": "Cut off from US banks (6 Nov)",
+      "newsSource": "https://welcome.tradingrepublic.io/#exchanges",
+      "newsDate": "2026-11-08",
+      "pros": [
+        "Zero maker fees on spot",
+        "2,000+ coins, fast listings",
+        "High leverage on futures"
+      ],
+      "cons": [
+        "Cut off from US banks (Nov 2026)",
+        "No top-tier licence"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0%",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Coins",
+          "value": "2,000+",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        },
+        {
+          "label": "Leverage",
+          "value": "200×",
+          "source": "https://welcome.tradingrepublic.io/#exchanges",
+          "checkedOn": "2026-11-08"
+        }
+      ]
+    }
+  ]
+}
