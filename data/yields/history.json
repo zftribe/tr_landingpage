@@ -12,5 +12,179 @@
    "d": "2024",
    "r": 7.1
   }
+ ],
+ "maya-bank-maya-savings-boosted-nov-2026-promo": [
+  {
+   "d": "2026-11-09",
+   "r": 15
+  }
+ ],
+ "security-bank-peso-time-deposit-3-months": [
+  {
+   "d": "2026-11-09",
+   "r": 1.97
+  }
+ ],
+ "security-bank-peso-time-deposit-6-months": [
+  {
+   "d": "2026-11-09",
+   "r": 2.8
+  }
+ ],
+ "security-bank-peso-time-deposit-3-years": [
+  {
+   "d": "2026-11-09",
+   "r": 4.54
+  }
+ ],
+ "security-bank-peso-time-deposit-7-years": [
+  {
+   "d": "2026-11-09",
+   "r": 5.17
+  }
+ ],
+ "okx-simple-earn-usdt-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 4
+  }
+ ],
+ "okx-simple-earn-usdc-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 4.5
+  }
+ ],
+ "okx-flash-earn-hold-to-earn-usdc": [
+  {
+   "d": "2026-11-09",
+   "r": 8
+  }
+ ],
+ "bybit-easy-earn-usdt-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 2.27
+  }
+ ],
+ "bybit-easy-earn-usdt-flexible-first-100-usdt-boost": [
+  {
+   "d": "2026-11-09",
+   "r": 7.27
+  }
+ ],
+ "bybit-easy-earn-usdc-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 2.39
+  }
+ ],
+ "bybit-easy-earn-usdc-flexible-first-100-usdc-boost": [
+  {
+   "d": "2026-11-09",
+   "r": 5.39
+  }
+ ],
+ "bybit-easy-earn-usdt-fixed-60-days-vip-only": [
+  {
+   "d": "2026-11-09",
+   "r": 2.42
+  }
+ ],
+ "bybit-easy-earn-usdt-fixed-90-days-vip-only": [
+  {
+   "d": "2026-11-09",
+   "r": 2.47
+  }
+ ],
+ "bybit-easy-earn-usdt-fixed-180-days-vip-only": [
+  {
+   "d": "2026-11-09",
+   "r": 2.6
+  }
+ ],
+ "bybit-easy-earn-usdt-60-days-fixed-rate-loan": [
+  {
+   "d": "2026-11-09",
+   "r": 4.49
+  }
+ ],
+ "bybit-easy-earn-usdc-14-days-fixed-rate-loan": [
+  {
+   "d": "2026-11-09",
+   "r": 2
+  }
+ ],
+ "gate-simple-earn-usdt-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 3.16
+  }
+ ],
+ "gate-simple-earn-usdc-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 4.95
+  }
+ ],
+ "gate-simple-earn-eth-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 1.83
+  }
+ ],
+ "gate-simple-earn-usde-flexible": [
+  {
+   "d": "2026-11-09",
+   "r": 5.25
+  }
+ ],
+ "gate-simple-earn-fixed-usdt-7-days-vip2-14-boost": [
+  {
+   "d": "2026-11-09",
+   "r": 9
+  }
+ ],
+ "gate-simple-earn-fixed-usdt-30-days-vip2-14-boost": [
+  {
+   "d": "2026-11-09",
+   "r": 6
+  }
+ ],
+ "gate-idle-earn-usdt-net-deposit-boost-50-000-usdt-tier": [
+  {
+   "d": "2026-11-09",
+   "r": 5
+  }
+ ],
+ "bitget-simple-earn-flexible-usdt-promo": [
+  {
+   "d": "2026-11-09",
+   "r": 7
+  }
+ ],
+ "bitget-simple-earn-flexible-usdc-promo": [
+  {
+   "d": "2026-11-09",
+   "r": 11
+  }
+ ],
+ "bitget-simple-earn-flexible-btc": [
+  {
+   "d": "2026-11-09",
+   "r": 1
+  }
+ ],
+ "mexc-savings-flexible-usdt-boost-product-1": [
+  {
+   "d": "2026-11-09",
+   "r": 4
+  }
+ ],
+ "mexc-savings-flexible-btc": [
+  {
+   "d": "2026-11-09",
+   "r": 7
+  }
  ]
 }

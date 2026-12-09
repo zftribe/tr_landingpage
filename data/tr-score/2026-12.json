@@ -1,0 +1,393 @@
+{
+  "edition": "2026-12",
+  "editionLabel": "December 2026",
+  "sealMonth": "DEC",
+  "sealYear": "2026",
+  "reviewedOn": "2026-12-10",
+  "reviewedLabel": "10 Dec 2026",
+  "nextUpdate": "2027-01-01",
+  "nextUpdateLabel": "1 Jan 2027",
+  "exchanges": [
+    {
+      "id": "okx",
+      "name": "OKX",
+      "rank": 1,
+      "factors": {
+        "fees": 10,
+        "liquidity": 9,
+        "features": 9,
+        "safety": 10,
+        "platform": 10
+      },
+      "score": 4.8,
+      "label": "Top pick",
+      "tagline": "Best for all-in-one power users",
+      "news": "Reserves 100%+ in November",
+      "newsSource": "https://www.crypto-reporter.com/press-releases/okx-publishes-its-49th-proof-of-reserves-report-marking-more-than-four-years-of-transparency-through-every-market-cycle-133033/",
+      "newsDate": "2026-11-04",
+      "pros": [
+        "No exchange hack on record",
+        "Monthly Proof-of-Reserves",
+        "Best support and VIP access"
+      ],
+      "cons": [
+        "Fewer coins than most",
+        "Some features vary by country"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.08%",
+          "source": "https://www.okx.com/en-us/help/updates-to-global-fee-framework",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Coins",
+          "value": "500+",
+          "source": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Leverage",
+          "value": "100×",
+          "source": "https://www.okx.com/api/v5/public/instruments?instType=SWAP",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        }
+      ],
+      "factorNotes": {
+        "fees": "20% rebate on a 0.08% maker spot fee. https://www.okx.com/en-us/help/updates-to-global-fee-framework",
+        "liquidity": "Spot volume close to Bybit and Gate on CoinGecko; unchanged. https://api.coingecko.com/api/v3/exchanges (24h volume, 10 Dec 2026)",
+        "features": "About 500 spot coins, copy trading, bots, Web3 wallet, Earn; unchanged. https://www.okx.com/api/v5/public/instruments?instType=SPOT",
+        "safety": "49th monthly PoR on 4 Nov 2026: BTC 108%, ETH 101%, USDT 106%, USDC 100%. https://www.crypto-reporter.com/press-releases/okx-publishes-its-49th-proof-of-reserves-report-marking-more-than-four-years-of-transparency-through-every-market-cycle-133033/",
+        "platform": "No new evidence; carried from November. https://www.okx.com/proof-of-reserves"
+      },
+      "changes": [
+        "No factor changes; no big news since 8 Nov.",
+        "News line moved from October to November reserves (49th report).",
+        "Coins stat 340+ to 500+: OKX's own API lists about 500 spot base coins."
+      ]
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "rank": 2,
+      "factors": {
+        "fees": 6,
+        "liquidity": 10,
+        "features": 10,
+        "safety": 8,
+        "platform": 9
+      },
+      "score": 4.3,
+      "label": "Excellent",
+      "tagline": "Best for the deepest liquidity",
+      "news": "Hack covered; reserve fund at half",
+      "newsSource": "https://en.cryptonomist.ch/2026/12/03/richard-teng-binance/",
+      "newsDate": "2026-12-03",
+      "pros": [
+        "Deepest liquidity worldwide",
+        "Best app and trading screen",
+        "500+ coins, bots and Earn"
+      ],
+      "cons": [
+        "Oct 2026 hack, SAFU half-full",
+        "Your rebate here is only 5%"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.1%",
+          "source": "https://www.binance.com/en/support/faq/detail/115000583311",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Coins",
+          "value": "500+",
+          "source": "https://api.binance.com/api/v3/exchangeInfo",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Leverage",
+          "value": "125×",
+          "source": "https://www.binance.com/en/futures/trading-rules/perpetual/leverage-margin",
+          "checkedOn": "2026-11-08",
+          "carried": true,
+          "note": "Carried from the November 2026 edition (last read 8 Nov); the page is rendered by script and was not re-read on 10 Dec. Re-check next edition."
+        }
+      ],
+      "factorNotes": {
+        "fees": "Regular spot fee 0.1% maker/taker; 5% rebate unchanged. https://www.binance.com/en/support/faq/detail/115000583311",
+        "liquidity": "Still far ahead: about 161k BTC 24h volume vs 21k-37k for the rest. https://api.coingecko.com/api/v3/exchanges (24h volume, 10 Dec 2026)",
+        "features": "About 540 spot coins plus bots, Earn, Web3 wallet. https://api.binance.com/api/v3/exchangeInfo",
+        "safety": "Hack of 29 Oct covered with company funds; SAFU at $500M of a $1B target; new reserve proof pending independent check, so held at 8. https://en.cryptonomist.ch/2026/12/03/richard-teng-binance/",
+        "platform": "No new evidence; carried from November."
+      },
+      "changes": [
+        "No factor changes: the hack was already scored in November; December adds no new hack and no clear fix (SAFU still half-full).",
+        "Con line reworded: 'pledged covered' to 'SAFU half-full' (SAFU $500M of $1B, 3 Dec).",
+        "Leverage 125x carried: could not verify bracket limits without an account."
+      ]
+    },
+    {
+      "id": "bybit",
+      "name": "Bybit",
+      "rank": 3,
+      "factors": {
+        "fees": 7,
+        "liquidity": 9,
+        "features": 8,
+        "safety": 9,
+        "platform": 9
+      },
+      "score": 4.2,
+      "label": "Excellent",
+      "tagline": "Best for futures and pro traders",
+      "news": "Audited reserves 1:1 (24 Nov snapshot)",
+      "newsSource": "https://www.bybit.com/common-static/cht-static/por/Bybit_PoR_Audit_2026_Dec_1.pdf",
+      "newsDate": "2026-12-01",
+      "pros": [
+        "Deep order books, big volume",
+        "Smooth app, strong futures",
+        "P2P with GCash and Maya"
+      ],
+      "cons": [
+        "2025 hack, fully covered",
+        "Closed its Web3 wallet"
+      ],
+      "stats": [
+        {
+          "label": "Futures fee",
+          "value": "0.055%",
+          "source": "https://www.bybit.com/en/help-center/article/Perpetual-Futures-Contract-Fees-Explained",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Coins",
+          "value": "700+",
+          "source": "https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Leverage",
+          "value": "150×",
+          "source": "https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=BTCUSDT",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        }
+      ],
+      "factorNotes": {
+        "fees": "Non-VIP USDT perp taker 0.055% / maker 0.02%; 15% discount unchanged. https://www.bybit.com/en/help-center/article/Perpetual-Futures-Contract-Fees-Explained",
+        "liquidity": "Spot volume level with OKX and Gate. https://api.coingecko.com/api/v3/exchanges (24h volume, 10 Dec 2026)",
+        "features": "About 848 perp base coins and 382 spot coins; copy trading, Earn, no Web3 wallet. https://api.bybit.com/v5/market/instruments-info?category=linear&limit=1000",
+        "safety": "Hacken-verified PoR, 42nd report (24 Nov snapshot) shows reserves 1:1 or better; Dubai spot licence Oct. USDe data not shown in Nov report. https://www.bybit.com/common-static/cht-static/por/Bybit_PoR_Audit_2026_Dec_1.pdf",
+        "platform": "No new evidence; carried from November."
+      },
+      "changes": [
+        "No factor changes.",
+        "Leverage stat 100x to 150x: Bybit's API shows BTCUSDT max 150x.",
+        "Pro 'Second-largest spot volume' replaced: CoinGecko now shows Gate, Bybit and OKX within 10% of each other.",
+        "News line moved from Dubai licence (Oct) to November audited reserves."
+      ]
+    },
+    {
+      "id": "bitget",
+      "name": "Bitget",
+      "rank": 4,
+      "factors": {
+        "fees": 6,
+        "liquidity": 7,
+        "features": 9,
+        "safety": 7,
+        "platform": 9
+      },
+      "score": 3.8,
+      "label": "Good",
+      "tagline": "Best for copy trading",
+      "news": "Reserves 124% in November report",
+      "newsSource": "https://www.coinedition.com/bitget-expands-proof-of-reserves-to-47-assets-reports-124-reserve-ratio/",
+      "newsDate": "2026-12-07",
+      "pros": [
+        "Biggest copy-trading community",
+        "Bitget Wallet for Web3",
+        "About $300M protection fund"
+      ],
+      "cons": [
+        "Sep 2026 hack, fund covered it",
+        "No EU MiCA licence yet"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.1%",
+          "source": "https://www.bitget.com/fee",
+          "checkedOn": "2026-11-08",
+          "carried": true,
+          "note": "Carried from the November 2026 edition (last read 8 Nov); the page is rendered by script and was not re-read on 10 Dec. Re-check next edition."
+        },
+        {
+          "label": "Coins",
+          "value": "700+",
+          "source": "https://www.bitget.com/markets",
+          "checkedOn": "2026-11-08",
+          "carried": true,
+          "note": "Carried from the November 2026 edition (last read 8 Nov); the page is rendered by script and was not re-read on 10 Dec. Re-check next edition."
+        },
+        {
+          "label": "Leverage",
+          "value": "150×",
+          "source": "https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        }
+      ],
+      "factorNotes": {
+        "fees": "No rebate; spot fee carried at 0.1% (fee page not readable by tool). Carried from November.",
+        "liquidity": "About 21k BTC 24h volume, near MEXC and below the top four. https://api.coingecko.com/api/v3/exchanges (24h volume, 10 Dec 2026)",
+        "features": "Copy trading and Web3 wallet unchanged; November PoR now covers 47 assets. https://www.coinedition.com/bitget-expands-proof-of-reserves-to-47-assets-reports-124-reserve-ratio/",
+        "safety": "Nov PoR 124% (Oct 115%, Sep 131%); protection fund back above $300M (30 Sep); MiCA not yet granted. https://www.coinedition.com/bitget-expands-proof-of-reserves-to-47-assets-reports-124-reserve-ratio/",
+        "platform": "No new evidence; carried from November."
+      },
+      "changes": [
+        "No factor changes: no new hack, licence or ban since 8 Nov.",
+        "News line moved from hack recovery to November reserves (124%, 7 Dec).",
+        "Leverage stat 125x to 150x: Bitget API shows BTCUSDT max 150x."
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Gate",
+      "rank": 5,
+      "factors": {
+        "fees": 8,
+        "liquidity": 6,
+        "features": 9,
+        "safety": 8,
+        "platform": 6
+      },
+      "score": 3.7,
+      "label": "Good",
+      "tagline": "Best for early altcoin listings",
+      "news": "SOC 2 Type II audit done (1 Dec)",
+      "newsSource": "https://www.theblock.co/press-releases/gate-completes-independent-soc-2-type-ii-audit-advancing-its-global-security-and-compliance-framework-to-higher-international-standards-448252",
+      "newsDate": "2026-12-01",
+      "pros": [
+        "1,900+ coins, early listings",
+        "No hack in 2024–2026",
+        "Reserves around 118%"
+      ],
+      "cons": [
+        "Thin order books on many pairs",
+        "App can feel buggy"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0.1%",
+          "source": "https://www.gate.com/fee",
+          "checkedOn": "2026-11-08",
+          "carried": true,
+          "note": "Carried from the November 2026 edition (last read 8 Nov); the page is rendered by script and was not re-read on 10 Dec. Re-check next edition."
+        },
+        {
+          "label": "Coins",
+          "value": "1,900+",
+          "source": "https://api.gateio.ws/api/v4/spot/currency_pairs",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Futures fee",
+          "value": "0.05%",
+          "source": "https://www.gate.com/fee",
+          "checkedOn": "2026-11-08",
+          "carried": true,
+          "note": "Carried from the November 2026 edition (last read 8 Nov); the page is rendered by script and was not re-read on 10 Dec. Re-check next edition."
+        }
+      ],
+      "factorNotes": {
+        "fees": "20% rebate unchanged; base fee stats carried (Gate API shows 0.2% default spot and 0.075% taker on BTC futures, so please check). https://api.gateio.ws/api/v4/spot/currency_pairs",
+        "liquidity": "Spot volume near Bybit, but order books thin on small pairs; unchanged. https://api.coingecko.com/api/v3/exchanges (24h volume, 10 Dec 2026)",
+        "features": "About 1,965 tradable spot coins. https://api.gateio.ws/api/v4/spot/currency_pairs",
+        "safety": "PoR 118.49% (18 Oct), PoSEC cold-storage cover 104.58% (4 Nov, audit pending), SOC 2 Type II (1 Dec, company press release). https://www.theblock.co/press-releases/gate-completes-independent-soc-2-type-ii-audit-advancing-its-global-security-and-compliance-framework-to-higher-international-standards-448252",
+        "platform": "No new evidence; carried from November."
+      },
+      "changes": [
+        "Safety 7 to 8: SOC 2 Type II attestation (1 Dec) and cold-storage cover 104.58% (4 Nov). Company-reported, so only +1.",
+        "Coins stat 2,000+ to 1,900+ (and pro line): Gate API lists about 1,965 tradable spot coins.",
+        "Spot and futures fee stats carried; Gate API figures differ from the card and could not be reconciled.",
+        "Score 3.6 to 3.7; label stays Good."
+      ]
+    },
+    {
+      "id": "mexc",
+      "name": "MEXC",
+      "rank": 6,
+      "factors": {
+        "fees": 10,
+        "liquidity": 6,
+        "features": 8,
+        "safety": 3,
+        "platform": 6
+      },
+      "score": 3.3,
+      "label": "Fair",
+      "tagline": "Best for the lowest fees",
+      "news": "US bank cut-off starts about 10 Dec",
+      "newsSource": "https://www.coingabbar.com/en/mexc-news-today-fincen-order-us-banks-mx-token-price-watch",
+      "newsDate": "2026-11-06",
+      "pros": [
+        "Zero maker fees on spot",
+        "1,200+ coins, fast listings",
+        "High leverage on futures"
+      ],
+      "cons": [
+        "Cut off from US banks (Nov 2026)",
+        "No top-tier licence"
+      ],
+      "stats": [
+        {
+          "label": "Spot fee",
+          "value": "0%",
+          "source": "https://www.mexc.com/fee",
+          "checkedOn": "2026-11-08",
+          "carried": true,
+          "note": "Carried from the November 2026 edition (last read 8 Nov); the page is rendered by script and was not re-read on 10 Dec. Re-check next edition."
+        },
+        {
+          "label": "Coins",
+          "value": "1,200+",
+          "source": "https://api.mexc.com/api/v3/exchangeInfo",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        },
+        {
+          "label": "Leverage",
+          "value": "500×",
+          "source": "https://contract.mexc.com/api/v1/contract/detail",
+          "checkedOn": "2026-12-10",
+          "carried": false
+        }
+      ],
+      "factorNotes": {
+        "fees": "20% rebate unchanged; zero maker fee seen on listed pairs, taker above 0. Carried. https://api.mexc.com/api/v3/exchangeInfo",
+        "liquidity": "About 21k BTC 24h volume; unchanged. https://api.coingecko.com/api/v3/exchanges (24h volume, 10 Dec 2026)",
+        "features": "About 1,224 spot coins; BTC futures up to 500x. https://api.mexc.com/api/v3/exchangeInfo",
+        "safety": "FinCEN order (announced 6 Nov, Federal Register 10 Nov) bars US institutions from moving funds to or from MEXC; effective about 10 Dec. Reported by crypto news; FinCEN page not checked. https://www.coingabbar.com/en/mexc-news-today-fincen-order-us-banks-mx-token-price-watch",
+        "platform": "No new evidence; carried from November."
+      },
+      "changes": [
+        "Safety 4 to 3: the FinCEN order moves from announced to in force around 10 Dec.",
+        "Score 3.4 to 3.3; label stays Fair.",
+        "Coins stat and pro line 2,000+ to 1,200+: MEXC API lists about 1,224 spot coins.",
+        "Leverage 200x to 500x: MEXC API shows BTC_USDT max 500x (some contracts 1000x)."
+      ]
+    }
+  ]
+}
