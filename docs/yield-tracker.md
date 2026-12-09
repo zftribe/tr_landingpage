@@ -51,6 +51,11 @@ Only **USDT, USDC and USDG** (George, 9 Nov 2026). The build drops every other c
 5. **Date everything:** `checkedOn` is the day you read the page. Rows older than 35 days (PH) or 16 days (crypto) show "Needs re-check" on the page.
 
 ## Refresh procedure (what the scheduled tasks do)
+> **Since 10 Dec 2026 Antigravity owns the refreshes** on a cloud schedule, with a format guard and auto-merge on green.
+> The current procedure is `docs/figures/ANTIGRAVITY-JOB.md` (brief) and `docs/figures/RUNBOOK.md` (schedule, guard, health
+> checks). It replaces steps 1, 7, 8 and 9 below; the source rules in steps 2–6 still apply. History: run
+> `node scripts/figures/append-history.js` after editing the data instead of step 3 by hand.
+
 1. Make a fresh worktree from `origin/main` on a new branch `claude/yields-refresh-YYYY-MM-DD`. Never work in the shared folder, and never push to `main`.
 2. For each row in the files for this refresh (PH or crypto), open its `source` and re-read the rate, cap, promo dates and conditions. Look for new promos on the providers' official promo or announcement pages.
 3. Before changing a rate, append the old `{ d: checkedOn, r: rate }` to `history.json` under the row's id.
