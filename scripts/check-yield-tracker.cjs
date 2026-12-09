@@ -1,10 +1,12 @@
 /* Run with: node scripts/check-yield-tracker.cjs
-   Fixed-date regressions use the checked-in public dataset; fixtures never alter it. */
+   Fixed-date regressions use a frozen copy of the public dataset (scripts/fixtures/yields-2026-11-10.json, the live
+   yields.json of 10 Nov 2026), so scheduled figure refreshes that end promos or change rates don't break the maths tests.
+   Set YIELDS=public/yield-tracker/yields.json to run them against the current data instead. */
 'use strict';
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const M = require('../public/yield-tracker/tracker-math.js');
-const data = require('../public/yield-tracker/yields.json');
+const data = require(process.env.YIELDS ? path.resolve(process.env.YIELDS) : './fixtures/yields-2026-11-10.json');
 const { rows, rules } = data;
 const today = '2026-11-10';
 const fx = rules.fx.usdphp;
