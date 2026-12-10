@@ -238,7 +238,7 @@
   "product": "Easy Earn - USDT flexible",
   "category": "cex",
   "currency": "USDT",
-  "rate": 1.32,
+  "rate": 1.33,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "standard",
@@ -252,19 +252,19 @@
   "eligibility": "all users",
   "conditions": "Rate that applies above the first 100 USDT; redeem any time.",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=USDT",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "estimateApr \"1.32%\"; tierAprDetails: 0-100 = 6.32%, 100+ = 1.32%",
-  "note": ""
+  "evidence": "Bybit Easy Earn page Flexible Term: <= 100 USDT = 6.33%, > 100 USDT = 1.33%",
+  "note": "Read from the Bybit Easy Earn page (api.bybit.com is blocked from Cloud VM US IP)."
  },
  {
   "provider": "Bybit",
   "product": "Easy Earn - USDT flexible (first 100 USDT boost)",
   "category": "cex",
   "currency": "USDT",
-  "rate": 6.32,
+  "rate": 6.33,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "promo",
@@ -272,25 +272,25 @@
   "promoEnds": null,
   "cap": 100,
   "capText": "first 100 USDT",
-  "rateAfterCap": 1.32,
+  "rateAfterCap": 1.33,
   "lockup": "flexible",
   "tenorDays": null,
   "eligibility": "all users",
   "conditions": "Boosted tier on the first 100 USDT per user.",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin. The boost is a reward-funded tier and Bybit can change it.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=USDT",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "tierAprDetails min 0 max 100 estimateApr \"6.32%\" (5% reward + 1.32% base per page data feed); subscribe_end_at 4102358459 (no real end)",
-  "note": "No end date shown by the exchange (end timestamp is year 2099)."
+  "evidence": "Bybit Easy Earn page Flexible Term Tier APR tooltip: <= 100 USDT = 6.33%, > 100 USDT = 1.33%",
+  "note": "No end date shown by the exchange. Read from the Bybit Easy Earn page."
  },
  {
   "provider": "Bybit",
   "product": "Easy Earn - USDC flexible",
   "category": "cex",
   "currency": "USDC",
-  "rate": 1.69,
+  "rate": 1.6,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "standard",
@@ -304,19 +304,19 @@
   "eligibility": "all users",
   "conditions": "Rate above the first 100 USDC.",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=USDC",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "estimateApr \"1.69%\"; tiers 0-100 = 4.69%, 100+ = 1.69%",
-  "note": ""
+  "evidence": "Bybit Easy Earn page Flexible Term: <= 100 USDC = 4.60%, > 100 USDC = 1.60%",
+  "note": "Read from the Bybit Easy Earn page (api.bybit.com is blocked from Cloud VM US IP)."
  },
  {
   "provider": "Bybit",
   "product": "Easy Earn - USDC flexible (first 100 USDC boost)",
   "category": "cex",
   "currency": "USDC",
-  "rate": 4.69,
+  "rate": 4.6,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "promo",
@@ -324,18 +324,18 @@
   "promoEnds": null,
   "cap": 100,
   "capText": "first 100 USDC",
-  "rateAfterCap": 1.69,
+  "rateAfterCap": 1.6,
   "lockup": "flexible",
   "tenorDays": null,
   "eligibility": "all users",
   "conditions": "Boosted tier on first 100 USDC.",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=USDC",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "tierAprDetails min 0 max 100 estimateApr \"4.69%\"",
-  "note": "No end date shown."
+  "evidence": "Bybit Easy Earn page Flexible Term Tier APR tooltip: <= 100 USDC = 4.60%, > 100 USDC = 1.60%",
+  "note": "No end date shown. Read from the Bybit Easy Earn page."
  },
  {
   "provider": "Bybit",
@@ -356,12 +356,12 @@
   "eligibility": "all users",
   "conditions": "Rate above first 0.003 BTC.",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=BTC",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "estimateApr \"0.1%\"; tiers 0-0.003 = 0.4%, above = 0.1%",
-  "note": ""
+  "evidence": "Bybit Easy Earn page Flexible Term: <= 0.003 BTC = 0.40%, > 0.003 BTC = 0.10%",
+  "note": "Read from the Bybit Easy Earn page (api.bybit.com is blocked from Cloud VM US IP)."
  },
  {
   "provider": "Bybit",
@@ -382,12 +382,12 @@
   "eligibility": "all users",
   "conditions": "",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=BTC",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "tierAprDetails 0-0.003 = \"0.4%\"",
-  "note": "No end date shown."
+  "evidence": "Bybit Easy Earn page Flexible Term Tier APR tooltip: <= 0.003 BTC = 0.40%",
+  "note": "No end date shown. Read from the Bybit Easy Earn page."
  },
  {
   "provider": "Bybit",
@@ -408,12 +408,12 @@
   "eligibility": "all users",
   "conditions": "",
   "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
-  "source": "https://api.bybit.com/v5/earn/product?category=FlexibleSaving&coin=ETH",
-  "method": "api",
+  "source": "https://www.bybit.com/en/earn/easy-earn/",
+  "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "estimateApr \"0.8%\", hasTieredApr false",
-  "note": ""
+  "evidence": "Bybit Easy Earn page Flexible Term: ETH 0.80% flat",
+  "note": "Read from the Bybit Easy Earn page (api.bybit.com is blocked from Cloud VM US IP)."
  },
  {
   "provider": "Bybit",
@@ -576,7 +576,7 @@
   "product": "Easy Earn - USDT 180 days fixed-rate loan",
   "category": "cex",
   "currency": "USDT",
-  "rate": 5.0,
+  "rate": 3.5,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "standard",
@@ -594,7 +594,7 @@
   "method": "page",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "Bybit page data feed get-easy-earn-product-list: USDT product_type 21 is_fixed_term_loan_coin_product true, term 180, apy 5.00% (the 9 Nov read showed a 60-day 4.49% loan; it is no longer listed)",
+  "evidence": "Bybit Easy Earn page Fixed Rate Loan: USDT 180 days 3.50%",
   "note": "Included because it is a headline stablecoin fixed rate."
  },
  {
@@ -654,7 +654,7 @@
   "product": "Simple Earn - USDT flexible",
   "category": "cex",
   "currency": "USDT",
-  "rate": 1.3,
+  "rate": 1.28,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "standard",
@@ -672,15 +672,15 @@
   "method": "api",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "est_rate \"0.0130\" for USDT",
-  "note": "est_rate is a decimal: the floor value 0.0010 matches min_rate 0.00000011 x 8760 hours = 0.1%, so 0.0130 = 1.30%. Interest is now paid daily (Gate notice 9 Dec 2026)."
+  "evidence": "est_rate \"0.0128\" for USDT",
+  "note": "est_rate is a decimal: the floor value 0.0010 matches min_rate 0.00000011 x 8760 hours = 0.1%, so 0.0128 = 1.28%. Interest is now paid daily (Gate notice 9 Dec 2026)."
  },
  {
   "provider": "Gate",
   "product": "Simple Earn - USDC flexible",
   "category": "cex",
   "currency": "USDC",
-  "rate": 1.22,
+  "rate": 1.23,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "standard",
@@ -698,7 +698,7 @@
   "method": "api",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "est_rate \"0.0122\" for USDC",
+  "evidence": "est_rate \"0.0123\" for USDC",
   "note": "est_rate is a decimal, see USDT row."
  },
  {
@@ -732,7 +732,7 @@
   "product": "Simple Earn - ETH flexible",
   "category": "cex",
   "currency": "ETH",
-  "rate": 1.7,
+  "rate": 1.82,
   "rateBasis": "APR",
   "upTo": false,
   "kind": "standard",
@@ -750,7 +750,7 @@
   "method": "api",
   "checkedOn": "2026-12-10",
   "verified": true,
-  "evidence": "est_rate \"0.0170\" for ETH",
+  "evidence": "est_rate \"0.0182\" for ETH",
   "note": "est_rate is a decimal, see USDT row."
  },
  {
@@ -803,8 +803,8 @@
   "checkedOn": "2026-12-10",
   "verified": true,
   "evidence": "Announcement 7 Dec 2026: USDT 14-Day Fixed Term, net deposit >= 100,000 USDT, rate-up principal cap 100,000 USDT, standard 3.70% + 6.30% = 10.00%; event 7 Dec 08:00 to 21 Dec 08:00 UTC",
-  "note": "After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.30% from the Gate API, 10 Dec) for the 12-month figure.",
-  "rateAfterPromo": 1.3
+  "note": "After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.28% from the Gate API, 10 Dec) for the 12-month figure.",
+  "rateAfterPromo": 1.28
  },
  {
   "provider": "Gate",
@@ -830,8 +830,8 @@
   "checkedOn": "2026-12-10",
   "verified": true,
   "evidence": "Announcement 9 Dec 2026, Event 2: USDT 14 Days 6% APR, max subscription 20,000 USDT; net deposit >= 1,000 USDT during the event; event 9 Dec 06:00 to 13 Dec 08:00 UTC",
-  "note": "Simple Earn data in the notice was updated 9 Dec 2026; the actual APR is subject to the subscription page. After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.30% from the Gate API, 10 Dec) for the 12-month figure.",
-  "rateAfterPromo": 1.3
+  "note": "Simple Earn data in the notice was updated 9 Dec 2026; the actual APR is subject to the subscription page. After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.28% from the Gate API, 10 Dec) for the 12-month figure.",
+  "rateAfterPromo": 1.28
  },
  {
   "provider": "Gate",
