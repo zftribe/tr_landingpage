@@ -50,13 +50,21 @@ Nothing else. No CSS, no markup, no scripts, no copy outside the figures.
    node scripts/yields/build.js
    node scripts/tr-score/apply.js --check
    node scripts/check-yield-tracker.cjs
+   node scripts/figures/append-history.js origin/main
    node scripts/figures/check-data-only.js origin/main
+   node scripts/figures/check-evidence.js origin/main
    npm run build && (npx next start -p 3001 &)  then
    node scripts/figures/layout-guard.mjs --candidate http://localhost:3001 --out output/figures-guard
    ```
    (Playwright: `npm i --no-save playwright@1` and `npx playwright install chromium` in the worktree.)
-5. **Evidence note** `docs/figures/runs/<job>.md`: a table of every changed figure, `old → new | source URL | date read`,
-   the rows you could not read and why, and the guard result lines.
+5. **Evidence note** `docs/figures/runs/<job>.md` (write it before the guards; `check-evidence.js` reads it): a table of
+   every changed figure, `old → new | source URL | date read`, the rows you could not read and why, and the guard result
+   lines. Each changed yield row appears as `Provider · Product` with its new rate; each TR Score change as a line with the
+   exchange name and `old → new` score; the edition (e.g. `2027-01`) is named. `check-evidence.js` fails the run otherwise.
+   Over 30 % is allowed only on a capped promo (`kind: promo` with `cap` or `capText`); anything else is BLOCKED.
+
+**Practice runs** (Claude's training simulations): branch `sim/figures-<scope>-<date>` instead of `agy/figures-`. Same
+checks, never auto-merged; Claude grades and closes them.
 6. **Commit** `Figures <scope> <YYYY-MM-DD>: N figures changed`, push the branch, open a PR to `main` titled the same, with the
    evidence table as the body. Do not merge it yourself.
 7. **HQ:** post `[READY] job=<job> pr=<url> changed=<N> guard=PASS` with the 400 px and 1280 px `#exchanges` and tracker

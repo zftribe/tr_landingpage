@@ -1,7 +1,9 @@
 # Figures format guard (TR Score on Home #exchanges + Yield Tracker).
 # Runs on every PR that touches figure data or the pages that show them, and on demand.
 #   1. data: schema and sync checks (TR Score edition, yields build, maths regression).
-#      On figures branches (agy/figures-*, */figures-refresh-*) the PR must also change figure files only.
+#      On figures branches (agy/figures-*, sim/figures-*, */figures-refresh-*) the PR must also change figure files only,
+#      and every changed figure must carry evidence (scripts/figures/check-evidence.js).
+#      sim/figures-* = Antigravity practice runs: same checks, never auto-merged (close them after grading).
 #   2. layout: builds the PR, then compares it with the live site (the last good capture) at 400 and 1280 px.
 # A red check means the PR must not be merged. Antigravity posts BLOCKED on HQ instead of publishing.
 name: Figures guard
@@ -43,8 +45,14 @@ jobs:
       - name: Yield maths regression
         run: node scripts/check-yield-tracker.cjs
       - name: Figures PR changes figures only
-        if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'agy/figures-') || contains(github.head_ref, 'figures-refresh-'))
+        if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'agy/figures-') || startsWith(github.head_ref, 'sim/figures-') || contains(github.head_ref, 'figures-refresh-'))
         run: node scripts/figures/check-data-only.js origin/${{ github.base_ref }}
+      # Every changed figure: new read date, https source, old value kept in history, named in the run's evidence note.
+      - name: Every changed figure has evidence
+        if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'agy/figures-') || startsWith(github.head_ref, 'sim/figures-') || contains(github.head_ref, 'figures-refresh-'))
+        run: node scripts/figures/check-evidence.js origin/${{ github.base_ref }}
+      - name: Evidence check self-test (replay of the 10 Dec run + 8 bad runs)
+        run: bash scripts/figures/test-evidence.sh
 
   layout:
     needs: data
