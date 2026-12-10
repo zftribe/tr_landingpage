@@ -35,6 +35,11 @@ Nothing else. No CSS, no markup, no scripts, no copy outside the figures.
    - Yield rows: open each row's `source` (official page or public API only; never a blog or comparison site). Re-read the
      rate, tiers, cap, promo dates and conditions. `checkedOn` = today only on rows you actually re-read. A page you cannot read
      stays unchanged (old `checkedOn`; the page then shows "Needs re-check" honestly). Never invent a number.
+     Cloud VM (US IP): `api.bybit.com` is blocked, so read Bybit flexible/fixed rows from https://www.bybit.com/en/earn/easy-earn/
+     (the page lists each product with its APR; record that page as the row's `source` for that read). OKX Simple Earn Fixed
+     and Bitget savings pages are geo-restricted: leave those rows and list them under Could not read.
+     Same-day re-read (row already dated today): commit the corrected rate on the same date, no history point; list it in
+     the note.
    - Before changing a rate, append the old `{ "d": <old checkedOn>, "r": <old rate> }` to `history.json` under the row id
      (`node scripts/yields/build.js` prints the ids).
    - `ph`: also inflation (BSP home page key rates / PSA release; append the month to `inflation.history`), BSP policy rate,

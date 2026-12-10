@@ -26,5 +26,6 @@ SD='const f="data/yields/cex.json",a=require("./"+f);const r=a.find(x=>x.provide
 CASE_BASE=$GOOD run pass "same-day correction listed in note" J "$SD"';require("fs").writeFileSync("docs/figures/runs/sameday.md","| cex | Gate · Simple Earn - USDT flexible | 1.3% | 1.29% | https://api.gateio.ws/api/v4/earn/uni/rate | 2026-12-10 |\n")'
 CASE_BASE=$GOOD run fail "same-day correction missing from note" J "$SD"';require("fs").writeFileSync("docs/figures/runs/sameday.md","nothing changed\n")'
 CASE_BASE=$GOOD run fail "same-day correction, no note at all" J "$SD"
+CASE_BASE=$GOOD run fail "same-day correction adds a stale history point" J "$SD"';require("fs").writeFileSync("docs/figures/runs/sameday.md","| cex | Gate · Simple Earn - USDT flexible | 1.3% | 1.29% | https://api.gateio.ws/api/v4/earn/uni/rate | 2026-12-10 |\n");const f2="data/yields/history.json",h=require("./"+f2);h["gate-simple-earn-usdt-flexible"].push({d:"2026-12-10",r:1.3});require("fs").writeFileSync(f2,JSON.stringify(h,null,1))'
 git checkout -q HEAD -- data docs
-[ $fails -eq 0 ] && echo "Evidence self-test: PASS (12/12)" || { echo "Evidence self-test: FAIL ($fails of 12)"; exit 1; }
+[ $fails -eq 0 ] && echo "Evidence self-test: PASS (13/13)" || { echo "Evidence self-test: FAIL ($fails of 13)"; exit 1; }
