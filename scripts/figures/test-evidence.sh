@@ -9,7 +9,7 @@ cp "$ROOT/scripts/figures/check-evidence.js" "$WT/scripts/figures/check-evidence
 cd "$WT"; fails=0
 J(){ node -e "$1"; }
 run(){ want=$1; name=$2; shift 2; git checkout -q HEAD -- data docs; "$@" >/dev/null 2>&1
-  out=$(node scripts/figures/check-evidence.js "$BASE" --today 2026-12-10 2>&1); code=$?
+  out=$(node scripts/figures/check-evidence.js "${CASE_BASE:-$BASE}" --today 2026-12-10 2>&1); code=$?; rm -f docs/figures/runs/sameday.md
   if { [ "$want" = pass ] && [ $code -eq 0 ]; } || { [ "$want" = fail ] && [ $code -ne 0 ]; }; then echo "ok   $name"; else echo "BAD  $name (exit $code)"; echo "$out" | head -5; fails=$((fails+1)); fi; }
 W='require("fs").writeFileSync(f,JSON.stringify(a,null,1))'
 run pass "real 10 Dec run" true
@@ -21,5 +21,10 @@ run fail "no evidence note" git rm -q docs/figures/runs/figures-refresh-2026-12-
 run fail "score moved, note stale" J 'const f="data/tr-score/2026-12.json",a=require("./"+f);const x=a.exchanges[1];x.factors.fees=Math.min(10,x.factors.fees+1);x.score=4.4;x.factorNotes.fees="Fee cut https://www.binance.com/en/fee";'"$W"
 run fail "note omits a changed row" sed -i '/Security Bank · Peso Time Deposit - 3 months/d' docs/figures/runs/figures-refresh-2026-12-10.md
 run fail "source not https" J 'const f="data/yields/usd.json",a=require("./"+f);a[0].source="bdo blog";a[0].checkedOn="2026-12-10";'"$W"
+# Same-day re-read: base = the 10 Dec run itself (rows already dated 2026-12-10), corrected again on 10 Dec.
+SD='const f="data/yields/cex.json",a=require("./"+f);const r=a.find(x=>x.provider=="Gate"&&x.product=="Simple Earn - USDT flexible");r.rate=1.29;'"$W"
+CASE_BASE=$GOOD run pass "same-day correction listed in note" J "$SD"';require("fs").writeFileSync("docs/figures/runs/sameday.md","| cex | Gate · Simple Earn - USDT flexible | 1.3% | 1.29% | https://api.gateio.ws/api/v4/earn/uni/rate | 2026-12-10 |\n")'
+CASE_BASE=$GOOD run fail "same-day correction missing from note" J "$SD"';require("fs").writeFileSync("docs/figures/runs/sameday.md","nothing changed\n")'
+CASE_BASE=$GOOD run fail "same-day correction, no note at all" J "$SD"
 git checkout -q HEAD -- data docs
-[ $fails -eq 0 ] && echo "Evidence self-test: PASS (9/9)" || { echo "Evidence self-test: FAIL ($fails)"; exit 1; }
+[ $fails -eq 0 ] && echo "Evidence self-test: PASS (12/12)" || { echo "Evidence self-test: FAIL ($fails of 12)"; exit 1; }
