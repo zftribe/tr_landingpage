@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T17:13:06.365Z",
+ "generated": "2026-12-10T07:43:18.737Z",
  "checked": {
   "ph": "2026-12-10",
   "crypto": "2026-12-10"
@@ -6056,7 +6056,7 @@
    "product": "Easy Earn - USDT 180 days fixed-rate loan",
    "category": "cex",
    "currency": "USDT",
-   "rate": 5,
+   "rate": 3.5,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "standard",
@@ -6074,7 +6074,7 @@
    "method": "page",
    "checkedOn": "2026-12-10",
    "verified": true,
-   "evidence": "Bybit page data feed get-easy-earn-product-list: USDT product_type 21 is_fixed_term_loan_coin_product true, term 180, apy 5.00% (the 9 Nov read showed a 60-day 4.49% loan; it is no longer listed)",
+   "evidence": "Bybit Easy Earn page: Fixed Rate Loan - 180 Days USDT 3.50% APR",
    "note": "Included because it is a headline stablecoin fixed rate.",
    "id": "bybit-easy-earn-usdt-180-days-fixed-rate-loan",
    "stablecoin": true,
@@ -6083,7 +6083,7 @@
    "history": [
     {
      "d": "2026-12-10",
-     "r": 5
+     "r": 3.5
     }
    ]
   },
@@ -6165,7 +6165,7 @@
    "product": "Simple Earn - USDT flexible",
    "category": "cex",
    "currency": "USDT",
-   "rate": 1.3,
+   "rate": 1.29,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "standard",
@@ -6183,8 +6183,8 @@
    "method": "api",
    "checkedOn": "2026-12-10",
    "verified": true,
-   "evidence": "est_rate \"0.0130\" for USDT",
-   "note": "est_rate is a decimal: the floor value 0.0010 matches min_rate 0.00000011 x 8760 hours = 0.1%, so 0.0130 = 1.30%. Interest is now paid daily (Gate notice 9 Dec 2026).",
+   "evidence": "est_rate \"0.0129\" for USDT",
+   "note": "est_rate is a decimal: the floor value 0.0010 matches min_rate 0.00000011 x 8760 hours = 0.1%, so 0.0129 = 1.29%. Interest is now paid daily (Gate notice 9 Dec 2026).",
    "id": "gate-simple-earn-usdt-flexible",
    "stablecoin": true,
    "strings": false,
@@ -6196,7 +6196,7 @@
     },
     {
      "d": "2026-12-10",
-     "r": 1.3
+     "r": 1.29
     }
    ]
   },
@@ -6205,7 +6205,7 @@
    "product": "Simple Earn - USDC flexible",
    "category": "cex",
    "currency": "USDC",
-   "rate": 1.22,
+   "rate": 1.23,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "standard",
@@ -6223,7 +6223,7 @@
    "method": "api",
    "checkedOn": "2026-12-10",
    "verified": true,
-   "evidence": "est_rate \"0.0122\" for USDC",
+   "evidence": "est_rate \"0.0123\" for USDC",
    "note": "est_rate is a decimal, see USDT row.",
    "id": "gate-simple-earn-usdc-flexible",
    "stablecoin": true,
@@ -6236,7 +6236,7 @@
     },
     {
      "d": "2026-12-10",
-     "r": 1.22
+     "r": 1.23
     }
    ]
   },
@@ -6264,8 +6264,8 @@
    "checkedOn": "2026-12-10",
    "verified": true,
    "evidence": "Announcement 7 Dec 2026: USDT 14-Day Fixed Term, net deposit >= 100,000 USDT, rate-up principal cap 100,000 USDT, standard 3.70% + 6.30% = 10.00%; event 7 Dec 08:00 to 21 Dec 08:00 UTC",
-   "note": "After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.30% from the Gate API, 10 Dec) for the 12-month figure.",
-   "rateAfterPromo": 1.3,
+   "note": "After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.29% from the Gate API, 10 Dec) for the 12-month figure.",
+   "rateAfterPromo": 1.29,
    "id": "gate-simple-earn-fixed-usdt-14-days-rate-up-fest-net-deposit",
    "stablecoin": true,
    "strings": false,
@@ -6301,8 +6301,8 @@
    "checkedOn": "2026-12-10",
    "verified": true,
    "evidence": "Announcement 9 Dec 2026, Event 2: USDT 14 Days 6% APR, max subscription 20,000 USDT; net deposit >= 1,000 USDT during the event; event 9 Dec 06:00 to 13 Dec 08:00 UTC",
-   "note": "Simple Earn data in the notice was updated 9 Dec 2026; the actual APR is subject to the subscription page. After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.30% from the Gate API, 10 Dec) for the 12-month figure.",
-   "rateAfterPromo": 1.3,
+   "note": "Simple Earn data in the notice was updated 9 Dec 2026; the actual APR is subject to the subscription page. After the 14-day term the USDT returns to you; rateAfterPromo uses Gate USDT flexible (1.29% from the Gate API, 10 Dec) for the 12-month figure.",
+   "rateAfterPromo": 1.29,
    "id": "gate-simple-earn-fixed-usdt-14-days-winter-warm-up-6-apr",
    "stablecoin": true,
    "strings": false,
