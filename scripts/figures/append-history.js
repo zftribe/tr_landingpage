@@ -40,6 +40,7 @@ for (const [id, old] of before) {
   if (old.rate == null || !old.checkedOn) continue;
   const cur = after.get(id);
   if (cur && cur.rate === old.rate) continue; // unchanged rate: nothing to keep
+  if (cur && cur.checkedOn === old.checkedOn) continue; // same-day correction: the old reading was superseded, not a point in time
   const list = history[id] || (history[id] = []);
   if (list.some((p) => p.d === old.checkedOn)) continue;
   list.push({ d: old.checkedOn, r: old.rate });

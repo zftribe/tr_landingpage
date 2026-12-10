@@ -99,6 +99,16 @@ for (const [id, r] of after) {
   if (note && !named(r)) errors.push(`${id}: evidence note does not name "${r.provider} · ${r.product}"`);
   else if (note && r.rate != null && !rateIn(r.rate)) errors.push(`${id}: evidence note does not show the new rate ${r.rate}`);
 }
+// History holds past readings only: one point per date, never a new point on the row's own current read date (build.js
+// hides it now, and it would show a superseded value once the row moves on).
+const baseHistory = atBase('data/yields/history.json') || {};
+for (const [id, pts] of Object.entries(history)) {
+  const ds = (pts || []).map((p) => p.d);
+  if (new Set(ds).size !== ds.length) errors.push(`history.json ${id}: two points on the same date`);
+  const r = after.get(id);
+  const had = new Set((baseHistory[id] || []).map((p) => p.d));
+  if (r && ds.includes(r.checkedOn) && !had.has(r.checkedOn)) errors.push(`history.json ${id}: new point dated ${r.checkedOn}, the row's own read date (same-day correction: add no history point)`);
+}
 for (const [id, o] of before) {
   if (after.has(id)) continue;
   rowsChanged++;
