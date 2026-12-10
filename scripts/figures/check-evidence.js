@@ -3,7 +3,8 @@
 //   node scripts/figures/check-evidence.js [base-ref] [--today YYYY-MM-DD]   (default origin/main, today in Manila)
 // Fails when, compared with <base-ref>:
 //   Yield rows (data/yields/{digital,traditional,usd,cex}.json)
-//   - a rate changed but checkedOn did not move forward (a new number needs a new read date);
+//   - a rate changed but checkedOn did not move forward (a new number needs a new read date), unless the row was already
+//     read today and is corrected today (same-day re-read: no history point, the note still lists it);
 //   - checkedOn is in the future or not a YYYY-MM-DD date; source is not an https URL;
 //   - a changed or dropped rate's old value { d: old checkedOn, r: old rate } is missing from data/yields/history.json;
 //   - a rate goes above 30 % and the row is not a capped promo (that needs a person's judgement: post BLOCKED instead);
@@ -87,12 +88,14 @@ for (const [id, r] of after) {
   }
   if (!rateChanged) continue;
   rowsChanged++;
-  if (o && !reRead) errors.push(`${id}: rate ${o.rate} -> ${r.rate} but checkedOn stayed ${r.checkedOn} (re-read date required)`);
+  // Same-day correction (row already read today, re-read again today): allowed, and history keeps one point per date.
+  const sameDay = o && !reRead && r.checkedOn === today;
+  if (o && !reRead && !sameDay) errors.push(`${id}: rate ${o.rate} -> ${r.rate} but checkedOn stayed ${r.checkedOn} (re-read date required)`);
   if (o && isDate(o.checkedOn) && r.checkedOn < o.checkedOn) errors.push(`${id}: checkedOn went backwards (${o.checkedOn} -> ${r.checkedOn})`);
   // Over 30 %: only a capped promo (new-user fixed terms) is normal; anything else needs a person.
   const cappedPromo = r.kind === 'promo' && (r.cap != null || String(r.capText || '').trim() !== '');
   if (r.rate != null && r.rate > 30 && !cappedPromo && !(o && Number(o.rate) === Number(r.rate))) errors.push(`${id}: new rate ${r.rate}% is over 30% and not a capped promo (needs a person: post BLOCKED)`);
-  if (o && o.rate != null && o.checkedOn && !inHistory(id, o.checkedOn, o.rate)) errors.push(`${id}: old value {d:${o.checkedOn}, r:${o.rate}} missing from history.json (run scripts/figures/append-history.js)`);
+  if (o && !sameDay && o.rate != null && o.checkedOn && !inHistory(id, o.checkedOn, o.rate)) errors.push(`${id}: old value {d:${o.checkedOn}, r:${o.rate}} missing from history.json (run scripts/figures/append-history.js)`);
   if (note && !named(r)) errors.push(`${id}: evidence note does not name "${r.provider} · ${r.product}"`);
   else if (note && r.rate != null && !rateIn(r.rate)) errors.push(`${id}: evidence note does not show the new rate ${r.rate}`);
 }
