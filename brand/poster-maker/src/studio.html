@@ -1079,18 +1079,21 @@ function designData(){ return {custom:state.custom, titleFont:state.titleFont, t
 /* everything after the visuals: photos travel as small data URLs, so a reopened design is complete */
 const IMG_RE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
 const imgCache=new WeakMap();
-function imgData(img, max, alpha){
-  if(!img) return ""; const key=max+(alpha?"a":""); const c0=imgCache.get(img); if(c0 && c0[key]) return c0[key];
+function imgData(img, max, alpha, q){
+  if(!img) return ""; q=q||0.82; const key=max+(alpha?"a":"")+q; const c0=imgCache.get(img); if(c0 && c0[key]) return c0[key];
   let out="";
   try{ const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height, k=Math.min(1, max/Math.max(w,h)); const c=document.createElement("canvas"); c.width=Math.max(1,Math.round(w*k)); c.height=Math.max(1,Math.round(h*k)); c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-    if(alpha){ const png=c.toDataURL("image/png"); if(png.length<250000) out=png; } if(!out) out=c.toDataURL("image/jpeg",0.82); }catch(e){ out=""; }
+    if(alpha){ const png=c.toDataURL("image/png"); if(png.length<250000) out=png; } if(!out) out=c.toDataURL("image/jpeg",q); }catch(e){ out=""; }
   imgCache.set(img, Object.assign(c0||{}, {[key]:out})); return out;
 }
 function imgFrom(src){ return new Promise(res=>{ if(!src || !IMG_RE.test(src)) return res(null); const i=new Image(); i.onload=()=>res(i); i.onerror=()=>res(null); i.src=src; }); }
-function fullDesign(withPhotos){
+/* the server (designs.php) refuses a save over 60,000 bytes, so signed-in saves step photos down until the whole request fits */
+const SAVE_LIMIT=59000;
+const PHOTO_STEPS=[[1280,500,0.82,true],[960,400,0.78],[720,320,0.72],[560,260,0.66],[440,200,0.6],[340,160,0.55],[260,120,0.5]];
+function fullDesign(withPhotos, step){
   const d=designData();
   Object.assign(d, {stage:state.stage, caption:$("caption").value, capKind, capEdited, gif:{dur:$("gifDur").value, fps:$("gifFps").value, w:$("gifW").value}});
-  if (withPhotos){ const bg=imgData(state.bgPhoto, 1280, false), spk=(state.f.speakers||[]).map(s=>imgData(s._img, 500, true)); if(bg || spk.some(Boolean)) d.photos={bg, spk}; }
+  if (withPhotos){ const [bm,sm,q,alpha]=PHOTO_STEPS[step||0]; const bg=imgData(state.bgPhoto, bm, false, q), spk=(state.f.speakers||[]).map(s=>imgData(s._img, sm, !!alpha, q)); if(bg || spk.some(Boolean)){ d.photos={bg, spk}; if(step) d.photosReduced=true; } }
   return d;
 }
 function cleanDesign(d){
@@ -1130,7 +1133,11 @@ function reopenAt(st){ visited.clear(); for(let i=0;i<=st;i++) visited.add(i); g
 function storeOk(k,v){ try{ localStorage.setItem("trpm:"+k, JSON.stringify(v)); return true; }catch(e){ return false; } }
 async function saveDesign(auto){
   if (!$("designName").value) $("designName").value = defaultName();
-  const name = $("designName").value.slice(0,60); const tries=[fullDesign(true)]; if (tries[0].photos) tries.push(fullDesign(false));
+  const name = $("designName").value.slice(0,60); const tries=[fullDesign(true)];
+  if (ZT && tries[0].photos){ const bytes=(d)=>new TextEncoder().encode(JSON.stringify({csrf:ZT.csrf, act:"save", id:state.designId, name, design:d, auto:!!auto})).length;
+    let k=0; while (k<PHOTO_STEPS.length-1 && bytes(tries[0])>SAVE_LIMIT) tries[0]=fullDesign(true, ++k);
+    if (bytes(tries[0])>SAVE_LIMIT) tries.length=0; }
+  if (!tries.length || tries[0].photos) tries.push(fullDesign(false));
   let saved=null;
   for (const data of tries){
     if (ZT){ try{ const j=await api("designs.php",{act:"save", id: state.designId, name, design:data, auto:!!auto}); state.designId=j.id; saved=data; break; }catch(e){} }
@@ -1139,9 +1146,10 @@ async function saveDesign(auto){
   }
   if (auto) return !!saved;
   const where = ZT ? "Find it under My designs, on any device." : "Saved on this device.";
-  const msg = !saved ? (ZT ? "Couldn't save the design. Try again." : "This browser's storage is full. Delete old designs under My designs, then save again.") : (tries[0].photos && !saved.photos) ? `Saved “${name}”, but the photos were too big to keep. Add them again after opening.` : `Saved “${name}” with every stage, photos and caption. ${where}`;
+  const hadPhotos = !!(state.bgPhoto || (state.f.speakers||[]).some(s=>s._img));
+  const msg = !saved ? (ZT ? "Couldn't save the design. Try again." : "This browser's storage is full. Delete old designs under My designs, then save again.") : saved.photosReduced ? `Saved “${name}” with every stage and caption. Photos were saved smaller to fit the server: re-upload them before downloading if they look soft.` : (hadPhotos && !saved.photos) ? `Saved “${name}”, but the photos were too big to keep. Add them again after opening.` : `Saved “${name}” with every stage, photos and caption. ${where}`;
   $("status").textContent=msg; $("saveLive").textContent=msg;
-  const b=$("quickSave"); b.textContent = !saved ? "Couldn't save" : saved.photos||!tries[0].photos ? "Saved ✓" : "Saved (no photos)"; b.title=msg;
+  const b=$("quickSave"); b.textContent = !saved ? "Couldn't save" : saved.photos||!hadPhotos ? "Saved ✓" : "Saved (no photos)"; b.title=msg;
   clearTimeout(b._t); b._t=setTimeout(()=>{ b.textContent="Save"; b.title="Save everything, from template to caption"; }, 2600);
   return !!saved;
 }
