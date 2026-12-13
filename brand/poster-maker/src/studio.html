@@ -1140,7 +1140,7 @@ async function saveDesign(auto){
   if (!tries.length || tries[0].photos) tries.push(fullDesign(false));
   let saved=null;
   for (const data of tries){
-    if (ZT){ try{ const j=await api("designs.php",{act:"save", id: state.designId, name, design:data, auto:!!auto}); state.designId=j.id; saved=data; break; }catch(e){} }
+    if (ZT){ try{ const j=await api("designs.php",{act:"save", id: state.designId, name, design:data, auto:!!auto}); state.designId=j.id; saved=data; break; }catch(e){ if (e.status!==413) break; } } // only "too large" retries without photos
     else { const list=load(LOCAL_KEY)||[]; const id=state.designId||("l"+Date.now()); const i=list.findIndex(x=>x.id===id); const row={id,name,at:new Date().toISOString(),design:data};
       if(i>=0) list[i]=row; else list.unshift(row); if (storeOk(LOCAL_KEY, list.slice(0,30))){ state.designId=id; saved=data; break; } }
   }
