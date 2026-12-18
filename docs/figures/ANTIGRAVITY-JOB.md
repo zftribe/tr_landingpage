@@ -7,6 +7,24 @@
 Read `D:\Zeefreaks Files\_tools\antigravity-desk\ANTIGRAVITY-HQ.md` first, then this file, then `docs/yield-tracker.md`
 ("Rules for every rate"). This file wins on anything about figures.
 
+## The element list (18 Dec 2026: check every changed figure against this, not just the guards)
+George's 18 Dec review: the bar is world class, 9/10, "no AI slop", and nothing counts as done until it's live and right.
+A figure that passes the guards but misses an element below **FAILS**. Put this table in the evidence note, one row per changed
+figure, and mark each column `YES` / `NO`.
+
+| # | Element | Pass looks like |
+|---|---|---|
+| F1 | Same product | The source page's product name, term and currency match the row (flexible vs fixed, 14 vs 60 days, USDT vs USDC). |
+| F2 | Same number | The rate is copied digit for digit from the page as shown (no rounding, no APY/APR swap). Quote the exact text you read in the note. |
+| F3 | Conditions carried | Tier, cap, VIP or new-user limits and promo start/end dates are in the row whenever the page shows them. A promo with no end date gets `Needs re-check`. |
+| F4 | Plain label | The product label reads like a person wrote it: `Easy Earn · USDT flexible (first 100 USDT boost)`. No internal ids, no marketing words ("exclusive", "boost" only if the exchange calls it that). |
+| F5 | Official source, dated | An exchange, bank or regulator page, never a blog, and the read date in the note. |
+| F6 | TR Score change has a reason | Every factor change quotes the dated announcement in `changes`. No change without a source. |
+
+**Self-check before the PR (write it in the note):** reopen 3 changed rows chosen at random (all of them if 3 or fewer) and
+re-read each source cold. Write `Re-read: <row> page says "<exact text>" → row says <value> → MATCH/MISMATCH`. Any MISMATCH
+means fix it and re-check all of them.
+
 ## How a run starts
 A GitHub Actions schedule on ZFT-Zeefreaks/zeefreaks-hq (`.github/workflows/tr-figures-schedule.yml`) posts on the standing
 HQ issue (see `docs/figures/RUNBOOK.md`):
@@ -76,6 +94,13 @@ checks, never auto-merged; Claude grades and closes them.
    captures from `output/figures-guard/` attached as comment images (upload them; GitHub branch image links 404 for Kael).
    The PR merges itself when the GitHub "Figures guard" checks pass (auto-merge for `agy/figures-*` PRs), and Vercel publishes.
 8. Stop. Clean up: `npx next start` process you started, nothing else.
+
+## Cloud runs: what "BLOCKED" means for the reviewer
+The cloud VM can't reach fonts.googleapis.com or the live site, so the local `npm run build` / `layout-guard.mjs` step can't
+run there. On 15 Dec this left a correct, Claude-reviewed PR (#65) as a draft and the live figures went stale. In the cloud:
+still run every other guard, open the PR as a draft with the `[BLOCKED]` first line naming the exact step that couldn't run,
+and the GitHub "Figures guard" `layout` check is the layout proof. The reviewer (Claude) undrafts only after it has seen
+`data`, `budget` and `layout` green on the PR's head **and** has done the F1–F6 re-read itself.
 
 ## BLOCKED, never publish
 Post `[BLOCKED] job=<job> reason=<one line>` and stop, leaving the PR as a draft (or no PR), when any of these happen:

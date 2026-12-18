@@ -22,7 +22,7 @@ const PARTNERS = {
   Maya: { kind: 'bank', label: 'Maya', url: 'https://official.maya.ph/be7m/gmsb47rr' },
   MariBank: { kind: 'bank', label: 'MariBank', url: 'https://www.maribank.ph/c/earnfreemoney?referralCode=GA233507' },
   GoTyme: { kind: 'bank', label: 'GoTyme Bank', code: 'GTXGFA27Z70', url: 'https://www.gotyme.com.ph/', codeHow: 'Enter this referral code when you sign up in the GoTyme app.' },
-  OKX: { kind: 'exchange', label: 'OKX', url: 'https://www.okx.com/join/OFF2O' },
+  OKX: { kind: 'exchange', label: 'OKX', url: 'https://www.okx.cab/join/OFF2O' },
   MEXC: { kind: 'exchange', label: 'MEXC', url: 'https://www.mexc.com/acquisition/custom-sign-up?shareCode=mexc-TR20OFF' },
   Bitget: { kind: 'exchange', label: 'Bitget', url: 'https://partner.bitget.com/bg/OFF20' },
   Bybit: { kind: 'exchange', label: 'Bybit', url: 'https://partner.bybit.com/b/tradingrepub' },
