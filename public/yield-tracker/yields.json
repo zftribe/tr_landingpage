@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-15T01:05:18.869Z",
+ "generated": "2026-12-18T05:28:12.088Z",
  "checked": {
   "ph": "2026-12-10",
-  "crypto": "2026-12-15"
+  "crypto": "2026-12-18"
  },
  "schedule": {
   "ph": "End of each month",
@@ -5567,9 +5567,9 @@
    "finePrint": "Bonus stops after 180 days and redeeming then re-subscribing does not reset the clock. Above the cap you earn the normal market rate. Sub-accounts are not eligible.",
    "source": "https://www.okx.com/earn/simple-earn",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Simple Earn FAQ table (15 Dec 2026): USDT Individual limit 500, Bonus APR 10.00% (updated from 1,000 per Feb 10, 2026 bonus rules change announcement)",
+   "evidence": "Simple Earn FAQ table (18 Dec 2026): USDT Individual limit 500, Bonus APR 10.00%",
    "note": "Ongoing programme with no end date; the 180 days is per user. rateAfterCap stays at the 10 Dec market rate (OKX lending-rate-summary API unreachable from cloud VM).",
    "id": "okx-simple-earn-usdt-flexible-new-user-bonus",
    "promoDays": 180,
@@ -5580,7 +5580,7 @@
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the Philippine SEC advisory of early Aug 2025 (10 platforms listed).",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 10
     }
    ]
@@ -5606,9 +5606,9 @@
    "finePrint": "Bonus stops after 180 days and redeeming then re-subscribing does not reset the clock. Above the cap you earn the normal market rate. Sub-accounts are not eligible.",
    "source": "https://www.okx.com/earn/simple-earn",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Simple Earn FAQ table (15 Dec 2026): USDC Individual limit 500, Bonus APR 10.00% (updated from 1,000 per Feb 10, 2026 bonus rules change announcement)",
+   "evidence": "Simple Earn FAQ table (18 Dec 2026): USDC Individual limit 500, Bonus APR 10.00%",
    "note": "Ongoing programme with no end date; the 180 days is per user. rateAfterCap stays at the 10 Dec market rate (OKX lending-rate-summary API unreachable from cloud VM).",
    "id": "okx-simple-earn-usdc-flexible-new-user-bonus",
    "promoDays": 180,
@@ -5619,14 +5619,14 @@
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the Philippine SEC advisory of early Aug 2025 (10 platforms listed).",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 10
     }
    ]
   },
   {
    "provider": "OKX",
-   "product": "Flash Earn Hold to Earn - USDC (VIP exclusive)",
+   "product": "Flash Earn Hold to Earn - USDC (VIP only)",
    "category": "cex",
    "currency": "USDC",
    "rate": 8,
@@ -5647,18 +5647,18 @@
    "finePrint": "Variable proportional share of 14,600 USDC daily reward pool (438,000 USDC total), capped at 8% APR and not guaranteed. Daily qualifying holding uses the lowest random snapshot balance net of Flexible Loan liabilities.",
    "source": "https://www.okx.com/help/hold-to-earn-usdc-to-share-438000-usdc",
    "method": "announcement",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Announcement 4 Dec 2026: campaign 7 Dec 2026 00:00 to 6 Jan 2027 00:00 UTC, 438,000 USDC pool, min $10,000 max $100,000 USDC, max 8% APR, VIP only with >= $1,000 USDC trading volume",
+   "evidence": "Announcement published Dec 4, 2026, re-read 18 Dec 2026: Campaign period 7 December 2026, 00:00 – 6 January 2027, 00:00 (UTC); total reward pool 438,000 USDC; minimum USD 10,000, maximum USD 100,000 worth of USDC; Maximum APR \"8% — variable and not guaranteed\"; VIPs only, at least USD 1,000 cumulative trading volume on eligible USDC pairs",
    "note": "rateAfterPromo uses OKX Simple Earn USDC flexible market rate (4.0% from 10 Dec API read) since Simple Earn Flexible balances qualify.",
-   "id": "okx-flash-earn-hold-to-earn-usdc-vip-exclusive",
+   "id": "okx-flash-earn-hold-to-earn-usdc-vip-only",
    "vipOnly": true,
    "stablecoin": true,
    "strings": true,
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the Philippine SEC advisory of early Aug 2025 (10 platforms listed).",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 8
     }
    ]
@@ -5743,7 +5743,7 @@
    "product": "Easy Earn - USDT flexible (first 100 USDT boost)",
    "category": "cex",
    "currency": "USDT",
-   "rate": 6.34,
+   "rate": 6.47,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "promo",
@@ -5759,9 +5759,9 @@
    "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin. The boost is a reward-funded tier and Bybit can change it.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT Flexible 6.34%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT Flexible 6.47%",
    "note": "No end date shown by the exchange. rateAfterCap stays at 1.32% from the 10 Dec API read (api.bybit.com blocked in cloud VM; page table only shows the headline tier APR).",
    "id": "bybit-easy-earn-usdt-flexible-first-100-usdt-boost",
    "stablecoin": true,
@@ -5777,8 +5777,8 @@
      "r": 6.32
     },
     {
-     "d": "2026-12-15",
-     "r": 6.34
+     "d": "2026-12-18",
+     "r": 6.47
     }
    ]
   },
@@ -5826,7 +5826,7 @@
    "product": "Easy Earn - USDC flexible (first 100 USDC boost)",
    "category": "cex",
    "currency": "USDC",
-   "rate": 4.43,
+   "rate": 4.62,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "promo",
@@ -5842,9 +5842,9 @@
    "finePrint": "Rates change daily. Rate shown is an estimate. Interest paid in the same coin.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDC Flexible 4.43%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDC Flexible 4.62%",
    "note": "No end date shown. rateAfterCap stays at 1.69% from the 10 Dec API read (api.bybit.com blocked in cloud VM; page table only shows the headline tier APR).",
    "id": "bybit-easy-earn-usdc-flexible-first-100-usdc-boost",
    "stablecoin": true,
@@ -5860,8 +5860,8 @@
      "r": 4.69
     },
     {
-     "d": "2026-12-15",
-     "r": 4.43
+     "d": "2026-12-18",
+     "r": 4.62
     }
    ]
   },
@@ -5886,9 +5886,9 @@
    "finePrint": "Money is locked for the full term. Limited pool, may sell out.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 7 Days 2.00%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 7 Days 2.00%",
    "note": "Read from the Bybit Easy Earn page (api.bybit.com blocked in cloud VM; pool fill not shown in summary table).",
    "id": "bybit-easy-earn-usdt-fixed-7-days-all-users",
    "stablecoin": true,
@@ -5896,7 +5896,7 @@
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the same Aug 2025 advisory.",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 2
     }
    ]
@@ -5922,9 +5922,9 @@
    "finePrint": "Money is locked for the full term. Limited pool, may sell out.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 7 Days VIP Only 2.50%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 7 Days VIP Only 2.50%",
    "note": "Read from the Bybit Easy Earn page.",
    "id": "bybit-easy-earn-usdt-fixed-7-days-vip-only",
    "vipOnly": true,
@@ -5933,7 +5933,7 @@
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the same Aug 2025 advisory.",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 2.5
     }
    ]
@@ -5959,9 +5959,9 @@
    "finePrint": "Money is locked for the full term. Limited pool, may sell out.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 60 Days VIP Only 2.20% (was 2.35% on 10 Dec)",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 60 Days VIP Only 2.20%",
    "note": "Read from the Bybit Easy Earn page.",
    "id": "bybit-easy-earn-usdt-fixed-60-days-vip-only",
    "vipOnly": true,
@@ -5978,7 +5978,7 @@
      "r": 2.35
     },
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 2.2
     }
    ]
@@ -5988,7 +5988,7 @@
    "product": "Easy Earn - USDT Fixed 90 days (VIP only)",
    "category": "cex",
    "currency": "USDT",
-   "rate": 2.4,
+   "rate": 2.3,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "standard",
@@ -6004,9 +6004,9 @@
    "finePrint": "Money is locked for the full term. Limited pool, may sell out.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 90 Days VIP Only 2.40%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 90 Days VIP Only 2.30%",
    "note": "Read from the Bybit Easy Earn page.",
    "id": "bybit-easy-earn-usdt-fixed-90-days-vip-only",
    "vipOnly": true,
@@ -6019,8 +6019,12 @@
      "r": 2.47
     },
     {
-     "d": "2026-12-15",
+     "d": "2026-12-10",
      "r": 2.4
+    },
+    {
+     "d": "2026-12-18",
+     "r": 2.3
     }
    ]
   },
@@ -6029,7 +6033,7 @@
    "product": "Easy Earn - USDT Fixed 120 days (VIP only)",
    "category": "cex",
    "currency": "USDT",
-   "rate": 2.5,
+   "rate": 2.4,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "standard",
@@ -6045,9 +6049,9 @@
    "finePrint": "Money is locked for the full term. Limited pool, may sell out.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 120 Days VIP Only 2.50%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 120 Days VIP Only 2.40%",
    "note": "Read from the Bybit Easy Earn page.",
    "id": "bybit-easy-earn-usdt-fixed-120-days-vip-only",
    "vipOnly": true,
@@ -6056,8 +6060,12 @@
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the same Aug 2025 advisory.",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-10",
      "r": 2.5
+    },
+    {
+     "d": "2026-12-18",
+     "r": 2.4
     }
    ]
   },
@@ -6066,7 +6074,7 @@
    "product": "Easy Earn - USDT Fixed 180 days (VIP only)",
    "category": "cex",
    "currency": "USDT",
-   "rate": 2.58,
+   "rate": 2.5,
    "rateBasis": "APR",
    "upTo": false,
    "kind": "standard",
@@ -6082,9 +6090,9 @@
    "finePrint": "Money is locked for the full term. Limited pool, may sell out.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 180 Days VIP Only 2.58%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 180 Days VIP Only 2.50%",
    "note": "Read from the Bybit Easy Earn page.",
    "id": "bybit-easy-earn-usdt-fixed-180-days-vip-only",
    "vipOnly": true,
@@ -6097,8 +6105,12 @@
      "r": 2.6
     },
     {
-     "d": "2026-12-15",
+     "d": "2026-12-10",
      "r": 2.58
+    },
+    {
+     "d": "2026-12-18",
+     "r": 2.5
     }
    ]
   },
@@ -6123,9 +6135,9 @@
    "finePrint": "Lending product with borrower risk; locked 180 days.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDT 180 Days Fixed Rate Loan 3.50% (was 5.00% on 10 Dec)",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 180 Days Fixed Rate Loan 3.50%",
    "note": "Included because it is a headline stablecoin fixed rate.",
    "id": "bybit-easy-earn-usdt-180-days-fixed-rate-loan",
    "stablecoin": true,
@@ -6137,7 +6149,7 @@
      "r": 5
     },
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 3.5
     }
    ]
@@ -6163,16 +6175,16 @@
    "finePrint": "Locked 7 days.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page table (15 Dec 2026): USDC 7 Days Fixed Rate Loan 2.00%",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDC 7 Days Fixed Rate Loan 2.00%",
    "id": "bybit-easy-earn-usdc-7-days-fixed-rate-loan",
    "stablecoin": true,
    "strings": true,
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the same Aug 2025 advisory.",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 2
     }
    ]
@@ -6198,9 +6210,9 @@
    "finePrint": "555% is annualised over 2 days on a small capped amount. Pool is limited, first come first served. Per-user cap not confirmed today.",
    "source": "https://www.bybit.com/en/earn/easy-earn/",
    "method": "page",
-   "checkedOn": "2026-12-15",
+   "checkedOn": "2026-12-18",
    "verified": true,
-   "evidence": "Easy Earn page (15 Dec 2026): USDT 2 Days Earn New User Exclusive 555.00%, 6,792.0857 / 1,000,000 USDT subscribed, 107D 23H 59M countdown",
+   "evidence": "Easy Earn page, Explore products table (18 Dec 2026): USDT 2 Days Earn New User Exclusive 555.00%; Featured card countdown 103D 18H 33M",
    "note": "Rate and countdown read from Bybit Easy Earn page; per-user cap comes only from 2025 press terms so cap is left null.",
    "id": "bybit-easy-earn-usdt-2-day-new-user-fixed-555",
    "newUsersOnly": true,
@@ -6210,7 +6222,7 @@
    "cons": "Not a bank deposit and not insured. The exchange can change the rate or pause withdrawals. Named as not SEC-registered in the same Aug 2025 advisory.",
    "history": [
     {
-     "d": "2026-12-15",
+     "d": "2026-12-18",
      "r": 555
     }
    ]

@@ -107,12 +107,20 @@
   {
    "d": "2026-11-09",
    "r": 2.47
+  },
+  {
+   "d": "2026-12-10",
+   "r": 2.4
   }
  ],
  "bybit-easy-earn-usdt-fixed-180-days-vip-only": [
   {
    "d": "2026-11-09",
    "r": 2.6
+  },
+  {
+   "d": "2026-12-10",
+   "r": 2.58
   }
  ],
  "bybit-easy-earn-usdt-60-days-fixed-rate-loan": [
@@ -215,6 +223,12 @@
   {
    "d": "2026-12-10",
    "r": 100
+  }
+ ],
+ "bybit-easy-earn-usdt-fixed-120-days-vip-only": [
+  {
+   "d": "2026-12-10",
+   "r": 2.5
   }
  ]
 }
