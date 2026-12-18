@@ -71,6 +71,10 @@
   {
    "d": "2026-11-09",
    "r": 7.27
+  },
+  {
+   "d": "2026-12-10",
+   "r": 6.32
   }
  ],
  "bybit-easy-earn-usdc-flexible": [
@@ -83,24 +87,40 @@
   {
    "d": "2026-11-09",
    "r": 5.39
+  },
+  {
+   "d": "2026-12-10",
+   "r": 4.69
   }
  ],
  "bybit-easy-earn-usdt-fixed-60-days-vip-only": [
   {
    "d": "2026-11-09",
    "r": 2.42
+  },
+  {
+   "d": "2026-12-10",
+   "r": 2.35
   }
  ],
  "bybit-easy-earn-usdt-fixed-90-days-vip-only": [
   {
    "d": "2026-11-09",
    "r": 2.47
+  },
+  {
+   "d": "2026-12-10",
+   "r": 2.4
   }
  ],
  "bybit-easy-earn-usdt-fixed-180-days-vip-only": [
   {
    "d": "2026-11-09",
    "r": 2.6
+  },
+  {
+   "d": "2026-12-10",
+   "r": 2.58
   }
  ],
  "bybit-easy-earn-usdt-60-days-fixed-rate-loan": [
@@ -185,6 +205,30 @@
   {
    "d": "2026-11-09",
    "r": 7
+  }
+ ],
+ "bybit-easy-earn-usdt-180-days-fixed-rate-loan": [
+  {
+   "d": "2026-12-10",
+   "r": 5
+  }
+ ],
+ "gate-simple-earn-fixed-usdt-14-days-winter-warm-up-6-apr": [
+  {
+   "d": "2026-12-10",
+   "r": 6
+  }
+ ],
+ "gate-simple-earn-fixed-usdt-3-days-new-user-100-apr": [
+  {
+   "d": "2026-12-10",
+   "r": 100
+  }
+ ],
+ "bybit-easy-earn-usdt-fixed-120-days-vip-only": [
+  {
+   "d": "2026-12-10",
+   "r": 2.5
   }
  ]
 }
