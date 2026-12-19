@@ -1547,3 +1547,10 @@ section.section + section.section::before { content: ''; position: absolute; top
 .tk-stats span { font-size: .75rem; }
 .fx-proof b { white-space: nowrap; }
 @media (max-width: 520px) { .fx-proof b { font-size: 1rem; } }
+
+/* Film grain, the whole welcome site (Codex request on PR #69). One fixed layer above the
+   page, so it never scrolls, never repaints and never doubles up; the footer has no grain
+   of its own. Low enough that type, buttons, photos and video stay clean. Static. */
+body::after { content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; background: url(/footer/grain.png) 0 0 / 510px 510px; opacity: .42; }
+@media (min-resolution: 2dppx) { body::after { background-size: 340px 340px; } }
+@media print { body::after { display: none; } }

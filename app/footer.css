@@ -202,8 +202,7 @@
     display: flex;
   }
 }
-.portal::before,
-.portal::after {
+.portal::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -215,17 +214,7 @@
   mix-blend-mode: overlay;
   background-size: 335px 335px;
 }
-.portal::after {
-  background-image: url(/footer/grain.png);
-  background-size: 510px 510px;
-  opacity: 0.62;
-  mask-image: linear-gradient(#000b, black 66%);
-}
-@media (min-resolution: 2dppx) {
-  .portal::after {
-    background-size: 340px 340px;
-  }
-}
+/* Grain: the site-wide layer in legacy.css covers the footer too, so it has no grain of its own. */
 .portal .magic-scene.prism::after {
   content: '';
   position: absolute;
@@ -251,7 +240,7 @@
   position: absolute;
   left: 47.45%;
   top: 46.45%;
-  width: 7.8%;
+  width: 7.02%; /* 10% smaller with the laptop (was 7.8%) */
   height: auto;
   mask-image: none;
   transform-origin: 50% 40.5%;

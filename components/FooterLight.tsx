@@ -9,6 +9,13 @@ export function FooterLight() {
     const pen = canvas?.getContext('2d')
     if (!canvas || !pen) return
     const ctx = pen
+    // The laptop in portal.webp is drawn about 10% smaller than the original art, with the
+    // streams still reaching both edges. warp() applies the same mapping to canvas points.
+    const warp = (v: number, c: number, n: number) => {
+      const h = v < c ? c : n - c, t = Math.abs(v - c) / h
+      return c + Math.sign(v - c) * h * (0.9 * t + 0.1 * t ** 4)
+    }
+    const X = (x: number) => warp(x, 912, 1922), Y = (y: number) => warp(y, 380, 818)
     let seed = 1337
     const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 
@@ -47,13 +54,13 @@ export function FooterLight() {
       const t = (time - start) * 0.001
       ctx.clearRect(0, 0, 1922, 818)
       ctx.globalCompositeOperation = 'lighter'
-      const g = ctx.createRadialGradient(912, 380, 4, 912, 380, 180)
+      const g = ctx.createRadialGradient(912, 380, 4, 912, 380, 162)
       g.addColorStop(0, '#ffefab')
       g.addColorStop(0.35, '#ffac331f')
       g.addColorStop(1, '#ff9e0000')
       ctx.globalAlpha = 0.56 + 0.35 * Math.sin(t * 2.6)
       ctx.fillStyle = g
-      ctx.fillRect(727, 195, 370, 370)
+      ctx.fillRect(745.5, 213.5, 333, 333)
       for (const [u, v, w, z] of motes) {
         const p = 1 - ((t * (0.095 + z * 0.12) + v) % 1),
           dir = u > 0.5 ? 1 : -1
@@ -62,10 +69,11 @@ export function FooterLight() {
         ctx.globalAlpha = Math.sin(p * Math.PI) * (0.45 + 0.5 * z)
         ctx.fillStyle = w > 0.5 ? '#fff5c1' : '#ffb435'
         ctx.beginPath()
-        ctx.arc(x, y, 0.7 + z * 2.1, 0, 2 * Math.PI)
+        ctx.arc(X(x), Y(y), 0.7 + z * 2.1, 0, 2 * Math.PI)
         ctx.fill()
       }
-      glints.forEach(([x, y], i) => {
+      glints.forEach(([gx, gy], i) => {
+        const x = X(gx), y = Y(gy)
         const a = Math.max(0, Math.sin(t * 1.95 + i * 8.1)) ** 14
         if (a > 0.01) flash(x, y, 4 + 9 * a, a * 0.66)
       })
