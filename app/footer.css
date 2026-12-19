@@ -220,7 +220,7 @@
    doubling, and fades it in over the first 240px: together they read like the earlier .42.
    It sits under the footer's text (z-index 0), so links stay crisp. */
 .portal::after {
-  background: url(/footer/grain.png) 0 0 / 510px 510px fixed;
+  background: url(/footer/grain.png) 0 0 / 510px 510px fixed; /* iOS Safari scrolls it instead; still ~.40, just not aligned */
   opacity: 0.35;
   -webkit-mask-image: linear-gradient(transparent, #000 240px);
   mask-image: linear-gradient(transparent, #000 240px);

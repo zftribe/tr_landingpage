@@ -9,7 +9,7 @@ export function FooterLight() {
     const pen = canvas?.getContext('2d')
     if (!canvas || !pen) return
     const ctx = pen
-    // The laptop in portal.webp is drawn about 14.5% smaller (85.5% of the recovered art) than the original art, with the
+    // The laptop in portal.webp is drawn at 85.5% of the recovered art, with the
     // streams still reaching both edges. warp() applies the same mapping to canvas points.
     const warp = (v: number, c: number, n: number) => {
       const h = v < c ? c : n - c, t = Math.abs(v - c) / h
