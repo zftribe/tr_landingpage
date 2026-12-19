@@ -1,0 +1,279 @@
+.portal {
+  scroll-margin-top: 72px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #f5f5f7;
+  background: linear-gradient(var(--bg), #020204 18%);
+  font: 400 clamp(14px, 1.1vw, 18px) / 1.45 var(--font-body);
+}
+.portal-grid,
+.portal-note {
+  position: relative;
+  z-index: 2;
+  width: 89%;
+  max-width: 1536px;
+  margin: auto;
+}
+.portal-grid {
+  display: grid;
+  grid-template-columns: 2.8fr repeat(4, 1fr);
+  gap: 3.5vw;
+  padding: clamp(32px, 4vw, 78px) 0 clamp(24px, 2.75vw, 56px);
+}
+.portal a {
+  transition: color 0.18s;
+}
+.portal a[href]:hover,
+.portal a[href]:focus-visible {
+  color: #fbbd4a;
+}
+.portal a:focus-visible {
+  outline: 2px solid #f9a825;
+  outline-offset: 4px;
+}
+.portal .lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 800 clamp(24px, 2.05vw, 36px) / 1.1 var(--font-display);
+  letter-spacing: -0.05em;
+}
+.portal .lockup img {
+  width: 1.6em;
+  height: 1.6em;
+}
+.portal .signature p {
+  margin: 6px 0 14px;
+  font-weight: 500;
+  font-size: 1.06em;
+  color: #fbbd4a;
+}
+.portal .socials {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.portal .socials a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 44px;
+  color: #c7c7cf;
+}
+.portal-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.portal-col h3 {
+  font: 700 1.12em var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 10px 0 14px;
+}
+.portal-col a {
+  color: #bdbdc6;
+  padding: 5px 0;
+}
+.portal-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid #ffffff30;
+  padding-top: 18px;
+  color: #a7a7b2;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.portal-note a {
+  font-weight: 600;
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.portal-note span:nth-child(2) {
+  margin-right: auto;
+  padding-left: 16px;
+  border-left: 1px solid #ffffff42;
+}
+.portal .magic-scene {
+  position: relative;
+  z-index: -2;
+  isolation: isolate;
+  margin-top: -4vw;
+  pointer-events: none;
+  background: #000;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.magic-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.magic-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.portal .starfield {
+  position: absolute;
+  inset: 0 0 15%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(black 25%, #0009 50%, transparent);
+  background: url(/footer/stars.svg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal .starfield {
+    animation: tr-twinkle 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes tr-twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (max-width: 1180px) {
+  .portal-grid {
+    grid-template-columns: 2.5fr repeat(4, 1fr);
+    gap: 2vw;
+  }
+}
+@media (max-width: 1000px) {
+  .portal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .portal .signature {
+    grid-column: 1/-1;
+  }
+  .portal-note {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 8px;
+  }
+  .portal-note span:nth-child(2) {
+    padding: 0;
+    border: none;
+  }
+  .portal-note > a {
+    grid-column: 2;
+    grid-row: 1/4;
+  }
+  .portal .signature p {
+    margin-bottom: 4px;
+  }
+}
+@media (max-width: 640px) {
+  .portal-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    padding-block: 24px 20px;
+  }
+  .portal-col h3 {
+    margin-bottom: 8px;
+  }
+  .portal-note {
+    padding-top: 14px;
+  }
+  .portal .magic-scene {
+    width: 150%;
+    margin: -10px -25% 0;
+  }
+}
+@media (max-width: 380px) {
+  .portal .socials {
+    gap: 8px;
+  }
+  .portal-note {
+    display: block;
+  }
+  .portal-note span {
+    display: block;
+  }
+  .portal-note > a {
+    display: flex;
+  }
+}
+.portal::before,
+.portal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.portal::before {
+  background-image: url(/footer/emulsion.png);
+  mix-blend-mode: overlay;
+  background-size: 335px 335px;
+}
+.portal::after {
+  background-image: url(/footer/grain.png);
+  background-size: 510px 510px;
+  opacity: 0.62;
+  mask-image: linear-gradient(#000b, black 66%);
+}
+@media (min-resolution: 2dppx) {
+  .portal::after {
+    background-size: 340px 340px;
+  }
+}
+.portal .magic-scene.prism::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  background: linear-gradient(
+    100deg,
+    #3267ef 3%,
+    #24c7cd 18%,
+    #ff7360 32%,
+    #fdb64c 53%,
+    #ff7646 72%,
+    #fa4661 88%,
+    #6560fe
+  );
+  mask-image:
+    radial-gradient(ellipse 30% 27% at 7% 58%, black 22%, transparent 100%),
+    radial-gradient(ellipse 32% 28% at 94% 58%, black 23%, transparent 100%);
+  opacity: 0.83;
+}
+/* Align the visible mark with the display plane and the spiral's center. */
+.magic-scene .screen-mark {
+  position: absolute;
+  left: 47.45%;
+  top: 46.45%;
+  width: 7.8%;
+  height: auto;
+  mask-image: none;
+  transform-origin: 50% 40.5%;
+  transform: translate(-50%, -40.5%) matrix(0.94, 0.036, 0.196, 1, 0, 0);
+  filter: brightness(0.095) drop-shadow(0 0 2px #fff2ac) drop-shadow(0 0 7px #ffc44d);
+}
+/* Crossfade a prefiltered highlight so the blur stays stable throughout the pulse. */
+.magic-scene .screen-glow {
+  opacity: 0;
+  filter: brightness(1.52) saturate(0.42) drop-shadow(0 0 0.15vw #351000) drop-shadow(0 0 0.32vw #ffae1b)
+    drop-shadow(0 0 1.1vw #ff9800);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .magic-scene .screen-glow {
+    animation: tr-glow 2.3s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+}
+@keyframes tr-glow {
+  from {
+    opacity: 0.04;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
