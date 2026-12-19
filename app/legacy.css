@@ -1547,18 +1547,3 @@ section.section + section.section::before { content: ''; position: absolute; top
 .tk-stats span { font-size: .75rem; }
 .fx-proof b { white-space: nowrap; }
 @media (max-width: 520px) { .fx-proof b { font-size: 1rem; } }
-
-/* Footer art: "Magic Internet Money" (Codex brief, PR #69). Decorative, below the links.
-   The stage keeps the art's 1922:818 ratio, so nothing shifts while it loads. Phones show a
-   wider crop centred on the laptop. Still by default; motion lives in motion.css under .m-on. */
-.footer .mim{position:relative;margin-top:28px;overflow:hidden;pointer-events:none;user-select:none;-webkit-user-select:none}
-.mim-stage{position:relative;width:100%;max-width:1920px;margin:0 auto;aspect-ratio:1922/818;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.mim-stage picture,.mim-stage img,.mim-stream{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mim-glow{opacity:.2;mix-blend-mode:screen}
-.mim-stream{opacity:0;mix-blend-mode:screen;overflow:hidden;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-.mim-stream-l{-webkit-mask-image:url(/footer/mim-stream-l.webp);mask-image:url(/footer/mim-stream-l.webp)}
-.mim-stream-r{-webkit-mask-image:url(/footer/mim-stream-r.webp);mask-image:url(/footer/mim-stream-r.webp)}
-.mim-stream i{position:absolute;top:0;bottom:0;width:24%;background:linear-gradient(90deg,rgba(255,214,120,0),rgba(255,222,140,.95) 50%,rgba(255,214,120,0))}
-.mim-stream-l i{left:-24%}
-.mim-stream-r i{left:100%}
-@media (max-width:600px){.mim-stage{width:180%;margin-left:-40%}}

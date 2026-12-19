@@ -60,16 +60,3 @@
   .fx-pillars > article, .hwB > li, .wxA-card, .tk, .pc-card { transition: border-color .4s var(--m-ease), box-shadow .4s var(--m-ease), translate .4s var(--m-ease); }
   .fx-pillars > article:hover, .hwB > li:hover, .wxA-card:hover, .tk:not(.torn):hover, .pc-card:hover { translate: 0 -4px; border-color: rgba(249, 168, 37, .45); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 }
-
-/* Footer art (PR #69): three loops, opacity and transform only. Runs only while the art is on
-   screen and the tab is visible (.mim-run, set in motion.js); reduced motion never gets .m-on. */
-.m-on .mim-glow{opacity:.2;animation:mim-breath 6s ease-in-out infinite alternate;animation-play-state:paused}
-.m-on .mim-stream{opacity:1}
-.m-on .mim-stream i{opacity:0;animation-duration:6.5s;animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:paused}
-.m-on .mim-stream-l i{animation-name:mim-in-l}
-.m-on .mim-stream-r i{animation-name:mim-in-r;animation-delay:-3.2s}
-.m-on .mim.mim-run .mim-glow,.m-on .mim.mim-run .mim-stream i{animation-play-state:running}
-.m-on .mim.mim-run .mim-stream i{will-change:transform,opacity}
-@keyframes mim-breath{from{opacity:.2}to{opacity:.8}}
-@keyframes mim-in-l{0%{transform:translateX(0);opacity:0}12%{opacity:1}68%{opacity:1}100%{transform:translateX(265%);opacity:0}}
-@keyframes mim-in-r{0%{transform:translateX(0);opacity:0}12%{opacity:1}68%{opacity:1}100%{transform:translateX(-210%);opacity:0}}

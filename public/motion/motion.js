@@ -6,15 +6,6 @@
   root.classList.add('m-ready')
   const vh = innerHeight
 
-  // Footer art: animate only while it is on screen and the tab is visible.
-  const mim = document.querySelector('.mim')
-  if (mim) {
-    let seen = false
-    const run = () => mim.classList.toggle('mim-run', seen && !document.hidden)
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }).observe(mim)
-    document.addEventListener('visibilitychange', run)
-  }
-
   // Member mosaic behind the hero (34 member avatars, repeated). Absolutely placed, so no layout shift.
   const home = document.getElementById('home')
   if (home) {

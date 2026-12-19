@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import Script from 'next/script'
+import { Footer } from '@/components/Footer'
 import { HeaderLogoMotion } from '@/components/HeaderLogoMotion'
 import { Programs } from '@/components/Programs'
 import { structuredData } from '@/lib/seo'
@@ -54,6 +55,7 @@ export default async function Home() {
       <div dangerouslySetInnerHTML={{ __html: top }} />
       <Programs motion={motion} />
       <div dangerouslySetInnerHTML={{ __html: bottom }} />
+      <Footer />
       <Script src="/legacy.js" strategy="afterInteractive" />
       <Script src="/motion/motion.js" strategy="afterInteractive" />
     </>
