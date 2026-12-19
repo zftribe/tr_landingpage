@@ -250,8 +250,8 @@
 /* Crossfade a prefiltered highlight so the blur stays stable throughout the pulse. */
 .magic-scene .screen-glow {
   opacity: 0;
-  filter: brightness(1.52) saturate(0.42) drop-shadow(0 0 0.15vw #351000) drop-shadow(0 0 0.32vw #ffae1b)
-    drop-shadow(0 0 1.1vw #ff9800);
+  filter: brightness(1.52) saturate(0.42) drop-shadow(0 0 0.135vw #351000) drop-shadow(0 0 0.29vw #ffae1b)
+    drop-shadow(0 0 1vw #ff9800); /* scaled 0.9 with the laptop */
 }
 @media (prefers-reduced-motion: no-preference) {
   .magic-scene .screen-glow {

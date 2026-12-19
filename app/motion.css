@@ -69,7 +69,7 @@
 #home .fx-yt { overflow: hidden; }
 #home .fx-yt::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(110deg, transparent 32%, #ffb94d45 48%, #ffdfa470 50%, transparent 66%); mix-blend-mode: screen; opacity: 0; }
 #home .fx-yt-play { z-index: 2; }
-.m-on #home .fx-yt:focus-visible { outline-offset: -3px; }
+#home .fx-yt:focus-visible { outline-offset: -3px; } /* .hero-video clips paint, so keep the ring inside */
 .m-on.m-hero #home .fx-yt img { animation: citizen-breathe 10s ease-in-out 2.7s infinite alternate; }
 .m-on.m-hero #home .fx-yt::after { animation: citizen-light 8s ease-in-out 1.7s infinite; }
 .m-on #home .hero-video:not(.m-run) .fx-yt img, .m-on #home .hero-video:not(.m-run) .fx-yt::after { animation-play-state: paused; }
