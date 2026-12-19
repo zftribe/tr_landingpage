@@ -60,3 +60,22 @@
   .fx-pillars > article, .hwB > li, .wxA-card, .tk, .pc-card { transition: border-color .4s var(--m-ease), box-shadow .4s var(--m-ease), translate .4s var(--m-ease); }
   .fx-pillars > article:hover, .hwB > li:hover, .wxA-card:hover, .tk:not(.torn):hover, .pc-card:hover { translate: 0 -4px; border-color: rgba(249, 168, 37, .45); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
 }
+
+/* Hero video thumbnail (the Citizens photo): a warm gold sweep travels right to left, then
+   rests, and the photo zooms in very slowly. Steph's earlier approved timing and colours,
+   recovered by Codex (PR #69). Opacity and transform only; the thumbnail clips the sweep, the
+   play button sits above it, and both pause off screen or in a hidden tab (.m-run, motion.js).
+   Pressing play swaps the button for the YouTube player, so the sweep goes with it. */
+#home .fx-yt { overflow: hidden; }
+#home .fx-yt::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; background: linear-gradient(110deg, transparent 32%, #ffb94d45 48%, #ffdfa470 50%, transparent 66%); mix-blend-mode: screen; opacity: 0; }
+#home .fx-yt-play { z-index: 2; }
+.m-on #home .fx-yt:focus-visible { outline-offset: -3px; }
+.m-on.m-hero #home .fx-yt img { animation: citizen-breathe 10s ease-in-out 2.7s infinite alternate; }
+.m-on.m-hero #home .fx-yt::after { animation: citizen-light 8s ease-in-out 1.7s infinite; }
+.m-on #home .hero-video:not(.m-run) .fx-yt img, .m-on #home .hero-video:not(.m-run) .fx-yt::after { animation-play-state: paused; }
+@keyframes citizen-breathe { from { scale: 1; } to { scale: 1.055; } }
+@keyframes citizen-light {
+  0% { transform: translateX(80%); opacity: 0; }
+  22% { opacity: .8; }
+  48%, 100% { transform: translateX(-80%); opacity: 0; }
+}

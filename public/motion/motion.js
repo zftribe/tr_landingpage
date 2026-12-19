@@ -6,6 +6,15 @@
   root.classList.add('m-ready')
   const vh = innerHeight
 
+  // Hero thumbnail sweep and zoom: run only while the video box is on screen and the tab is visible.
+  const heroVideo = document.querySelector('#home .hero-video')
+  if (heroVideo) {
+    let seen = false
+    const run = () => heroVideo.classList.toggle('m-run', seen && !document.hidden)
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }).observe(heroVideo)
+    document.addEventListener('visibilitychange', run)
+  }
+
   // Member mosaic behind the hero (34 member avatars, repeated). Absolutely placed, so no layout shift.
   const home = document.getElementById('home')
   if (home) {
