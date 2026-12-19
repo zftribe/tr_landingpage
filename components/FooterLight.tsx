@@ -9,11 +9,11 @@ export function FooterLight() {
     const pen = canvas?.getContext('2d')
     if (!canvas || !pen) return
     const ctx = pen
-    // The laptop in portal.webp is drawn about 10% smaller than the original art, with the
+    // The laptop in portal.webp is drawn about 14.5% smaller (85.5% of the recovered art) than the original art, with the
     // streams still reaching both edges. warp() applies the same mapping to canvas points.
     const warp = (v: number, c: number, n: number) => {
       const h = v < c ? c : n - c, t = Math.abs(v - c) / h
-      return c + Math.sign(v - c) * h * (0.9 * t + 0.1 * t ** 4)
+      return c + Math.sign(v - c) * h * (0.84 * t + 0.16 * t ** 4)
     }
     const X = (x: number) => warp(x, 912, 1922), Y = (y: number) => warp(y, 380, 818)
     let seed = 1337
@@ -54,13 +54,13 @@ export function FooterLight() {
       const t = (time - start) * 0.001
       ctx.clearRect(0, 0, 1922, 818)
       ctx.globalCompositeOperation = 'lighter'
-      const g = ctx.createRadialGradient(912, 380, 4, 912, 380, 162)
+      const g = ctx.createRadialGradient(912, 380, 4, 912, 380, 154)
       g.addColorStop(0, '#ffefab')
       g.addColorStop(0.35, '#ffac331f')
       g.addColorStop(1, '#ff9e0000')
       ctx.globalAlpha = 0.56 + 0.35 * Math.sin(t * 2.6)
       ctx.fillStyle = g
-      ctx.fillRect(745.5, 213.5, 333, 333)
+      ctx.fillRect(754, 222, 316, 316)
       for (const [u, v, w, z] of motes) {
         const p = 1 - ((t * (0.095 + z * 0.12) + v) % 1),
           dir = u > 0.5 ? 1 : -1

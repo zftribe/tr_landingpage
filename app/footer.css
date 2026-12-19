@@ -202,7 +202,8 @@
     display: flex;
   }
 }
-.portal::before {
+.portal::before,
+.portal::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -214,7 +215,21 @@
   mix-blend-mode: overlay;
   background-size: 335px 335px;
 }
-/* Grain: the site-wide layer in legacy.css covers the footer too, so it has no grain of its own. */
+/* Grain: the site-wide layer (legacy.css, .08) is barely there above the footer. The footer
+   adds its own layer, drawn from the same viewport-fixed tile so the specks line up instead of
+   doubling, and fades it in over the first 240px: together they read like the earlier .42.
+   It sits under the footer's text (z-index 0), so links stay crisp. */
+.portal::after {
+  background: url(/footer/grain.png) 0 0 / 510px 510px fixed;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(transparent, #000 240px);
+  mask-image: linear-gradient(transparent, #000 240px);
+}
+@media (min-resolution: 2dppx) {
+  .portal::after {
+    background-size: 340px 340px;
+  }
+}
 .portal .magic-scene.prism::after {
   content: '';
   position: absolute;
@@ -240,7 +255,7 @@
   position: absolute;
   left: 47.45%;
   top: 46.45%;
-  width: 7.02%; /* 10% smaller with the laptop (was 7.8%) */
+  width: 6.67%; /* 85.5% of the original 7.8%, with the laptop */
   height: auto;
   mask-image: none;
   transform-origin: 50% 40.5%;
@@ -250,8 +265,8 @@
 /* Crossfade a prefiltered highlight so the blur stays stable throughout the pulse. */
 .magic-scene .screen-glow {
   opacity: 0;
-  filter: brightness(1.52) saturate(0.42) drop-shadow(0 0 0.135vw #351000) drop-shadow(0 0 0.29vw #ffae1b)
-    drop-shadow(0 0 1vw #ff9800); /* scaled 0.9 with the laptop */
+  filter: brightness(1.52) saturate(0.42) drop-shadow(0 0 0.128vw #351000) drop-shadow(0 0 0.274vw #ffae1b)
+    drop-shadow(0 0 0.94vw #ff9800); /* scaled 0.855 with the laptop */
 }
 @media (prefers-reduced-motion: no-preference) {
   .magic-scene .screen-glow {
