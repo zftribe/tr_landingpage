@@ -6,16 +6,19 @@
   root.classList.add('m-ready')
   const vh = innerHeight
 
-  // Member mosaic behind the hero (34 member avatars, repeated). Absolutely placed, so no layout shift.
+  // Member mosaic behind the hero (one tile per group photo). Absolutely placed, so no layout shift.
   const home = document.getElementById('home')
   if (home) {
     const wrap = document.createElement('div'), drift = document.createElement('div'), grid = document.createElement('div')
     wrap.className = 'm-mosaic'; wrap.setAttribute('aria-hidden', 'true'); drift.className = 'm-mosaic-drift'; grid.className = 'm-mosaic-grid'
-    const n = Math.ceil((home.offsetWidth / 64) * (home.offsetHeight / 64) * 1.25)
-    for (let i = 0; i < Math.min(n, 320); i++) {
-      const t = document.createElement('i')
-      t.style.backgroundImage = `url(/students/s${String((i * 7) % 34 + 1).padStart(2, '0')}.webp)`
-      grid.appendChild(t)
+    // One 15 × 8 sheet of ZFT Favorites and Rift group photos, in reading order.
+    const cols = 15, rows = 8
+    for (let i = 0; i < cols * rows; i++) {
+      const tile = document.createElement('i')
+      const x = (i % cols) * 100 / (cols - 1)
+      const y = Math.floor(i / cols) * 100 / (rows - 1)
+      tile.style.setProperty('--tile', `${x}% ${y}%`)
+      grid.appendChild(tile)
     }
     drift.appendChild(grid); wrap.appendChild(drift)
     home.prepend(wrap)
@@ -114,4 +117,65 @@
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(light) } }, { passive: true })
     light()
   }
+})()
+
+// The portraits follow the viewport. The path follows the actual badge positions.
+;(() => {
+  const people = document.querySelector('.tr-people')
+  const path = document.querySelector('#how .hwB')
+  const join = document.querySelector('#join')
+  if (!people || !path || !join) return
+  const portraits = [...people.querySelectorAll('img')]
+  const badges = [...path.children]
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const mobile = matchMedia('(max-width:900px)')
+  const clamp = x => Math.min(1, Math.max(0, x))
+  let frame = 0
+  function shift(x,y) {
+    portraits.forEach((el,i) => {
+      const depth = 6 + (i%3)*6
+      el.style.setProperty('--dx', x*depth+'px')
+      el.style.setProperty('--dy', y*depth+'px')
+    })
+  }
+  people.addEventListener('pointermove', e => {
+    if (reduced.matches || mobile.matches || e.pointerType !== 'mouse') return
+    const r = people.getBoundingClientRect()
+    shift((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)
+  })
+  people.addEventListener('pointerleave', () => shift(0,0))
+  function paint() {
+    frame = 0
+    const height = innerHeight
+    const still = reduced.matches
+    const center = people.getBoundingClientRect()
+    const track = path.getBoundingClientRect()
+    const horizon = join.getBoundingClientRect()
+    const vertical = mobile.matches
+    const positions = badges.map(el => vertical ? el.offsetTop : el.offsetLeft)
+    const length = positions.at(-1) - positions[0] || 1
+    if (still || (center.top < height && center.bottom > 0)) {
+      const p = still ? 0 : clamp((height - center.top) / (height + center.height)) - .5
+      portraits.forEach((el, i) => {
+        const depth = 1 + (i % 3) * .5
+        const y = p * depth * (vertical ? 20 : 64)
+        const x = p * depth * (i < 5 ? -1 : 1) * (vertical ? 0 : 35)
+        el.style.translate = x + 'px ' + y + 'px'
+      })
+    }
+    const progress = still ? 1 : vertical ? clamp((height * .63 - track.top - 42) / length)
+      : clamp((height * .83 - track.top) / (height * .44))
+    path.style.setProperty('--rail', length + 'px')
+    path.style.setProperty('--journey', progress)
+    badges.forEach((el,i) => el.classList.toggle('reached', progress >= (positions[i]-positions[0])/length - .02))
+    const light = still ? 1 : clamp((height - horizon.top) / (height * .9))
+    join.style.setProperty('--rise', (1-light)*76+'px')
+    join.style.setProperty('--light', light)
+  }
+  function schedule() { if (!frame) frame = requestAnimationFrame(paint) }
+  addEventListener('scroll', schedule, { passive:true })
+  addEventListener('resize', schedule)
+  reduced.addEventListener('change', schedule)
+  new ResizeObserver(schedule).observe(path)
+  paint()
 })()
