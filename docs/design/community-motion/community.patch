@@ -1,0 +1,216 @@
+diff --git a/app/motion.css b/app/motion.css
+index 9b8b9a7..bf137e8 100644
+--- a/app/motion.css
++++ b/app/motion.css
+@@ -26,10 +26,18 @@
+ /* Member mosaic behind the hero: settles slowly (Ken Burns), then drifts. Decorative. */
+ .m-mosaic { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none;
+   -webkit-mask-image: radial-gradient(120% 95% at 72% 42%, #000 18%, transparent 78%); mask-image: radial-gradient(120% 95% at 72% 42%, #000 18%, transparent 78%); }
+-.m-mosaic-grid { position: absolute; inset: -6%; display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; align-content: start;
+-  opacity: 0; transform: scale(1.14); filter: grayscale(1) contrast(1.05);
++/* Keep all 120 photos in view while the grid reflows. */
++.m-mosaic-grid { position: absolute; inset: -3%; display: grid; grid-template: repeat(8, 1fr) / repeat(15, 1fr); gap: 6px;
++  opacity: 0; transform: scale(1.14); filter: contrast(1.05);
+   transition: opacity 1.8s var(--m-ease), transform 2.4s var(--m-ease); }
+-.m-mosaic-grid i { aspect-ratio: 1; border-radius: 10px; background: #15151d center / cover no-repeat; }
++@media (max-width: 1160px) { .m-mosaic-grid { grid-template: repeat(10, 1fr) / repeat(12, 1fr); } }
++@media (max-width: 960px) { .m-mosaic-grid { grid-template: repeat(12, 1fr) / repeat(10, 1fr); } }
++@media (max-width: 740px) { .m-mosaic-grid { grid-template: repeat(15, 1fr) / repeat(8, 1fr); } }
++@media (max-width: 520px) { .m-mosaic-grid { grid-template: repeat(20, 1fr) / repeat(6, 1fr); gap: 4px; } }
++.m-mosaic-grid i { position: relative; overflow: hidden; container-type: size; border-radius: 9px; }
++.m-mosaic-grid i::before { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
++  width: 100%; height: 100%; width: max(100cqw, 117.648cqh); height: max(85cqw, 100cqh);
++  background: url("/motion/community.webp") var(--tile) / 1500% 800% no-repeat; }
+ .m-hero .m-mosaic-grid { opacity: .13; transform: none; }
+ .m-mosaic-drift { position: absolute; inset: 0; animation: m-drift 48s var(--m-ease) 2.4s infinite alternate; }
+ @keyframes m-drift { to { transform: translate3d(-2.5%, -3%, 0) scale(1.03); } }
+@@ -60,3 +68,63 @@
+   .fx-pillars > article, .hwB > li, .wxA-card, .tk, .pc-card { transition: border-color .4s var(--m-ease), box-shadow .4s var(--m-ease), translate .4s var(--m-ease); }
+   .fx-pillars > article:hover, .hwB > li:hover, .wxA-card:hover, .tk:not(.torn):hover, .pc-card:hover { translate: 0 -4px; border-color: rgba(249, 168, 37, .45); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+ }
++
++/* Citizen portraits, learning path and closing horizon */
++#republic { overflow: clip; padding-top:0; background: radial-gradient(ellipse 60% 36% at 50% 16%,#b06b1517,transparent); }
++.tr-people { position:relative; display:grid; place-items:center; min-height:clamp(460px,41vw,620px); isolation:isolate; }
++.tr-people .heading-lg {font-size:clamp(36px,4vw,56px);line-height:1.09;letter-spacing:-.054em}
++.tr-people .text-center {position:relative;max-width:58%}
++.tr-people .text-body {max-width:425px}
++.tr-orbit {position:absolute;inset:0;z-index:-1;pointer-events:none}
++.tr-orbit::before,.tr-orbit::after {content:"";position:absolute;inset:11% -14%;border-radius:50%;border:1px solid #e6b3642b;transform:rotate(-10deg);mask-image:linear-gradient(90deg,black 22%,transparent 40% 60%,black 78%)}
++.tr-orbit::after {inset:2% -1%;transform:rotate(13deg);border-color:#e6b3641f}
++.tr-orbit img {position:absolute;left:var(--x);top:var(--y);width:var(--size);max-width:106px;height:auto;aspect-ratio:1;object-fit:cover;transform:translate(-50%,-50%) rotate(var(--angle));border-radius:19%;box-shadow:0 0 0 1px #f7d5a84a,0 14px 35px #0009;filter:saturate(.65) sepia(.2);z-index:1}
++.tr-orbit img:nth-child(1){--x:16%;--y:24%;--size:6.4%;--angle:-9deg}
++.tr-orbit img:nth-child(2){--x:4%;--y:48%;--size:9.5%;--angle:7deg}
++.tr-orbit img:nth-child(3){--x:19%;--y:66%;--size:7.5%;--angle:-5deg}
++.tr-orbit img:nth-child(4){--x:7%;--y:83%;--size:5%;--angle:-12deg}
++.tr-orbit img:nth-child(5){--x:32%;--y:12%;--size:4%;--angle:8deg}
++.tr-orbit img:nth-child(6){--x:85%;--y:75%;--size:6%;--angle:10deg}
++.tr-orbit img:nth-child(7){--x:96%;--y:43%;--size:9%;--angle:-7deg}
++.tr-orbit img:nth-child(8){--x:81%;--y:31%;--size:7%;--angle:8deg}
++.tr-orbit img:nth-child(9){--x:92%;--y:14%;--size:4.5%;--angle:6deg}
++.tr-orbit img:nth-child(10){--x:69%;--y:87%;--size:4.3%;--angle:-8deg}
++@media(max-width:900px){
++ .tr-people{min-height:540px;padding:145px 0 125px}
++ .tr-people .text-center{max-width:100%}
++ .tr-people .heading-lg{font-size:clamp(28px,8vw,44px)}
++ .tr-orbit img:nth-child(n){--size:clamp(43px,13vw,76px);--y:13%}
++ .tr-orbit img:nth-child(4),.tr-orbit img:nth-child(9){display:none}
++ .tr-orbit img:nth-child(n+6){--y:87%}
++ .tr-orbit img:nth-child(1),.tr-orbit img:nth-child(7){--x:10%;--y:18%}
++ .tr-orbit img:nth-child(7){--y:83%}
++ .tr-orbit img:nth-child(2),.tr-orbit img:nth-child(10){--x:36%}
++ .tr-orbit img:nth-child(3),.tr-orbit img:nth-child(8){--x:63%}
++ .tr-orbit img:nth-child(5),.tr-orbit img:nth-child(6){--x:89%;--y:18%}
++ .tr-orbit img:nth-child(6){--y:82%}
++ .tr-orbit::before,.tr-orbit::after{mask-image:linear-gradient(black 18%,transparent 30% 70%,black 82%);inset:11% -32%}
++}
++#how .hwB::before{background:#ffffff20}
++.hwB::after{content:'';position:absolute;top:38px;left:16%;right:16%;height:2px;background:linear-gradient(90deg,#be7011,#ffbe48 90%,#fff5c2);box-shadow:0 0 12px #ffb53d99;transform:scaleX(var(--journey,1));transform-origin:left;pointer-events:none}
++#how .hwB>li{margin-top:70px;padding-top:48px;background:linear-gradient(160deg,#211d16,#121215 55%);transition:border-color .5s}
++#how .hwB-node{top:-70px;z-index:1;transition:box-shadow .52s,border-color .52s}
++#how .reached .hwB-node{border-color:#ffc256;box-shadow:0 0 0 7px #ffba4012,0 0 42px #ffaf2244}
++#how .hwB>li.reached{border-color:#dea04166}
++@media(max-width:900px){
++ #how .hwB{gap:22px;padding-left:48px}
++ #how .hwB>li{margin:0;padding:24px 18px}
++ #how .hwB-node{left:-32px;top:20px;width:44px;height:44px}
++ #how .hwB-node img{width:34px;height:34px}
++ #how .hwB::before,#how .hwB::after{top:42px;left:16px;right:auto;width:2px;height:var(--rail,80%);bottom:auto}
++ #how .hwB::after{transform:scaleY(var(--journey,1));transform-origin:top}
++}
++#join{position:relative;isolation:isolate;overflow:clip;background:linear-gradient(#0b0b0f,#020204);border:0;padding:clamp(110px,12vw,190px) 0 clamp(120px,14vw,210px)}
++#join .container{position:relative;z-index:2}
++#join h2{font-size:clamp(36px,5vw,78px);letter-spacing:-.055em;max-width:16ch;margin:auto;text-wrap:balance;line-height:1.06}
++#join::before{width:auto;height:auto;margin:0;pointer-events:none;content:'';position:absolute;inset:0;background:url(/motion/community-stars.svg) center/460px,radial-gradient(ellipse at 50% 80%,#f09b2340,transparent 62%);mask-image:linear-gradient(transparent,#000 35%,#000 86%,transparent);opacity:var(--light,1)}
++#join::after{content:'';position:absolute;left:-25%;width:150%;height:74%;top:80%;border-radius:50%;background:#020204;border-top:1px solid #ffd589;box-shadow:0 -1px 7px #ffbc55,0 -10px 48px #fc930055,0 -30px 95px #ff880033;transform:translateY(var(--rise,0px));mask-image:linear-gradient(90deg,transparent 15%,black 49%,transparent 85%)}
++
++@media(hover:hover) and (prefers-reduced-motion:no-preference){
++ .tr-orbit img{transition:margin .65s cubic-bezier(.2,.8,.3,1);margin:var(--dy,0px) 0 0 var(--dx,0px)}
++}
++@media(prefers-reduced-motion:reduce){#how .hwB-node,#how .hwB>li{transition:none}}
+diff --git a/public/motion/motion.js b/public/motion/motion.js
+index 2ad5b33..6a1a50c 100644
+--- a/public/motion/motion.js
++++ b/public/motion/motion.js
+@@ -6,16 +6,19 @@
+   root.classList.add('m-ready')
+   const vh = innerHeight
+ 
+-  // Member mosaic behind the hero (34 member avatars, repeated). Absolutely placed, so no layout shift.
++  // Member mosaic behind the hero (one tile per group photo). Absolutely placed, so no layout shift.
+   const home = document.getElementById('home')
+   if (home) {
+     const wrap = document.createElement('div'), drift = document.createElement('div'), grid = document.createElement('div')
+     wrap.className = 'm-mosaic'; wrap.setAttribute('aria-hidden', 'true'); drift.className = 'm-mosaic-drift'; grid.className = 'm-mosaic-grid'
+-    const n = Math.ceil((home.offsetWidth / 64) * (home.offsetHeight / 64) * 1.25)
+-    for (let i = 0; i < Math.min(n, 320); i++) {
+-      const t = document.createElement('i')
+-      t.style.backgroundImage = `url(/students/s${String((i * 7) % 34 + 1).padStart(2, '0')}.webp)`
+-      grid.appendChild(t)
++    // One 15 × 8 sheet of ZFT Favorites and Rift group photos, in reading order.
++    const cols = 15, rows = 8
++    for (let i = 0; i < cols * rows; i++) {
++      const tile = document.createElement('i')
++      const x = (i % cols) * 100 / (cols - 1)
++      const y = Math.floor(i / cols) * 100 / (rows - 1)
++      tile.style.setProperty('--tile', `${x}% ${y}%`)
++      grid.appendChild(tile)
+     }
+     drift.appendChild(grid); wrap.appendChild(drift)
+     home.prepend(wrap)
+@@ -115,3 +118,64 @@
+     light()
+   }
+ })()
++
++// The portraits follow the viewport. The path follows the actual badge positions.
++;(() => {
++  const people = document.querySelector('.tr-people')
++  const path = document.querySelector('#how .hwB')
++  const join = document.querySelector('#join')
++  if (!people || !path || !join) return
++  const portraits = [...people.querySelectorAll('img')]
++  const badges = [...path.children]
++  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
++  const mobile = matchMedia('(max-width:900px)')
++  const clamp = x => Math.min(1, Math.max(0, x))
++  let frame = 0
++  function shift(x,y) {
++    portraits.forEach((el,i) => {
++      const depth = 6 + (i%3)*6
++      el.style.setProperty('--dx', x*depth+'px')
++      el.style.setProperty('--dy', y*depth+'px')
++    })
++  }
++  people.addEventListener('pointermove', e => {
++    if (reduced.matches || mobile.matches || e.pointerType !== 'mouse') return
++    const r = people.getBoundingClientRect()
++    shift((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)
++  })
++  people.addEventListener('pointerleave', () => shift(0,0))
++  function paint() {
++    frame = 0
++    const height = innerHeight
++    const still = reduced.matches
++    const center = people.getBoundingClientRect()
++    const track = path.getBoundingClientRect()
++    const horizon = join.getBoundingClientRect()
++    const vertical = mobile.matches
++    const positions = badges.map(el => vertical ? el.offsetTop : el.offsetLeft)
++    const length = positions.at(-1) - positions[0] || 1
++    if (still || (center.top < height && center.bottom > 0)) {
++      const p = still ? 0 : clamp((height - center.top) / (height + center.height)) - .5
++      portraits.forEach((el, i) => {
++        const depth = 1 + (i % 3) * .5
++        const y = p * depth * (vertical ? 20 : 64)
++        const x = p * depth * (i < 5 ? -1 : 1) * (vertical ? 0 : 35)
++        el.style.translate = x + 'px ' + y + 'px'
++      })
++    }
++    const progress = still ? 1 : vertical ? clamp((height * .63 - track.top - 42) / length)
++      : clamp((height * .83 - track.top) / (height * .44))
++    path.style.setProperty('--rail', length + 'px')
++    path.style.setProperty('--journey', progress)
++    badges.forEach((el,i) => el.classList.toggle('reached', progress >= (positions[i]-positions[0])/length - .02))
++    const light = still ? 1 : clamp((height - horizon.top) / (height * .9))
++    join.style.setProperty('--rise', (1-light)*76+'px')
++    join.style.setProperty('--light', light)
++  }
++  function schedule() { if (!frame) frame = requestAnimationFrame(paint) }
++  addEventListener('scroll', schedule, { passive:true })
++  addEventListener('resize', schedule)
++  reduced.addEventListener('change', schedule)
++  new ResizeObserver(schedule).observe(path)
++  paint()
++})()
+diff --git a/content/legacy-before-programs.html b/content/legacy-before-programs.html
+index f95e6fb..19ee7de 100644
+--- a/content/legacy-before-programs.html
++++ b/content/legacy-before-programs.html
+@@ -87,10 +87,24 @@
+ <!-- ═══════════ THE REPUBLIC ═══════════ -->
+ <section class="section" id="republic">
+   <div class="container">
+-    <div class="text-center mb-56">
+-      <h2 class="heading-lg">More than a server. <span class="gold">A republic.</span></h2>
++    <div class="tr-people">
++      <div class="tr-orbit" aria-hidden="true">
++        <img loading="lazy" decoding="async" src="/republic/rift-10.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-23.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-34.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-5.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-38.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-29.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-45.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-37.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-1.webp" alt="" width="96" height="96">
++        <img loading="lazy" decoding="async" src="/republic/rift-26.webp" alt="" width="96" height="96">
++      </div>
++    <div class="text-center">
++      <h2 class="heading-lg">More than a server.<br><span class="gold">A republic.</span></h2>
+       <p class="text-body max-w-500 mx-auto mt-24">Nobody here learns alone. You get people to learn with, coaches who answer, and a weekly rhythm that keeps you trading with a plan.</p>
+     </div>
++    </div>
+     <div class="fx-pillars">
+       <article>
+         <span class="fx-step-n">Every week</span>
