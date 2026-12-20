@@ -1,0 +1,107 @@
+/* Static copy of app/footer.css for the Yield Tracker (plain HTML page). Keep the two in step. */
+/* Magic Internet Money footer banner (George, 20 Dec): footer-only, added under the live
+   footer on main. Nothing else on the site changes. No site-wide grain. */
+.magic-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(var(--bg), #020204 18%);
+}
+.magic-footer .magic-scene {
+  position: relative;
+  z-index: -2;
+  isolation: isolate;
+  pointer-events: none;
+  background: #000;
+  mask-image: linear-gradient(transparent, black 16%);
+}
+.magic-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.magic-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.magic-footer .starfield {
+  position: absolute;
+  inset: 0 0 15%;
+  z-index: -1;
+  pointer-events: none;
+  mask-image: linear-gradient(black 25%, #0009 50%, transparent);
+  background: url(/footer/stars.svg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .magic-footer .starfield {
+    animation: tr-twinkle 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes tr-twinkle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (max-width: 640px) {
+  .magic-footer .magic-scene {
+    width: 150%;
+    margin: 0 -25%;
+  }
+}
+.magic-footer .magic-scene.prism::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  background: linear-gradient(
+    100deg,
+    #3267ef 3%,
+    #24c7cd 18%,
+    #ff7360 32%,
+    #fdb64c 53%,
+    #ff7646 72%,
+    #fa4661 88%,
+    #6560fe
+  );
+  mask-image:
+    radial-gradient(ellipse 30% 27% at 7% 58%, black 22%, transparent 100%),
+    radial-gradient(ellipse 32% 28% at 94% 58%, black 23%, transparent 100%);
+  opacity: 0.83;
+}
+/* Align the visible mark with the display plane and the spiral's center. */
+.magic-scene .screen-mark {
+  position: absolute;
+  left: 47.45%;
+  top: 46.45%;
+  width: 6.67%; /* 85.5% of the original 7.8%, with the laptop */
+  height: auto;
+  mask-image: none;
+  transform-origin: 50% 40.5%;
+  transform: translate(-50%, -40.5%) matrix(0.94, 0.036, 0.196, 1, 0, 0);
+  filter: brightness(0.095) drop-shadow(0 0 2px #fff2ac) drop-shadow(0 0 7px #ffc44d);
+}
+/* Crossfade a prefiltered highlight so the blur stays stable throughout the pulse. */
+.magic-scene .screen-glow {
+  opacity: 0;
+  filter: brightness(1.52) saturate(0.42) drop-shadow(0 0 0.128vw #351000) drop-shadow(0 0 0.274vw #ffae1b)
+    drop-shadow(0 0 0.94vw #ff9800); /* scaled 0.855 with the laptop */
+}
+@media (prefers-reduced-motion: no-preference) {
+  .magic-scene .screen-glow {
+    animation: tr-glow 2.3s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+  }
+}
+@keyframes tr-glow {
+  from {
+    opacity: 0.04;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
