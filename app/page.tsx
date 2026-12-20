@@ -8,6 +8,7 @@ import { fetchPackages } from '@/lib/lms'
 import { fill } from '@/lib/fill'
 import { logoMotionEnabled } from '@/lib/logo-motion'
 import { applyHeaderMark, readHeaderMark } from '@/lib/tr-mark'
+import { MagicFooter } from '@/components/MagicFooter'
 
 /**
  * The homepage: the original static site, with rebuilt sections in between.
@@ -54,6 +55,7 @@ export default async function Home() {
       <div dangerouslySetInnerHTML={{ __html: top }} />
       <Programs motion={motion} />
       <div dangerouslySetInnerHTML={{ __html: bottom }} />
+      <MagicFooter />
       <Script src="/legacy.js" strategy="afterInteractive" />
       <Script src="/motion/motion.js" strategy="afterInteractive" />
     </>
