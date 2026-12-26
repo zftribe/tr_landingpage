@@ -1,11 +1,9 @@
-import { fetchPackages, fetchCurriculum, checkoutUrl } from '@/lib/lms'
+import { fetchPackages, fetchCurriculum, checkoutUrl, blueprintSignupUrl } from '@/lib/lms'
 import { lineup } from '@/lib/lineup'
 import { PROMOS } from '@/lib/promos'
 import { DISCORD_INVITE } from '@/lib/fill'
 import { ProductRail, type ExtraCard } from './ProductRail'
 import { Assessment } from './Assessment'
-
-const BLUEPRINT_PLAYLIST = 'https://www.youtube.com/playlist?list=PL033hJEN0tRsgTDmsylZus4BONq8zeHjN'
 
 /** Free first, so a new visitor sees a no-cost way in before any price. */
 const BEFORE: ExtraCard[] = [
@@ -14,10 +12,10 @@ const BEFORE: ExtraCard[] = [
     tag: 'Free course',
     name: 'Trading Republic Blueprint',
     price: 'Free',
-    priceNote: 'on YouTube',
+    priceNote: 'on TR App',
     lines: ['Reading charts: support, resistance, trends', 'Your first trade plan and trading psychology'],
     logos: [{ alt: 'Blueprint', src: '/logos/programs/blueprint.png', raster: 'blueprint' }],
-    cta: { label: 'Watch free on YouTube', href: BLUEPRINT_PLAYLIST, external: true },
+    cta: { label: 'Start Blueprint free', href: blueprintSignupUrl(), external: true },
     free: true,
   },
 ]

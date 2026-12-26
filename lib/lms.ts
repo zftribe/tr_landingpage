@@ -5,6 +5,12 @@
 
 export const LMS_URL = (process.env.LMS_URL || 'https://app.tradingrepublic.io').replace(/\/+$/, '')
 
+export const BLUEPRINT_COURSE_ID = '0274a946-16a9-4960-a481-9fa41a1b715f'
+
+/** Free sign-up on the TR App, then land on the Blueprint course. */
+export const blueprintSignupUrl = () =>
+  `${LMS_URL}/signup?redirect=${encodeURIComponent(`/student/learn/${BLUEPRINT_COURSE_ID}`)}`
+
 export type LmsPackageItem = {
   itemType: 'course' | 'discord'
   itemId: string

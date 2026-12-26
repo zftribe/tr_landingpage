@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { peso, type Product } from '@/lib/lineup'
+import { blueprintSignupUrl } from '@/lib/lms'
 import { trial, trialClass, TRIAL_CLASSES, FACETS, BANK, type Answer, type Card } from '@/lib/assessment-model'
 import { VARIANTS } from '@/lib/assessment-variants'
 
 type Item = Product & { checkout: string }
 
-const BLUEPRINT = 'https://www.youtube.com/playlist?list=PL033hJEN0tRsgTDmsylZus4BONq8zeHjN'
 const PATHFINDERS = 'https://zeefreaks.gitbook.io/zft-masterclass-pathfinders/'
 const TYPICAL = 14
 
@@ -221,8 +221,8 @@ function Result({ v, answers, products, onRetake, onShow }: { v: V; answers: Ans
   ) : null
   const blueprint = (tag: string, best = false) => (
     <div className="as-rec" key="bp">
-      <span className="as-pill as-free">{tag}</span><b>Trading Republic Blueprint</b><small>Free on YouTube: charts, support and resistance, trends, and your first trade plan.</small>
-      <div className="as-rec-cta"><a className={`btn ${best ? 'btn-gold' : 'btn-outline'}`} href={BLUEPRINT} target="_blank" rel="noopener noreferrer">Start free</a></div>
+      <span className="as-pill as-free">{tag}</span><b>Trading Republic Blueprint</b><small>Free on TR App: charts, support and resistance, trends, and your first trade plan.</small>
+      <div className="as-rec-cta"><a className={`btn ${best ? 'btn-gold' : 'btn-outline'}`} href={blueprintSignupUrl()} target="_blank" rel="noopener noreferrer">Start free</a></div>
     </div>
   )
   const pathfinders = (
