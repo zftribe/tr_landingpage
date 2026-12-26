@@ -9,6 +9,7 @@ import { fill } from '@/lib/fill'
 import { logoMotionEnabled } from '@/lib/logo-motion'
 import { applyHeaderMark, readHeaderMark } from '@/lib/tr-mark'
 import { MagicFooter } from '@/components/MagicFooter'
+import { CandleIntroScript } from '@/components/CandleIntroScript'
 
 /**
  * The homepage: the original static site, with rebuilt sections in between.
@@ -41,12 +42,13 @@ export default async function Home() {
   const bottom = fill(after, packages)
   return (
     <>
-      {/* Tap-the-candle intro (George, 10 Nov): decided before first paint; once a day, never for crawlers. */}
-      <script dangerouslySetInnerHTML={{ __html: "(function(){try{var d=document.documentElement,q=/[?&]intro=1/.test(location.search),bot=/bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|embedly|preview/i.test(navigator.userAgent),seen=null;try{seen=localStorage.getItem('tr-intro-day')}catch(e){}if(q||(!bot&&seen!==new Date().toDateString()))d.classList.add('intro-on')}catch(e){}})()" }} />
+      {/* Tap-the-candle intro (George, 10 Nov): decided before first paint; once a day, never for crawlers.
+          Same safety net as m-on: if candle-intro.js never paints a canvas, drop intro-on so the black overlay cannot stick. */}
+      <script dangerouslySetInnerHTML={{ __html: "(function(){try{var d=document.documentElement,q=/[?&]intro=1/.test(location.search),bot=/bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|embedly|preview/i.test(navigator.userAgent),seen=null;try{seen=localStorage.getItem('tr-intro-day')}catch(e){}if(q||(!bot&&seen!==new Date().toDateString())){d.classList.add('intro-on');setTimeout(function(){if(!document.getElementById('tr-intro')?.querySelector('canvas'))d.classList.remove('intro-on')},2500)}}catch(e){}})()" }} />
       {/* Motion direction B (matched to georgeasibal.com): decided before first paint; nothing moves for prefers-reduced-motion. */}
       <script dangerouslySetInnerHTML={{ __html: "(function(){try{var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('m-on');setTimeout(function(){if(!d.classList.contains('m-ready'))d.classList.remove('m-on')},5000)}catch(e){}})()" }} />
       <div id="tr-intro" aria-label="Welcome intro" />
-      <Script src="/intro/candle-intro.js" strategy="afterInteractive" />
+      <CandleIntroScript />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(bottom)).replace(/</g, '\\u003c') }}
