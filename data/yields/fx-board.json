@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-10",
+  "checkedOn": "2026-12-30",
   "bspReference": {
     "usdphp": 64.138,
     "asOf": "2026-12-09",
@@ -7,25 +7,206 @@
     "note": "BSP Reference Exchange Rate Bulletin dated December 09, 2026: USD = 64.1380 PHP. Page is JS-rendered; read in a real browser."
   },
   "banks": [
-    { "provider": "BDO Unibank", "category": "bank", "buy": 63.80, "sell": 64.30, "basis": "cash notes", "asOf": "Dec 09, 2026, 9:04 am", "source": "https://www.bdo.com.ph/forex", "note": "Branch board (notes; BDO may reject counterfeit/demonetized notes). Indicative only. Spread 0.50 Table is JS-rendered; read in a real browser." },
-    { "provider": "BPI", "category": "bank", "buy": 63.85, "sell": 64.35, "basis": "unknown", "asOf": "As of 4:15 PM, December 09, 2026", "source": "https://www.bpi.com.ph/personal/bank/forex/rates", "note": "Bank's Buying/Selling Rate in PHP; page says indicative only. Does not say cash vs account. Spread 0.50" },
-    { "provider": "Metrobank", "category": "bank", "buy": 63.90, "sell": 64.40, "basis": "cash notes", "asOf": "December 09, 2026 10:25 AM", "source": "https://metrobank.com.ph/forex", "note": "From the page's CSV (web-assets.metrobank.com.ph/1796784544-forex-12-09-26.csv): Buying Notes 63.9, Draft 63.9, TT/EB 63.9; Selling DD/TT/IB 64.4 (no separate notes-selling column). Indicative. Spread 0.50" },
-    { "provider": "Landbank", "category": "bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.landbank.com/", "note": "Not published. No forex rates page found on landbank.com (old /forex-rates URL returns 404; site search and homepage show no board)." },
-    { "provider": "PNB", "category": "bank", "buy": 63.60, "sell": 64.30, "basis": "cash notes", "asOf": "Dec 09, 2026, 09:13 AM", "source": "https://www.pnb.com.ph/foreign-exchange-rate-135/", "note": "Indicative; currencies need prior reservation with a PNB branch (cash notes). Spread 0.70 Bot-blocked to plain fetch; read in a real browser." },
-    { "provider": "Security Bank", "category": "bank", "buy": null, "sell": null, "basis": "account conversion", "asOf": "December 9, 2026 | 08:47 AM", "source": "https://www.securitybank.com/personal/accounts/foreign-currency/third-currency-forex/", "note": "USD not published. The page shows only third-currency rates (EUR, HKD, SGD, AUD, CAD, CNY, JPY, KRW vs PHP). Old forex page /forex-foreign-exchange/ returns 404." },
-    { "provider": "RCBC", "category": "bank", "buy": 63.88, "sell": 64.38, "basis": "account conversion", "asOf": "As of 12/09/2026 04:00 PM", "source": "https://www.rcbc.com/online-fx", "note": "Online FX page (RCBC Pulz FCY account conversion; also buy notes online for branch pickup). Spread 0.50" },
-    { "provider": "UnionBank", "category": "bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.unionbankph.com/", "note": "Could not read. Site returns 403 Access Denied to fetch and to the browser after the first page; no forex rates link found on the homepage." },
-    { "provider": "China Bank", "category": "bank", "buy": 63.70, "sell": 64.60, "basis": "unknown", "asOf": "As of 09:30 am, 12/09/2026", "source": "https://www.chinabank.ph/forex-and-navpu", "note": "Indicative, for reference; transactions need an FX slip / application to purchase. Spread 0.90 (widest)." },
-    { "provider": "EastWest", "category": "bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.eastwestbanker.com/rates", "note": "Could not read. The /rates page shows deposit and bond rates only; the forex board link (/forexrates/store-digitalscreens) returns 403 Forbidden." },
-    { "provider": "PSBank", "category": "bank", "buy": 63.85, "sell": 64.40, "basis": "cash notes", "asOf": "As of 09-Dec-2026", "source": "https://www.psbank.com.ph/rates/", "note": "Forex tab (loaded by the page's own AJAX call): Notes buying 63.85, Notes selling 64.40, FCDU savings/time 63.85, inward remittance 63.85, guiding rate 64.195 Spread 0.55" },
-    { "provider": "Maybank PH", "category": "bank", "buy": 63.70, "sell": 64.40, "basis": "unknown", "asOf": "Forex Rates as of 12/09/2026", "source": "https://www.maybank.com.ph/en/personal/investment/Forex.page", "note": "Indicative rates only; no time shown. Spread 0.70" },
-    { "provider": "CIMB PH", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.cimbbank.com.ph/en/home.html", "note": "Not published. No forex or USD rate page on the site." },
-    { "provider": "GoTyme", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.gotyme.com.ph/help/remittances/send-money-abroad/what-are-the-fees-limits-and-exchange-rates", "note": "Not published. Help page gives no figure; rate is shown in the app before you confirm a transfer." },
-    { "provider": "Maya", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.maya.ph/deals/enjoy-low-forex-fees-when-you-travel-with-maya-2025", "note": "Not published. No board rate; card spending abroad uses the network rate plus a conversion fee." },
-    { "provider": "MariBank", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.maribank.ph/", "note": "Not published. PHP-only accounts; no forex page on the site." },
-    { "provider": "Seabank", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.maribank.ph/", "note": "Not published. SeaBank PH is now MariBank (same entry)." },
-    { "provider": "Tonik", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://tonikbank.com/", "note": "Not published. PHP-only accounts; no forex page on the site." },
-    { "provider": "UNO Digital Bank", "category": "digital bank", "buy": null, "sell": null, "basis": "unknown", "asOf": null, "source": "https://www.uno.bank/", "note": "Not published / could not read. Site returns 403 to fetch; search shows peso products only." },
-    { "provider": "Wise", "category": "remittance", "buy": null, "sell": null, "mid": 64.15, "basis": "account conversion", "asOf": "2026-12-10 (time of check)", "source": "https://wise.com/gb/currency-converter/usd-to-php-rate", "note": "Wise converts at the mid-market rate ($1 USD = 64.15 PHP at check) and charges a separate fee, so there is no buy/sell board." }
+    {
+      "provider": "BDO Unibank",
+      "category": "bank",
+      "buy": 63.95,
+      "sell": 64.45,
+      "basis": "cash notes",
+      "asOf": "Dec 29, 2026, 4:28 pm",
+      "source": "https://www.bdo.com.ph/forex",
+      "note": "Branch board (notes; BDO may reject counterfeit/demonetized notes). Indicative only. Spread 0.50 Read from the page JSON endpoint (/content/bdounibank/en-ph/forex.forexListing.json)."
+    },
+    {
+      "provider": "BPI",
+      "category": "bank",
+      "buy": 63.9,
+      "sell": 64.4,
+      "basis": "unknown",
+      "asOf": "As of 04:44 PM, December 29, 2026",
+      "source": "https://www.bpi.com.ph/personal/bank/forex/rates",
+      "note": "Bank's Buying/Selling Rate in PHP; page says indicative only. Does not say cash vs account. Spread 0.50"
+    },
+    {
+      "provider": "Metrobank",
+      "category": "bank",
+      "buy": 64.15,
+      "sell": 64.65,
+      "basis": "cash notes",
+      "asOf": "December 29, 2026 09:11 AM",
+      "source": "https://metrobank.com.ph/forex",
+      "note": "From the page's CSV (web-assets.metrobank.com.ph/1798508797-forex-12-29-26.csv): Buying Notes 64.15, Draft 64.15, TT/EB 64.15; Selling DD/TT/IB 64.65 (no separate notes-selling column). Indicative. Spread 0.50"
+    },
+    {
+      "provider": "Landbank",
+      "category": "bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.landbank.com/",
+      "note": "Not published. No forex rates page found on landbank.com (old /forex-rates URL returns 404; site search and homepage show no board)."
+    },
+    {
+      "provider": "PNB",
+      "category": "bank",
+      "buy": 63.6,
+      "sell": 64.3,
+      "basis": "cash notes",
+      "asOf": "Dec 09, 2026, 09:13 AM",
+      "source": "https://www.pnb.com.ph/foreign-exchange-rate-135/",
+      "note": "Indicative; currencies need prior reservation with a PNB branch (cash notes). Spread 0.70 Bot-blocked to plain fetch; read in a real browser."
+    },
+    {
+      "provider": "Security Bank",
+      "category": "bank",
+      "buy": null,
+      "sell": null,
+      "basis": "account conversion",
+      "asOf": "December 9, 2026 | 08:47 AM",
+      "source": "https://www.securitybank.com/personal/accounts/foreign-currency/third-currency-forex/",
+      "note": "USD not published. The page shows only third-currency rates (EUR, HKD, SGD, AUD, CAD, CNY, JPY, KRW vs PHP). Old forex page /forex-foreign-exchange/ returns 404."
+    },
+    {
+      "provider": "RCBC",
+      "category": "bank",
+      "buy": 64.03,
+      "sell": 64.53,
+      "basis": "account conversion",
+      "asOf": "As of 12/29/2026 04:00 PM",
+      "source": "https://www.rcbc.com/online-fx",
+      "note": "Online FX page (RCBC Pulz FCY account conversion; also buy notes online for branch pickup). Spread 0.50"
+    },
+    {
+      "provider": "UnionBank",
+      "category": "bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.unionbankph.com/",
+      "note": "Could not read. Site returns 403 Access Denied to fetch and to the browser after the first page; no forex rates link found on the homepage."
+    },
+    {
+      "provider": "China Bank",
+      "category": "bank",
+      "buy": 63.7,
+      "sell": 64.6,
+      "basis": "unknown",
+      "asOf": "As of 09:30 am, 12/09/2026",
+      "source": "https://www.chinabank.ph/forex-and-navpu",
+      "note": "Indicative, for reference; transactions need an FX slip / application to purchase. Spread 0.90 (widest)."
+    },
+    {
+      "provider": "EastWest",
+      "category": "bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.eastwestbanker.com/rates",
+      "note": "Could not read. The /rates page shows deposit and bond rates only; the forex board link (/forexrates/store-digitalscreens) returns 403 Forbidden."
+    },
+    {
+      "provider": "PSBank",
+      "category": "bank",
+      "buy": 63.85,
+      "sell": 64.4,
+      "basis": "cash notes",
+      "asOf": "As of 09-Dec-2026",
+      "source": "https://www.psbank.com.ph/rates/",
+      "note": "Forex tab (loaded by the page's own AJAX call): Notes buying 63.85, Notes selling 64.40, FCDU savings/time 63.85, inward remittance 63.85, guiding rate 64.195 Spread 0.55"
+    },
+    {
+      "provider": "Maybank PH",
+      "category": "bank",
+      "buy": 63.93,
+      "sell": 64.63,
+      "basis": "unknown",
+      "asOf": "Forex Rates as of 12/29/2026",
+      "source": "https://www.maybank.com.ph/en/personal/investment/Forex.page",
+      "note": "Indicative rates only; no time shown. Spread 0.70"
+    },
+    {
+      "provider": "CIMB PH",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.cimbbank.com.ph/en/home.html",
+      "note": "Not published. No forex or USD rate page on the site."
+    },
+    {
+      "provider": "GoTyme",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.gotyme.com.ph/help/remittances/send-money-abroad/what-are-the-fees-limits-and-exchange-rates",
+      "note": "Not published. Help page gives no figure; rate is shown in the app before you confirm a transfer."
+    },
+    {
+      "provider": "Maya",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.maya.ph/deals/enjoy-low-forex-fees-when-you-travel-with-maya-2025",
+      "note": "Not published. No board rate; card spending abroad uses the network rate plus a conversion fee."
+    },
+    {
+      "provider": "MariBank",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.maribank.ph/",
+      "note": "Not published. PHP-only accounts; no forex page on the site."
+    },
+    {
+      "provider": "Seabank",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.maribank.ph/",
+      "note": "Not published. SeaBank PH is now MariBank (same entry)."
+    },
+    {
+      "provider": "Tonik",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://tonikbank.com/",
+      "note": "Not published. PHP-only accounts; no forex page on the site."
+    },
+    {
+      "provider": "UNO Digital Bank",
+      "category": "digital bank",
+      "buy": null,
+      "sell": null,
+      "basis": "unknown",
+      "asOf": null,
+      "source": "https://www.uno.bank/",
+      "note": "Not published / could not read. Site returns 403 to fetch; search shows peso products only."
+    },
+    {
+      "provider": "Wise",
+      "category": "remittance",
+      "buy": null,
+      "sell": null,
+      "mid": 64.41,
+      "basis": "account conversion",
+      "asOf": "2026-12-30 (time of check)",
+      "source": "https://wise.com/gb/currency-converter/usd-to-php-rate",
+      "note": "Wise converts at the mid-market rate ($1 USD = 64.41 PHP at check) and charges a separate fee, so there is no buy/sell board."
+    }
   ]
 }

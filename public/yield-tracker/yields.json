@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-18T05:28:12.088Z",
+ "generated": "2026-12-30T08:35:15.458Z",
  "checked": {
-  "ph": "2026-12-10",
+  "ph": "2026-12-30",
   "crypto": "2026-12-18"
  },
  "schedule": {
@@ -265,7 +265,7 @@
    "checkedOn": "2026-12-10"
   },
   "fxBoard": {
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "bspReference": {
     "usdphp": 64.138,
     "asOf": "2026-12-09",
@@ -276,32 +276,32 @@
     {
      "provider": "BDO Unibank",
      "category": "bank",
-     "buy": 63.8,
-     "sell": 64.3,
+     "buy": 63.95,
+     "sell": 64.45,
      "basis": "cash notes",
-     "asOf": "Dec 09, 2026, 9:04 am",
+     "asOf": "Dec 29, 2026, 4:28 pm",
      "source": "https://www.bdo.com.ph/forex",
-     "note": "Branch board (notes; BDO may reject counterfeit/demonetized notes). Indicative only. Spread 0.50 Table is JS-rendered; read in a real browser."
+     "note": "Branch board (notes; BDO may reject counterfeit/demonetized notes). Indicative only. Spread 0.50 Read from the page JSON endpoint (/content/bdounibank/en-ph/forex.forexListing.json)."
     },
     {
      "provider": "BPI",
      "category": "bank",
-     "buy": 63.85,
-     "sell": 64.35,
+     "buy": 63.9,
+     "sell": 64.4,
      "basis": "unknown",
-     "asOf": "As of 4:15 PM, December 09, 2026",
+     "asOf": "As of 04:44 PM, December 29, 2026",
      "source": "https://www.bpi.com.ph/personal/bank/forex/rates",
      "note": "Bank's Buying/Selling Rate in PHP; page says indicative only. Does not say cash vs account. Spread 0.50"
     },
     {
      "provider": "Metrobank",
      "category": "bank",
-     "buy": 63.9,
-     "sell": 64.4,
+     "buy": 64.15,
+     "sell": 64.65,
      "basis": "cash notes",
-     "asOf": "December 09, 2026 10:25 AM",
+     "asOf": "December 29, 2026 09:11 AM",
      "source": "https://metrobank.com.ph/forex",
-     "note": "From the page's CSV (web-assets.metrobank.com.ph/1796784544-forex-12-09-26.csv): Buying Notes 63.9, Draft 63.9, TT/EB 63.9; Selling DD/TT/IB 64.4 (no separate notes-selling column). Indicative. Spread 0.50"
+     "note": "From the page's CSV (web-assets.metrobank.com.ph/1798508797-forex-12-29-26.csv): Buying Notes 64.15, Draft 64.15, TT/EB 64.15; Selling DD/TT/IB 64.65 (no separate notes-selling column). Indicative. Spread 0.50"
     },
     {
      "provider": "Landbank",
@@ -336,10 +336,10 @@
     {
      "provider": "RCBC",
      "category": "bank",
-     "buy": 63.88,
-     "sell": 64.38,
+     "buy": 64.03,
+     "sell": 64.53,
      "basis": "account conversion",
-     "asOf": "As of 12/09/2026 04:00 PM",
+     "asOf": "As of 12/29/2026 04:00 PM",
      "source": "https://www.rcbc.com/online-fx",
      "note": "Online FX page (RCBC Pulz FCY account conversion; also buy notes online for branch pickup). Spread 0.50"
     },
@@ -386,10 +386,10 @@
     {
      "provider": "Maybank PH",
      "category": "bank",
-     "buy": 63.7,
-     "sell": 64.4,
+     "buy": 63.93,
+     "sell": 64.63,
      "basis": "unknown",
-     "asOf": "Forex Rates as of 12/09/2026",
+     "asOf": "Forex Rates as of 12/29/2026",
      "source": "https://www.maybank.com.ph/en/personal/investment/Forex.page",
      "note": "Indicative rates only; no time shown. Spread 0.70"
     },
@@ -468,11 +468,11 @@
      "category": "remittance",
      "buy": null,
      "sell": null,
-     "mid": 64.15,
+     "mid": 64.41,
      "basis": "account conversion",
-     "asOf": "2026-12-10 (time of check)",
+     "asOf": "2026-12-30 (time of check)",
      "source": "https://wise.com/gb/currency-converter/usd-to-php-rate",
-     "note": "Wise converts at the mid-market rate ($1 USD = 64.15 PHP at check) and charges a separate fee, so there is no buy/sell board."
+     "note": "Wise converts at the mid-market rate ($1 USD = 64.41 PHP at check) and charges a separate fee, so there is no buy/sell board."
     }
    ]
   }
@@ -542,7 +542,7 @@
    "finePrint": "Balance above PHP 1,000,000 earns a higher 3.75%. Minimum deposit and crediting schedule are not stated on the rates page.",
    "pdic": true,
    "source": "https://www.maribank.ph/fees-rates/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Balances from 0 to 1,000,000: 3.25% p.a.; above 1,000,000: 3.75% p.a.",
    "note": "No deposit promo listed. Time deposit and goals rates not on this page.",
@@ -550,7 +550,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.25
     }
    ]
@@ -575,7 +575,7 @@
    "finePrint": "Up to 5 GoalSaves. No minimum maintaining balance. Withdraw any time. Crediting schedule not stated on this page.",
    "pdic": true,
    "source": "https://www.gotyme.com.ph/save/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "earn 3.0% p.a. interest while watching your money grow",
    "note": "The Go Save help article URL (in the April sheet) now returns 404. Search snippets of GoTyme help pages mention 3% paid monthly on the 1st but I could not fetch that page, so only the GoalSave figure is marked verified.",
@@ -583,7 +583,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3
     }
    ]
@@ -608,7 +608,7 @@
    "finePrint": "No deposits or withdrawals for 2 years means no interest. Rates may change after public notice.",
    "pdic": true,
    "source": "https://www.mayabank.ph/savings/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Start with a base rate of 3% p.a.",
    "note": "Maya's promo page footnote says balance above PHP 100,000 earns 3.5% p.a., which conflicts with the 3% base. Use 3.0% for the base and treat 3.5% above 100k as unconfirmed.",
@@ -616,21 +616,21 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3
     }
    ]
   },
   {
    "provider": "Maya Bank",
-   "product": "Maya Savings - boosted (Dec 2026 promo)",
+   "product": "Maya Savings - boosted (Jan–Feb 2027 promo)",
    "category": "digital",
    "currency": "PHP",
    "rate": 15,
    "upTo": true,
    "kind": "promo",
-   "promoStarts": "2026-12-01",
-   "promoEnds": "2026-12-31",
+   "promoStarts": "2027-01-01",
+   "promoEnds": "2027-02-28",
    "cap": 100000,
    "rateAfterCap": null,
    "rateAfterPromo": 3,
@@ -642,15 +642,15 @@
    "finePrint": "The boost applies only on the first PHP 100,000 and lasts until the end of the month you qualify. The top 13% to 15% tiers are for select users (loan, credit card, payroll). Balance above the cap earns the base rate (page shows both 3% and 3.5%).",
    "pdic": true,
    "source": "https://www.mayabank.ph/highinterestsavings/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "Promo Period: December 1-31, 2026",
-   "note": "Another Maya page banner says up to 14%. Existing-user tiers seen in text: 5% (PHP 250) up to 12% (PHP 35,000), 13-15% need loan/card/payroll. Existing-user promo (active Maya Savings for 1+ month before 1 Dec); new-user promo is a separate PHP 1,000 deposit offer. Rate above cap conflicts (3% vs 3.5%), so left null.",
-   "id": "maya-bank-maya-savings-boosted-dec-2026-promo",
+   "evidence": "Promo Period: January 1- February 28, 2027 (existing users); Promo Duration: January 1-31, 2027 (new users)",
+   "note": "Page transitioned from the Dec 2026 promo to Jan 1–Feb 28, 2027 (existing users, DTI FTEB-265714 Series of 2026) and Jan 1–31, 2027 (new users, DTI FTEB-252802 Series of 2026) with the same 3% base and up-to-15% tiers on the first PHP 100,000. Rate above cap conflicts (3% vs 3.5%), so left null.",
+   "id": "maya-bank-maya-savings-boosted-jan-feb-2027-promo",
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 15
     }
    ]
@@ -676,7 +676,7 @@
    "finePrint": "Interest stops above PHP 100,000 per goal. Up to 5 goals. Early withdrawal means cancelling the goal. Page also contains an older flat 4% annex (June 2023), so confirm in the app.",
    "pdic": true,
    "source": "https://www.mayabank.ph/savings/personal-goals/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Every PHP 20,000 you deposit earns its own interest rate, for a maximum of 8% p.a.",
    "note": "Effective 4 Sep 2025 per page FAQ. Blended rate on a full 100k is lower than 8% (about 5.6%). The headline 8% applies only to the 80k-100k slice.",
@@ -711,7 +711,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 8
     }
    ]
@@ -737,7 +737,7 @@
    "finePrint": "Cannot withdraw early without cancelling, and cancelling costs about 1% of the balance. Interest only on the first PHP 1M per account. Base rate is 3.5%; boost needs you to reach your goal.",
    "pdic": true,
    "source": "https://www.mayabank.ph/time-deposit-plus/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "accounts opened from October 1, 2026: 3 months 5.50%, 6 months 6.00%, 12 months 5.75%",
    "note": "Rates apply to accounts opened from 1 Oct 2026; no end date given so treated as standard. Max 5 active accounts.",
@@ -745,7 +745,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 6
     }
    ]
@@ -771,7 +771,7 @@
    "finePrint": "Early cancel costs about 1%. Interest only on first PHP 1M per account.",
    "pdic": true,
    "source": "https://www.mayabank.ph/time-deposit-plus/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "3 months 5.50%",
    "note": "Same page as the 6-month row.",
@@ -779,7 +779,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 5.5
     }
    ]
@@ -805,7 +805,7 @@
    "finePrint": "Early cancel costs about 1%. Interest only on first PHP 1M per account.",
    "pdic": true,
    "source": "https://www.mayabank.ph/time-deposit-plus/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "12 months 5.75%",
    "note": "Same page as the 6-month row.",
@@ -813,7 +813,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 5.75
     }
    ]
@@ -966,14 +966,14 @@
    "finePrint": "Page does not list caps or crediting schedule. OwnBank is a rural bank, not one of the six BSP digital banks.",
    "pdic": true,
    "source": "https://www.ownbank.com/help-center/category/4/19/148",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Currently, the interest rate of Own It is 3.8% p.a.",
    "id": "ownbank-own-it-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.8
     }
    ]
@@ -998,7 +998,7 @@
    "finePrint": "Minimum deposit and crediting not stated on the page.",
    "pdic": true,
    "source": "https://www.ownbank.com/help-center/category/4/18/138",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "360-day Time Deposit: 5.20% p.a.",
    "note": "Highest of six tenors shown.",
@@ -1006,7 +1006,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 5.2
     }
    ]
@@ -1027,19 +1027,19 @@
    "tenorDays": null,
    "minDeposit": null,
    "interestCredited": "daily",
-   "conditions": "Open an #UNOready Savings account. Official page: earn as much as 3.50% p.a., credited daily.",
-   "finePrint": "Search snippets suggest 3.00% below PHP 5,000 and up to 3.50% at PHP 5,000+, but unconfirmed.",
+   "conditions": "Open an #UNOready Savings account. Tiered gross rates effective July 5, 2026: 3.00% p.a. (PHP 0.01 to 4,999.99), 3.50% p.a. (PHP 5,000 to 4,999,999.99), 1.00% p.a. (PHP 5,000,000 and above), credited daily.",
+   "finePrint": "Gross interest rate applies to the total end-of-day balance (not marginal bands). Minimum interest credited is PHP 0.01.",
    "pdic": true,
    "source": "https://www.uno.bank/savings-account/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "Earn as much as 3.50% p.a. interest credited DAILY",
-   "note": "Read in a browser 10 Dec 2026 (plain fetch gets 403). Page gives only the headline up-to figure; no tier table or balance cap on the page.",
+   "evidence": "End of Day Balance PHP 0.01 - PHP 4,999.99 3.00%; PHP 5,000.00 - PHP 4,999,999.99 3.50%; PHP 5,000,000.00 Above PHP 5M 1.00% (*Effective July 5, 2026)",
+   "note": "Full tier table confirmed directly on the official page (fetched 30 Dec 2026).",
    "id": "uno-digital-bank-unoready-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.5
     }
    ]
@@ -1064,7 +1064,7 @@
    "finePrint": "Rates are gross per annum and may vary; the exact figure is in the UNO app TD calculator.",
    "pdic": true,
    "source": "https://www.uno.bank/time-deposit/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Earn a high-interest rate of up to 6.00% for 2 years",
    "note": "Read in a browser 10 Dec 2026 (plain fetch gets 403). Headline 6.00% is the maximum; only the 12-month 5.50% figure is shown in the calculator. #UNOboost (separate, flexible term up to 1 year, up to 6.00%) not listed as its own row.",
@@ -1072,7 +1072,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 6
     }
    ]
@@ -1097,7 +1097,7 @@
    "finePrint": "Caps, minimum and crediting schedule not stated on the page. Plain Tonik Account pays only 0.1%.",
    "pdic": true,
    "source": "https://tonikbank.com/deposit-interest-rates/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Solo Stash 3.25% (end-of-day balance)",
    "note": "April sheet had 4.00%, so this was cut.",
@@ -1105,7 +1105,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.25
     }
    ]
@@ -1130,14 +1130,14 @@
    "finePrint": "Caps and crediting schedule not stated.",
    "pdic": true,
    "source": "https://tonikbank.com/deposit-interest-rates/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Group Stash 3.25% base; 3.75% if owner has at least 2 participants",
    "id": "tonik-bank-group-stash",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.75
     }
    ]
@@ -1162,7 +1162,7 @@
    "finePrint": "The extra 1% is paid only at payout. Without the balance, you get 4%. Other tenors (9, 12, 18, 24 months) pay 3.50% + 1%.",
    "pdic": true,
    "source": "https://tonikbank.com/deposit-interest-rates/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "6 months: 4% + 1% conditional (new rate effective August 24, 2026)",
    "note": "Rate stored as 4% + 1% = 5.0 (maximum). Minimum deposit not on page.",
@@ -1170,7 +1170,7 @@
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 5
     }
    ]
@@ -1222,7 +1222,7 @@
    "finePrint": "Third-party sites quote about 0.05%, tiered up with balance. Not confirmed.",
    "pdic": true,
    "source": "https://www.ofbank.com.ph/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "note": "Official page lists the products but no rate figures. Re-read 10 Dec 2026: still no rate figures on the page.",
    "id": "overseas-filipino-bank-ofbank-yanisaver-digital-savings",
@@ -1249,7 +1249,7 @@
    "finePrint": "No current rate found.",
    "pdic": true,
    "source": "https://www.netbank.ph/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "evidence": "Deposits are insured by PDIC up to P1,000,000 per depositor.",
    "note": "Official page has no rates (in the Product Disclosure Statement). Netbank is a rural bank, not a licensed digital bank. Re-read 10 Dec 2026: still no rate figures on the page.",
@@ -1304,7 +1304,7 @@
    "finePrint": "Only old (2023) articles found.",
    "pdic": true,
    "source": "https://diskartech.ph/",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "note": "No official current rate found. Re-read 10 Dec 2026: still no rate figures on the page.",
    "id": "diskartech-rcbc-diskartech-savings",
@@ -1332,7 +1332,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/deposits/deposit-rates-savings-and-checking",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "#SaveUp ... Php 5,000 ... 0.0925%",
    "note": "BPI's separate Save-Up product page (https://www.bpi.com.ph/personal/bank/savings-accounts/saveup) shows 0.0625% p.a. and a Php 1,000 ADB, which disagrees with the deposit-rates page (0.0925%, ADB waived). The rates page is used here; confirm with BPI.",
@@ -1340,7 +1340,7 @@
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.0925
     }
    ]
@@ -1366,14 +1366,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/deposits/deposit-rates-savings-and-checking",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "#MySaveUp ... Php 5,000 ... 0.0925%",
    "id": "bpi-mysaveup-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.0925
     }
    ]
@@ -1399,14 +1399,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/deposits/deposit-rates-savings-and-checking",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Jumpstart Savings ... Php 2,000 ... 0.0625%",
    "id": "bpi-jumpstart-savings-debit-card",
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.0625
     }
    ]
@@ -1432,7 +1432,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/savings-accounts/maxi-saver",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Get a bonus 0.125% per annum if no withdrawal is made within the month.",
    "note": "Rate 0.25% = 0.125% base + 0.125% bonus.",
@@ -1440,7 +1440,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.25
     }
    ]
@@ -1466,14 +1466,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/time-deposit-accounts/peso-auto-renew",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Required minimum term 35 days ... Required initial deposit Php 50,000",
    "id": "bpi-peso-auto-renew-time-deposit-35-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.5
     }
    ]
@@ -1499,14 +1499,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/time-deposit-accounts/peso-auto-renew",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Required minimum term 35 days ... Required initial deposit Php 50,000",
    "id": "bpi-peso-auto-renew-time-deposit-91-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.625
     }
    ]
@@ -1532,14 +1532,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/time-deposit-accounts/peso-auto-renew",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Required minimum term 35 days ... Required initial deposit Php 50,000",
    "id": "bpi-peso-auto-renew-time-deposit-182-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.75
     }
    ]
@@ -1565,14 +1565,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bpi.com.ph/personal/bank/time-deposit-accounts/peso-auto-renew",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Required minimum term 35 days ... Required initial deposit Php 50,000",
    "id": "bpi-peso-auto-renew-time-deposit-365-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.75
     }
    ]
@@ -1598,14 +1598,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.metrobank.com.ph/personal/accounts/savings/card-regular-savings-account",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Minimum to Earn Interest: PHP 10,000 Interest Rate: 0.0625%",
    "id": "metrobank-card-regular-savings-base",
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.0625
     }
    ]
@@ -1631,7 +1631,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.metrobank.com.ph/articles/online-time-deposit-up-to-5-percent-per-annum",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "increasing the interest rate of its Online Time Deposit (OTD) to up to 5% per annum",
    "note": "Press release dated 28 Oct 2026 says revised rates effective 15 May 2026; the rate-by-tenor table is an image and could not be read. Metrobank's online-time-deposit product page still says 'as high as 6% gross' (older text, conflicting). Treat 5% as the latest official figure.",
@@ -1639,7 +1639,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 5
     }
    ]
@@ -1665,7 +1665,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.metrobank.com.ph/personal/accounts/time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "competitive deposit rates of up to 4.5% per annum",
    "note": "Same page also says the online time deposit goes up to 6%, which conflicts with the 5% press release. 4.5% may be stale.",
@@ -1673,7 +1673,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 4.5
     }
    ]
@@ -2128,8 +2128,8 @@
    "finePrint": "Needs Php 2,000 daily balance to earn interest (read from a jumbled table - confirm). Monthly charge of Php 200 if average daily balance falls below minimum.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "As of January 2026 ... SAVINGS ACCOUNT with ATM Access ... 0.05%",
    "note": "Deposit Account Information sheet 'As of January 2026'; table layout is jumbled so the Php 2,000 earn-interest balance should be double-checked. Rate effective 1 Aug 2020 per footnote.",
@@ -2137,7 +2137,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.05
     }
    ]
@@ -2162,8 +2162,8 @@
    "finePrint": "Needs Php 10,000 to open, Php 10,000 ADB and Php 10,000 daily balance to earn interest. Php 200 monthly charge if below minimum ADB.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "REGULAR PASSBOOK SAVINGS ACCOUNT ... 0.05%",
    "note": "Table layout in the PDF is jumbled; figures read by position.",
@@ -2171,7 +2171,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.05
     }
    ]
@@ -2196,8 +2196,8 @@
    "finePrint": "Needs Php 50,000 to open and as daily balance to earn interest. Php 200 monthly charge if the balance drops below the minimum.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "OptiSaver Plus ... Tiered interest rates from 1.00% to 4.00%",
    "note": "Exact tier-by-tier rates between 1.00% and 4.00% are not given in the sheet.",
@@ -2206,7 +2206,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 4
     }
    ]
@@ -2231,8 +2231,8 @@
    "finePrint": "Needs Php 20,000 to open; Php 10,000 daily balance to earn interest.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "evidence": "Tiered rates based on LANDBANK'S Regular Peso TD posted rates",
    "note": "Rate above Php 20,000 is not a number in the sheet; it follows posted TD rates, which LANDBANK's website blocked us from reading.",
@@ -2245,7 +2245,7 @@
    "product": "GreenGrowth Deposit - 1 year",
    "category": "traditional",
    "currency": "PHP",
-   "rate": 4.25,
+   "rate": 4,
    "upTo": true,
    "kind": "standard",
    "promoStarts": null,
@@ -2256,21 +2256,25 @@
    "tenorDays": 365,
    "minDeposit": 50000,
    "interestCredited": "Upon maturity",
-   "conditions": "Php 50,000 to below Php 500,000 earns 2.25%; Php 500,000 to below Php 5M earns 3.25%; Php 5M and above earns 4.25%.",
+   "conditions": "Php 50,000 to below Php 500,000 earns 2.00%; Php 500,000 to below Php 5M earns 3.00%; Php 5M and above earns 4.00%.",
    "finePrint": "Early withdrawal drops you to the regular savings rate. Can be cancelled with no penalty (but no interest) within 2 banking days.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "LANDBANK GreenGrowth Deposit ... P5M and above 4.25%",
-   "note": "Sheet is 'As of January 2026'; no end date shown, so treated as standard.",
+   "evidence": "LANDBANK GreenGrowth Deposit ... P50K - below P500K 2.00%; P500K - below P5M 3.00%; P5M and above 4.00%",
+   "note": "Updated to LANDBANK's Deposit Account Information poster 'As of August 1, 2026' (down from 4.25% in the January 2026 poster).",
    "id": "landbank-greengrowth-deposit-1-year",
    "strings": false,
    "history": [
     {
      "d": "2026-12-10",
      "r": 4.25
+    },
+    {
+     "d": "2026-12-30",
+     "r": 4
     }
    ]
   },
@@ -2294,8 +2298,8 @@
    "finePrint": "Minimum term 30 days; early withdrawal reverts to the regular savings rate. Documentary stamp tax charged to the depositor.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "evidence": "Based on LANDBANK's posted rates, terms and amount",
    "note": "No rate number published in the official sheet; LANDBANK's live rate pages blocked automated access.",
@@ -2323,8 +2327,8 @@
    "finePrint": "Early withdrawal gets a pro-rated rate or the savings rate, whichever is higher.",
    "pdic": true,
    "taxExempt": false,
-   "source": "https://www.landbank.com/storage/uploads/files/library/landbank-dai-a4-poster-fa031126/landbank-dai-a4-poster-fa031126-2026-03-31-16035741.pdf",
-   "checkedOn": "2026-12-10",
+   "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "evidence": "High-Yield Savings Account (HYSA) 1,000,000 30 days Based on LANDBANK's posted rates",
    "note": "No rate number published in the sheet.",
@@ -2566,7 +2570,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bdo.com.ph/personal/accounts/savings/peso-savings/atm-savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Minimum Balance to Earn Interest Php 5,000 Gross Interest Rate Per Annum 0.0625%",
    "note": "Rate read from BDO's ATM Savings page on 10 Dec 2026 (browser). Passbook and Prime Savers pages were not read; the 0.0625% figure is ATM Savings only.",
@@ -2574,7 +2578,7 @@
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.0625
     }
    ]
@@ -2600,7 +2604,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.bdo.com.ph/personal/accounts/time-deposit/peso-time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "PHP 5 Million to below 10 Million ... 180-360 days - 0.500%",
    "note": "Read from BDO's Peso Time Deposit page on 10 Dec 2026 (browser, 'Show More' tiers). Highest tier shown: 0.500% for PHP 5M and over, 180-360 days.",
@@ -2608,7 +2612,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.5
     }
    ]
@@ -2634,7 +2638,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/regular-passbook",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Balance to Earn Interest PHP 25,000 Interest Rate 0.125%",
    "note": "ATM version needs PHP 3,000 opening deposit; same rate and PHP 25,000 balance to earn (https://www.rcbc.com/savings-accounts). Rate-cut advisory: https://www.rcbc.com/changes-to-rcbcs-checking-and-savings-account-interest-rate",
@@ -2642,7 +2646,7 @@
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.125
     }
    ]
@@ -2668,7 +2672,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/isave",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "PHP 500,001 and above 0.175%",
    "note": "RCBC advisory (effective 1 Jul 2026) says tiered products drop 0.025%; the iSave page is undated and still shows these tiers, so they may be slightly lower. The savings-accounts listing also shows an unexplained range of 0.125%-3.00% for iSave/OneAccount, not used.",
@@ -2676,7 +2680,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.175
     }
    ]
@@ -2702,7 +2706,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/digitalsavingsaccount",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Balance to Earn Interest PHP 5,000 Interest Rate 0.125%",
    "note": "Page FAQ still says 0.150% (pre-July 2026 rate); product box and advisory say 0.125%. No product literally named DiGi was found on rcbc.com.",
@@ -2710,7 +2714,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.125
     }
    ]
@@ -2736,7 +2740,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/dragon-peso-savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "PHP 10,000,000 and above 0.425%",
    "note": "Most savers land on 0.125% to 0.250%.",
@@ -2744,7 +2748,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.425
     }
    ]
@@ -2770,7 +2774,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/rcbc-time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "1 Year PHP 5,000 to PHP 39,999 1.000%",
    "note": "Page covers 30 days to 1 year, min PHP 5,000. 30-90 days: 0.500%-0.875%; 91-180 days: 0.625%-1.000%.",
@@ -2778,7 +2782,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 1.375
     }
    ]
@@ -2804,14 +2808,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/rcbc-time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "1 Year PHP 5,000 to PHP 39,999 1.250%",
    "id": "rcbc-peso-green-time-deposit-1-year",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 1.5
     }
    ]
@@ -2837,14 +2841,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/rcbc-time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "4 years PHP 100,000 to PHP 999,999 2.000%",
    "id": "rcbc-peso-time-deposit-4-years",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.25
     }
    ]
@@ -2870,14 +2874,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.rcbc.com/rcbc-time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "5 Years + 1 Day PHP 100,000 to PHP 999,999 2.250%",
    "id": "rcbc-peso-time-deposit-5-years-1-day",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.5
     }
    ]
@@ -3095,14 +3099,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/deposits/savings/regular-savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Balance to Earn Interest ₱ 10,000 Interest Rate 0.100% p.a",
    "id": "eastwest-regular-savings",
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.1
     }
    ]
@@ -3128,7 +3132,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/deposits/tiered-deposit/super-saver",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Bonus Interest Rate 3.000% p.a. if no withdrawals during the month",
    "note": "Same terms on https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
@@ -3136,7 +3140,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3
     }
    ]
@@ -3157,20 +3161,20 @@
    "tenorDays": 360,
    "minDeposit": 10000,
    "interestCredited": "Not stated on page",
-   "conditions": "Weekly board rate; table headed December 8 to 14, 2026 (read 10 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 1.125%. PHP 100,000 to under 10M: 3.570%. Over PHP 10M to 100M: 3.750%.",
+   "conditions": "Weekly board rate; table headed December 15 to 21, 2026 (read 30 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 1.125%. PHP 100,000 to under 10M: 3.570%. Over PHP 10M to 100M: 3.750%.",
    "finePrint": "The high rate starts at PHP 100,000; under that it is only 1.125%. Early-termination terms are not on the page. Gross rates, taxed 20%.",
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "Peso Time Deposit December 8 to 14, 2026",
+   "evidence": "Peso Time Deposit December 15 to 21, 2026",
    "note": "Rates change weekly; re-check.",
    "id": "eastwest-peso-time-deposit-360-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.75
     }
    ]
@@ -3191,19 +3195,19 @@
    "tenorDays": 180,
    "minDeposit": 10000,
    "interestCredited": "Not stated on page",
-   "conditions": "Weekly board rate; table headed December 8 to 14, 2026 (read 10 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 0.825%. PHP 100,000 to under 10M: 3.520%. Over PHP 10M: 3.700%.",
+   "conditions": "Weekly board rate; table headed December 15 to 21, 2026 (read 30 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 0.825%. PHP 100,000 to under 10M: 3.520%. Over PHP 10M: 3.700%.",
    "finePrint": "The high rate starts at PHP 100,000. Gross rates, taxed 20%.",
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "Peso Time Deposit December 8 to 14, 2026",
+   "evidence": "Peso Time Deposit December 15 to 21, 2026",
    "id": "eastwest-peso-time-deposit-180-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.7
     }
    ]
@@ -3224,19 +3228,19 @@
    "tenorDays": 90,
    "minDeposit": 10000,
    "interestCredited": "Not stated on page",
-   "conditions": "Weekly board rate; table headed December 8 to 14, 2026 (read 10 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 0.725%. PHP 100,000 to under 10M: 3.280%. Over PHP 10M: 3.500%.",
+   "conditions": "Weekly board rate; table headed December 15 to 21, 2026 (read 30 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 0.725%. PHP 100,000 to under 10M: 3.280%. Over PHP 10M: 3.500%.",
    "finePrint": "The high rate starts at PHP 100,000. Gross rates, taxed 20%.",
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "Peso Time Deposit December 8 to 14, 2026",
+   "evidence": "Peso Time Deposit December 15 to 21, 2026",
    "id": "eastwest-peso-time-deposit-90-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.5
     }
    ]
@@ -3257,19 +3261,19 @@
    "tenorDays": 30,
    "minDeposit": 10000,
    "interestCredited": "Not stated on page",
-   "conditions": "Weekly board rate; table headed December 8 to 14, 2026 (read 10 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 0.625%. PHP 100,000 to under 10M: 3.050%. Over PHP 10M: 3.270%.",
+   "conditions": "Weekly board rate; table headed December 15 to 21, 2026 (read 30 Dec) (EastWest updates weekly). PHP 10,000 to under 100,000: 0.625%. PHP 100,000 to under 10M: 3.050%. Over PHP 10M: 3.270%.",
    "finePrint": "The high rate starts at PHP 100,000. Gross rates, taxed 20%.",
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
-   "evidence": "Peso Time Deposit December 8 to 14, 2026",
+   "evidence": "Peso Time Deposit December 15 to 21, 2026",
    "id": "eastwest-peso-time-deposit-30-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.27
     }
    ]
@@ -3290,12 +3294,12 @@
    "tenorDays": 360,
    "minDeposit": 10000,
    "interestCredited": "Not stated on page",
-   "conditions": "Weekly board rate; table headed December 8 to 14, 2026 (read 10 Dec) (EastWest updates weekly). Includes 0.25% online bonus. PHP 10,000 to under 100,000: 1.375%. PHP 100,000 to under 10M: 3.820%. Over PHP 10M: 4.000%.",
+   "conditions": "Weekly board rate; table headed December 15 to 21, 2026 (read 30 Dec) (EastWest updates weekly). Includes 0.25% online bonus. PHP 10,000 to under 100,000: 1.375%. PHP 100,000 to under 10M: 3.820%. Over PHP 10M: 4.000%.",
    "finePrint": "Must be booked through the EasyWay app or online. The high rate starts at PHP 100,000. Gross rates, taxed 20%.",
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "ONLINE TIME DEPOSIT - INCLUSIVE OF 0.25% BONUS RATE",
    "note": "Bonus also described on https://www.eastwestbanker.com/deposits/time-deposits",
@@ -3303,7 +3307,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 4
     }
    ]
@@ -3329,7 +3333,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Long Term PhP Time Deposit PhP 10,000 and above 4.400%",
    "note": "Page shows no date for this table, so it is unclear if it changes weekly.",
@@ -3337,7 +3341,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 4.4
     }
    ]
@@ -3363,14 +3367,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Long Term PhP Time Deposit ... 5 Years + 1 Day 4.40%",
    "id": "eastwest-long-term-peso-time-deposit-5-years-1-day",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 4.4
     }
    ]
@@ -3396,14 +3400,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.aub.com.ph/deposit/savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Interest Earning Balance (ADB) Php 500,000 Interest Rate 0.100% p.a.",
    "id": "aub-preferred-peso-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.1
     }
    ]
@@ -3429,14 +3433,14 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.aub.com.ph/deposit/savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Interest Earning Balance (ADB) Php 1,000 Interest Rate 0.100% p.a.",
    "id": "aub-starter-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.1
     }
    ]
@@ -3462,7 +3466,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.aub.com.ph/deposit/savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "evidence": "Interest Rate Based on market rates",
    "note": "No numeric rate published.",
@@ -3491,7 +3495,7 @@
    "pdic": true,
    "taxExempt": false,
    "source": "https://www.aub.com.ph/deposit/timeDeposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "evidence": "Interest Rate Based on market rates",
    "note": "No numeric rate published.",
@@ -3869,20 +3873,20 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.bpi.com.ph/personal/bank/deposits/deposit-rates-savings-and-checking",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "US Dollar Savings USD 500 ... 0.050%",
    "id": "bpi-usd-savings-debit-card-or-passbook",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.05
     }
    ],
-   "fxBuy": 63.85,
-   "fxSell": 64.35,
-   "fxAsOf": "As of 4:15 PM, December 09, 2026",
+   "fxBuy": 63.9,
+   "fxSell": 64.4,
+   "fxAsOf": "As of 04:44 PM, December 29, 2026",
    "fxSource": "https://www.bpi.com.ph/personal/bank/forex/rates",
    "fxBasis": "unknown"
   },
@@ -3910,7 +3914,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.bpi.com.ph/personal/bank/deposits/deposit-rates-savings-and-checking",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Maxi Saver USD 2,500 0.100%",
    "note": "Base 0.100% recorded. Bonus wording ambiguous.",
@@ -3918,13 +3922,13 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.1
     }
    ],
-   "fxBuy": 63.85,
-   "fxSell": 64.35,
-   "fxAsOf": "As of 4:15 PM, December 09, 2026",
+   "fxBuy": 63.9,
+   "fxSell": 64.4,
+   "fxAsOf": "As of 04:44 PM, December 29, 2026",
    "fxSource": "https://www.bpi.com.ph/personal/bank/forex/rates",
    "fxBasis": "unknown"
   },
@@ -3952,15 +3956,15 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.bpi.com.ph/personal/bank/deposits/deposit-rates-savings-and-checking",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "note": "BPI rates page has no foreign-currency time deposit table in the fetched text; the time-deposit rates URL returned 404.",
    "id": "bpi-usd-time-deposit",
    "strings": false,
    "history": [],
-   "fxBuy": 63.85,
-   "fxSell": 64.35,
-   "fxAsOf": "As of 4:15 PM, December 09, 2026",
+   "fxBuy": 63.9,
+   "fxSell": 64.4,
+   "fxAsOf": "As of 04:44 PM, December 29, 2026",
    "fxSource": "https://www.bpi.com.ph/personal/bank/forex/rates",
    "fxBasis": "unknown"
   },
@@ -3988,7 +3992,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.bdo.com.ph/personal/accounts/savings/dollar-savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Minimum Balance to Earn Interest $500.00; Gross Interest Rate Per Annum 0.05%",
    "note": "Source URL moved; the old /us-dollar-savings page is a 404.",
@@ -3996,13 +4000,13 @@
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.05
     }
    ],
-   "fxBuy": 63.8,
-   "fxSell": 64.3,
-   "fxAsOf": "Dec 09, 2026, 9:04 am",
+   "fxBuy": 63.95,
+   "fxSell": 64.45,
+   "fxAsOf": "Dec 29, 2026, 4:28 pm",
    "fxSource": "https://www.bdo.com.ph/forex",
    "fxBasis": "cash notes"
   },
@@ -4030,7 +4034,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://bdo.com.ph/personal/accounts/time-deposit/dollar-time-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "$1,000 to below 10,000: 30-90 days 0.05%, 180-360 days 0.10% ... $500,000 to below 10 Million: 30-90 days 0.10%, 180-360 days 0.15%",
    "note": "Top rate (0.15%) is for USD 500,000 and above, 180-360 days. A typical USD 1,000 to 100,000 deposit earns 0.05% to 0.10%.",
@@ -4038,13 +4042,13 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.15
     }
    ],
-   "fxBuy": 63.8,
-   "fxSell": 64.3,
-   "fxAsOf": "Dec 09, 2026, 9:04 am",
+   "fxBuy": 63.95,
+   "fxSell": 64.45,
+   "fxAsOf": "Dec 29, 2026, 4:28 pm",
    "fxSource": "https://www.bdo.com.ph/forex",
    "fxBasis": "cash notes"
   },
@@ -4072,20 +4076,20 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.metrobank.com.ph/personal/accounts/savings/dollar-savings-account",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Interest rate: 0.050%*",
    "id": "metrobank-metrodollar-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.05
     }
    ],
-   "fxBuy": 63.9,
-   "fxSell": 64.4,
-   "fxAsOf": "December 09, 2026 10:25 AM",
+   "fxBuy": 64.15,
+   "fxSell": 64.65,
+   "fxAsOf": "December 29, 2026 09:11 AM",
    "fxSource": "https://metrobank.com.ph/forex",
    "fxBasis": "cash notes"
   },
@@ -4113,15 +4117,15 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.metrobank.com.ph/articles/time-deposit-rates-and-fees",
-   "checkedOn": "2026-11-10",
+   "checkedOn": "2026-12-30",
    "verified": false,
    "note": "Rate table is an image or not in page text. Page says all foreign currency rates are gross of 20% tax, updated 2 Oct 2024.",
    "id": "metrobank-usd-time-deposit",
    "strings": false,
    "history": [],
-   "fxBuy": 63.9,
-   "fxSell": 64.4,
-   "fxAsOf": "December 09, 2026 10:25 AM",
+   "fxBuy": 64.15,
+   "fxSell": 64.65,
+   "fxAsOf": "December 29, 2026 09:11 AM",
    "fxSource": "https://metrobank.com.ph/forex",
    "fxBasis": "cash notes"
   },
@@ -4149,7 +4153,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "DEPOSIT ACCOUNT INFORMATION As of August 1, 2026: US Dollar Savings Account 0.025% (rate effective 1 July 2021)",
    "note": "Read from LANDBANK's official Deposit Account Information poster dated 1 Aug 2026 (the old interest-rates and deposit pages now return 404). PDF layout is jumbled; the USD savings 0.025% matches the 3/ footnote (effective 1 July 2021).",
@@ -4157,7 +4161,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.025
     }
    ]
@@ -4195,7 +4199,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.landbank.com/storage/uploads/files/library/dai-a4-poster-fa080426/dai-a4-poster-fa080426-2026-08-04-45aadac2.pdf",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "High-Yield US Dollar Time Deposit (HYUSDTD) $2,000 up to $9,999.99 0.40%; $10,000 0.50% (3/ effective 1 July 2021)",
    "note": "High-Yield figures read from LANDBANK's official Deposit Account Information poster dated 1 Aug 2026; rates unchanged since 1 July 2021. Poster layout is jumbled, so the exact term list should be double-checked.",
@@ -4203,7 +4207,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.4
     }
    ]
@@ -4382,7 +4386,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.rcbc.com/dragon-dollar-savings",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD1,000 to < USD500,000 0.100%; USD500,000 and above 0.125%",
    "note": "Other RCBC pages quote 0.125%-0.25%, so RCBC pages disagree.",
@@ -4390,13 +4394,13 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.1
     }
    ],
-   "fxBuy": 63.88,
-   "fxSell": 64.38,
-   "fxAsOf": "As of 12/09/2026 04:00 PM",
+   "fxBuy": 64.03,
+   "fxSell": 64.53,
+   "fxAsOf": "As of 12/29/2026 04:00 PM",
    "fxSource": "https://www.rcbc.com/online-fx",
    "fxBasis": "account conversion"
   },
@@ -4424,7 +4428,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.rcbc.com/what-is-a-time-deposit-account",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "terms range from 30 days to five years ... 0.250% to 2.500%",
    "note": "Range only, no per-tenor table. Page is an explainer and may be generic.",
@@ -4432,13 +4436,13 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.5
     }
    ],
-   "fxBuy": 63.88,
-   "fxSell": 64.38,
-   "fxAsOf": "As of 12/09/2026 04:00 PM",
+   "fxBuy": 64.03,
+   "fxSell": 64.53,
+   "fxAsOf": "As of 12/29/2026 04:00 PM",
    "fxSource": "https://www.rcbc.com/online-fx",
    "fxBasis": "account conversion"
   },
@@ -4684,14 +4688,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.aub.com.ph/deposit/otherCurrency",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Interest rate: 0.05% per annum. Credited quarterly",
    "id": "aub-preferred-dollar-savings",
    "strings": true,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.05
     }
    ]
@@ -4720,7 +4724,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.aub.com.ph/deposit/otherCurrency",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Based on market rates",
    "note": "No fixed rate published. USD 1,000 minimum; early withdrawal pays the savings rate.",
@@ -4784,14 +4788,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "US Dollar Savings USD 500 ... 0.100%",
    "id": "eastwest-us-dollar-savings",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.1
     }
    ]
@@ -4833,7 +4837,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/deposits/foreign-currency-deposit",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Bonus Interest Rate: 2.500% if no withdrawals during the month",
    "note": "Base tiers stored in rate/tiers. The 2.5% no-withdrawal bonus is not in the rate field because its full terms are not on the page. Confirm with EastWest.",
@@ -4841,7 +4845,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 0.25
     }
    ]
@@ -4870,7 +4874,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD 2,000 to <200,000 ... 30 D ... 2.4%",
    "note": "Same table appears on eastwestbanker.com/deposits/foreign-currency-deposit. Page has no as-of date for USD rates.",
@@ -4878,7 +4882,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.4
     }
    ]
@@ -4907,7 +4911,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD 2,000 to <200,000 ... 60 D ... 2.55%",
    "note": "Same table appears on eastwestbanker.com/deposits/foreign-currency-deposit. Page has no as-of date for USD rates.",
@@ -4915,7 +4919,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.55
     }
    ]
@@ -4944,7 +4948,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD 2,000 to <200,000 ... 90 D ... 2.75%",
    "note": "Same table appears on eastwestbanker.com/deposits/foreign-currency-deposit. Page has no as-of date for USD rates.",
@@ -4952,7 +4956,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.75
     }
    ]
@@ -4981,7 +4985,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD 2,000 to <200,000 ... 180 D ... 2.8%",
    "note": "Same table appears on eastwestbanker.com/deposits/foreign-currency-deposit. Page has no as-of date for USD rates.",
@@ -4989,7 +4993,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.8
     }
    ]
@@ -5018,7 +5022,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD 2,000 to <200,000 ... 270 D ... 2.8%",
    "note": "Same table appears on eastwestbanker.com/deposits/foreign-currency-deposit. Page has no as-of date for USD rates.",
@@ -5026,7 +5030,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.8
     }
    ]
@@ -5055,7 +5059,7 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "USD 2,000 to <200,000 ... 360 D ... 2.8%",
    "note": "Same table appears on eastwestbanker.com/deposits/foreign-currency-deposit. Page has no as-of date for USD rates.",
@@ -5063,7 +5067,7 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.8
     }
    ]
@@ -5092,14 +5096,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Online USD Time Deposit (includes 0.25% bonus rate) ... 30 D ... 2.650%",
    "id": "eastwest-online-usd-time-deposit-30-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.65
     }
    ]
@@ -5128,14 +5132,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Online USD Time Deposit (includes 0.25% bonus rate) ... 60 D ... 2.800%",
    "id": "eastwest-online-usd-time-deposit-60-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.8
     }
    ]
@@ -5164,14 +5168,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Online USD Time Deposit (includes 0.25% bonus rate) ... 90 D ... 3.000%",
    "id": "eastwest-online-usd-time-deposit-90-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3
     }
    ]
@@ -5200,14 +5204,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Online USD Time Deposit (includes 0.25% bonus rate) ... 180 D ... 3.050%",
    "id": "eastwest-online-usd-time-deposit-180-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.05
     }
    ]
@@ -5236,14 +5240,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Online USD Time Deposit (includes 0.25% bonus rate) ... 270 D ... 3.050%",
    "id": "eastwest-online-usd-time-deposit-270-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.05
     }
    ]
@@ -5272,14 +5276,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Online USD Time Deposit (includes 0.25% bonus rate) ... 360 D ... 3.050%",
    "id": "eastwest-online-usd-time-deposit-360-days",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.05
     }
    ]
@@ -5308,14 +5312,14 @@
    "taxExempt": false,
    "pastReturn": false,
    "source": "https://www.eastwestbanker.com/help-and-support-center/deposit/interest-rates",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "Long Term USD Time Deposit USD 1,000 and above ... 3.300%",
    "id": "eastwest-long-term-usd-time-deposit-2-to-5-years",
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 3.3
     }
    ]
@@ -5376,7 +5380,7 @@
    "taxExempt": false,
    "pastReturn": true,
    "source": "https://www.bpi.com.ph/content/dam/bpi-wealth/investment-funds-pdfs/2026/bpi-us-dollar-short-term-fund/BPI%20US%20Dollar%20Short%20Term%20Fund%20-%20September%202026.pdf",
-   "checkedOn": "2026-12-10",
+   "checkedOn": "2026-12-30",
    "verified": true,
    "evidence": "NOT A DEPOSIT AND IS NOT INSURED BY ... PDIC; Fund (Net%) 1Y 2.97",
    "note": "Read from the PDF text extract. Minimum investment (USD 100) read from a jumbled layout; double-check.",
@@ -5384,13 +5388,13 @@
    "strings": false,
    "history": [
     {
-     "d": "2026-12-10",
+     "d": "2026-12-30",
      "r": 2.97
     }
    ],
-   "fxBuy": 63.85,
-   "fxSell": 64.35,
-   "fxAsOf": "As of 4:15 PM, December 09, 2026",
+   "fxBuy": 63.9,
+   "fxSell": 64.4,
+   "fxAsOf": "As of 04:44 PM, December 29, 2026",
    "fxSource": "https://www.bpi.com.ph/personal/bank/forex/rates",
    "fxBasis": "unknown"
   },
@@ -5399,7 +5403,7 @@
    "product": "BDO Dollar Money Market Fund (UITF)",
    "category": "traditional",
    "currency": "USD",
-   "rate": null,
+   "rate": 3.26,
    "upTo": false,
    "kind": "standard",
    "promoStarts": null,
@@ -5410,23 +5414,29 @@
    "tiers": null,
    "lockup": "flexible",
    "tenorDays": null,
-   "minDeposit": null,
-   "interestCredited": "Not stated on the page",
-   "conditions": "",
-   "finePrint": "",
+   "minDeposit": 500,
+   "interestCredited": "Reflected in the unit price, not paid out",
+   "conditions": "USD money market UITF. Dealing daily until 11:30 AM.",
+   "finePrint": "This is the fund's 1-year cumulative return to 28 Aug 2026, net of taxes and trust fees; its benchmark (1-year rolling USD time deposit average) returned 2.97%. Not a deposit, not PDIC insured, returns not guaranteed.",
    "pdic": false,
    "taxExempt": false,
    "pastReturn": true,
    "source": "https://www.bdo.com.ph/content/dam/bdounibank/en-ph/investments/files/foreign-denominated/dollar-money-market-fund/Dollar-Money-Market-Fund-082826.pdf",
-   "checkedOn": "2026-11-10",
-   "verified": false,
-   "note": "PDF fetch timed out. A search summary claimed 1-year 3.26% as of 28 Aug 2026; not read directly, so not recorded.",
+   "checkedOn": "2026-12-30",
+   "verified": true,
+   "evidence": "Month Ended August 28, 2026; Fund - DMMF 1 yr 3.26% (Benchmark 2.97%); NOT INSURED BY PDIC",
+   "note": "Read directly from official BDO August 28, 2026 KIIDS PDF.",
    "id": "bdo-bdo-dollar-money-market-fund-uitf",
    "strings": false,
-   "history": [],
-   "fxBuy": 63.8,
-   "fxSell": 64.3,
-   "fxAsOf": "Dec 09, 2026, 9:04 am",
+   "history": [
+    {
+     "d": "2026-12-30",
+     "r": 3.26
+    }
+   ],
+   "fxBuy": 63.95,
+   "fxSell": 64.45,
+   "fxAsOf": "Dec 29, 2026, 4:28 pm",
    "fxSource": "https://www.bdo.com.ph/forex",
    "fxBasis": "cash notes"
   },
@@ -5435,7 +5445,7 @@
    "product": "BPI Philippine Dollar Bond Index Fund (UITF)",
    "category": "traditional",
    "currency": "USD",
-   "rate": null,
+   "rate": 2.3,
    "upTo": false,
    "kind": "standard",
    "promoStarts": null,
@@ -5446,23 +5456,29 @@
    "tiers": null,
    "lockup": "flexible",
    "tenorDays": null,
-   "minDeposit": null,
-   "interestCredited": "Not stated on the page",
-   "conditions": "",
-   "finePrint": "",
+   "minDeposit": 100,
+   "interestCredited": "Reflected in the unit price, not paid out",
+   "conditions": "USD bond index UITF for aggressive investors (5+ year horizon). Dealing daily until 2:00 PM.",
+   "finePrint": "This is the fund's 1-year return to 31 Jul 2026, net of fees; its benchmark returned 2.75%. Aggressive bond fund (July 2026 1-month return -1.77%). Not a deposit, not PDIC insured, returns not guaranteed.",
    "pdic": false,
    "taxExempt": false,
    "pastReturn": true,
    "source": "https://www.bpi.com.ph/content/dam/bpi-wealth/investment-funds-pdfs/2026/bpi-philippine-dollar-bond-fund/BPI%20Philippine%20Dollar%20Bond%20Index%20Fund%20-%20July%202026v2.pdf",
-   "checkedOn": "2026-11-10",
-   "verified": false,
-   "note": "Fetched, but the return table text was jumbled so the 1-year figure is uncertain (looks like 2.30% to 31 Jul 2026). Aggressive bond fund; July 2026 month return -1.77%. Not recorded.",
+   "checkedOn": "2026-12-30",
+   "verified": true,
+   "evidence": "July 31, 2026; NOT A DEPOSIT AND IS NOT INSURED BY PDIC; Fund (Net%) 1Y 2.30",
+   "note": "Extracted cleanly from official BPI July 31, 2026 KIIDS PDF.",
    "id": "bpi-bpi-philippine-dollar-bond-index-fund-uitf",
    "strings": false,
-   "history": [],
-   "fxBuy": 63.85,
-   "fxSell": 64.35,
-   "fxAsOf": "As of 4:15 PM, December 09, 2026",
+   "history": [
+    {
+     "d": "2026-12-30",
+     "r": 2.3
+    }
+   ],
+   "fxBuy": 63.9,
+   "fxSell": 64.4,
+   "fxAsOf": "As of 04:44 PM, December 29, 2026",
    "fxSource": "https://www.bpi.com.ph/personal/bank/forex/rates",
    "fxBasis": "unknown"
   },
