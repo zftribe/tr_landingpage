@@ -230,5 +230,17 @@
    "d": "2026-12-10",
    "r": 2.5
   }
+ ],
+ "maya-bank-maya-savings-boosted-dec-2026-promo": [
+  {
+   "d": "2026-12-10",
+   "r": 15
+  }
+ ],
+ "landbank-greengrowth-deposit-1-year": [
+  {
+   "d": "2026-12-10",
+   "r": 4.25
+  }
  ]
 }
