@@ -4,6 +4,8 @@
    Drawn in canvas: no images or video to download. */
 (() => {
   const root = document.documentElement, screen = document.getElementById('tr-intro')
+  const unlock = () => { try { root.classList.remove('intro-on'); if (screen) screen.remove() } catch (e) {} }
+  try {
   if (!screen || !root.classList.contains('intro-on')) return
   /* ───────── Drawing engine ───────── */
   const ART = {
@@ -350,5 +352,6 @@
   }
   const start = () => { const it = new Intro(screen, () => CFG, { phone: coarse, onDone: done }); const cv = screen.querySelector('canvas'); screen.style.background = 'transparent'; if (cv) cv.focus({ preventScroll: true }) }
   const fonts = document.fonts && document.fonts.load ? document.fonts.load("40px 'Lilita One'").catch(() => {}) : Promise.resolve()
-  Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).then(start)
+  Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).then(() => { try { start() } catch (e) { unlock() } }).catch(unlock)
+  } catch (e) { unlock() }
 })()
