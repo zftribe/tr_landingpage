@@ -6,7 +6,7 @@ Prices and course details change; the homepage (https://www.tradingrepublic.io/)
 
 ## What Trading Republic offers
 
-- Trading Republic Blueprint: a free video course on YouTube for beginners starting from zero (what trading is, support and resistance, moving averages, building a trade plan, trading psychology).
+- Trading Republic Blueprint: a free video course on the TR App for beginners starting from zero (what trading is, support and resistance, moving averages, building a trade plan, trading psychology).
 - Hot Money: a YouTube series of real trades and market breakdowns filmed as they happen (Season 2 is the latest).
 - Weekly webinars: Monday Market Updates with Boss Zeefreaks (free), Trader's Journey, Charting Your Way to Profit, FGD Crypto and FGD PSE (the Philippine Stock Exchange, using the ZFT system).
 - Technical Intensive: a recorded course on the ZFT system (mindset, psychology, Darvas, moving averages, Fibonacci, RSI, risk management, backtesting and probabilities), sold alone or with a membership.
