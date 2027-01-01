@@ -181,7 +181,11 @@ export function ProductRail({ products, curriculum, before = [], after = [], mot
         aria-label="Programs"
         ref={rail}
         // Keyboard users: bring the whole card holding the focused button into view (snapping is paused while focus is inside).
-        onFocus={(e) => (e.target as HTMLElement).closest('.pc-card')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })}
+        onFocus={(e) => {
+          // Only scroll for keyboard focus. A mouse click used to slide the half-visible card away from the pointer, so the first click on Buy now missed.
+          const t = e.target as HTMLElement
+          if (t.matches(':focus-visible')) t.closest('.pc-card')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        }}
       >
         {before.map(extra)}
         {products.map((p) => {
