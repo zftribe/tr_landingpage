@@ -75,6 +75,10 @@
   {
    "d": "2026-12-10",
    "r": 6.32
+  },
+  {
+   "d": "2026-12-18",
+   "r": 6.47
   }
  ],
  "bybit-easy-earn-usdc-flexible": [
@@ -91,6 +95,10 @@
   {
    "d": "2026-12-10",
    "r": 4.69
+  },
+  {
+   "d": "2026-12-18",
+   "r": 4.62
   }
  ],
  "bybit-easy-earn-usdt-fixed-60-days-vip-only": [
@@ -139,18 +147,30 @@
   {
    "d": "2026-11-09",
    "r": 3.16
+  },
+  {
+   "d": "2026-12-10",
+   "r": 1.3
   }
  ],
  "gate-simple-earn-usdc-flexible": [
   {
    "d": "2026-11-09",
    "r": 4.95
+  },
+  {
+   "d": "2026-12-10",
+   "r": 1.22
   }
  ],
  "gate-simple-earn-eth-flexible": [
   {
    "d": "2026-11-09",
    "r": 1.83
+  },
+  {
+   "d": "2026-12-10",
+   "r": 1.7
   }
  ],
  "gate-simple-earn-usde-flexible": [
@@ -199,6 +219,10 @@
   {
    "d": "2026-11-09",
    "r": 4
+  },
+  {
+   "d": "2026-12-10",
+   "r": 12
   }
  ],
  "mexc-savings-flexible-btc": [
@@ -211,6 +235,10 @@
   {
    "d": "2026-12-10",
    "r": 5
+  },
+  {
+   "d": "2026-12-18",
+   "r": 3.5
   }
  ],
  "gate-simple-earn-fixed-usdt-14-days-winter-warm-up-6-apr": [
@@ -241,6 +269,24 @@
   {
    "d": "2026-12-10",
    "r": 4.25
+  }
+ ],
+ "okx-simple-earn-eth-flexible": [
+  {
+   "d": "2026-12-10",
+   "r": 1
+  }
+ ],
+ "gate-simple-earn-fixed-usdt-14-days-rate-up-fest-net-deposit": [
+  {
+   "d": "2026-12-15",
+   "r": 10
+  }
+ ],
+ "bitget-simple-earn-flexible-usdt-super-earn-festival-boost": [
+  {
+   "d": "2026-12-15",
+   "r": 6.8
   }
  ]
 }
